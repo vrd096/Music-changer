@@ -1,0 +1,44 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@playwright/mcp@latest",
+        "--cdp-endpoint",
+        "http://127.0.0.1:9222",
+        "--caps",
+        "devtools,vision",
+        "--output-dir",
+        ".tmp/shots",
+        "--console-level",
+        "debug",
+        "--viewport-size",
+        "1280x900",
+        "--timeout-action",
+        "10000"
+      ],
+      "disabled": false,
+      "alwaysAllow": []
+    },
+    "playwright-standalone": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@playwright/mcp@latest",
+        "--browser",
+        "chrome",
+        "--user-data-dir",
+        ".tmp/profile",
+        "--output-dir",
+        ".tmp/shots"
+      ],
+      "disabled": true,
+      "alwaysAllow": []
+    }
+  }
+}
