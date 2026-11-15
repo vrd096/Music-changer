@@ -46,7 +46,9 @@ async function detectUiMode(): Promise<void> {
 }
 
 const initPromise = detectUiMode().then(() =>
-  chrome.storage.local.remove(['isDetecting', 'detectedBpm', 'detectedKey']).catch(() => {}),
+  chrome.storage.local
+    .remove(['isDetecting', 'detectedBpm', 'detectedKey', 'isDrmSite'])
+    .catch(() => {}),
 );
 
 /**

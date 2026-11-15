@@ -101,7 +101,7 @@ Dev: `vite@5.4`, `typescript@5.3.3`, `tailwindcss@4.3` + `@tailwindcss/vite`, `v
 | dispatcher → MAIN      | CustomEvent                          | `tp-command`, `tp-tabcapture-ready`                                     |
 | SW ↔ offscreen         | `chrome.runtime.sendMessage`         | `STREAM_ID`, `KILL_AUDIO`, `GET_STATE`, `STATE_UPDATE`                  |
 
-Ключи `chrome.storage`: `local` — `runtimeLog`, `eqSettings`, `isDrmSite`, `metricsState`, `sidepanelOnceTabId`; `sync` — `uiMode`.
+Ключи `chrome.storage`: `local` — `runtimeLog`, `eqSettings`, `metricsState`, `sidepanelOnceTabId`; `sync` — `uiMode`. Флаг `isDrmSite` удалён: карточка BPM/KEY больше не скрывается, статус показывает `metricsState`.
 
 ## 6. Паттерны
 

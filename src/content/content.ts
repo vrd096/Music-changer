@@ -67,7 +67,6 @@ function getStrategiesForElement(el: HTMLMediaElement): InterceptionStrategy[] {
     '\nsrc:',
     (el.src || el.currentSrc || '').substring(0, 120),
   );
-  window.postMessage({ __tp_drm: true }, '*');
   return [
     createDirectStrategy(),
     createClaimedSourceStrategy(),

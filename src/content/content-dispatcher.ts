@@ -42,10 +42,6 @@ window.addEventListener('tp-dispatcher-message', ((event: CustomEvent) => {
 }) as EventListener);
 
 window.addEventListener('message', ((event: MessageEvent) => {
-  if (event.data?.__tp_drm) {
-    chrome.storage.local.set({ isDrmSite: true }).catch(() => {});
-    return;
-  }
   if (!event.data?.__tp_metrics) return;
   const detail = event.data.detail;
   console.log('[Dispatcher] tp-metrics-update received:', detail?.type, detail?.payload);

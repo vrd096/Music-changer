@@ -61,7 +61,6 @@ export const PopupApp: React.FC = () => {
   const [metrics, setMetrics] = useState<MetricsState>(EMPTY_METRICS);
   const [, setMetricsTick] = useState(0);
   const [showMT, setShowMT] = useState(true);
-  const [isDrmSite, setIsDrmSite] = useState(false);
 
   const effectiveBpm = useMemo(() => {
     if (metrics.bpm !== null) {
@@ -102,24 +101,14 @@ export const PopupApp: React.FC = () => {
       if (data.visibleComponents)
         setVisibleComponents((prev) => ({ ...prev, ...data.visibleComponents }));
     });
-    chrome.storage.local.get(
-      ['tabcaptureNeeded', 'tabcaptureAudioUrl', 'isDrmSite', 'metricsState'],
-      (data) => {
-        if (data.tabcaptureNeeded) {
-          setTabCaptureNeeded(true);
-          setTabCaptureAudioUrl(data.tabcaptureAudioUrl || '');
-        }
-        if (isMetricsState(data.metricsState)) setMetrics(data.metricsState);
-        if (data.isDrmSite) setIsDrmSite(true);
-      },
-    );
+    chrome.storage.local.get(['tabcaptureNeeded', 'tabcaptureAudioUrl', 'metricsState'], (data) => {
+      if (data.tabcaptureNeeded) {
+        setTabCaptureNeeded(true);
+        setTabCaptureAudioUrl(data.tabcaptureAudioUrl || '');
+      }
+      if (isMetricsState(data.metricsState)) setMetrics(data.metricsState);
+    });
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-      const url = tabs[0]?.url || '';
-      // SoundCloud отдаёт обычный поток: показываем честный статус, DRM только у Spotify
-      const drm = url.includes('spotify.com');
-      setIsDrmSite(drm);
-      if (!drm) chrome.storage.local.remove('isDrmSite').catch(() => {});
-
       const tabId = tabs[0]?.id;
       if (tabId) {
         activeTabIdRef.current = tabId;
@@ -588,7 +577,7 @@ export const PopupApp: React.FC = () => {
               onPresetSelect={handlePresetSelect}
             />
           )}
-          {visibleComponents.bpmkey && !isDrmSite && (
+          {visibleComponents.bpmkey && (
             <BpmKeyCard
               bpm={effectiveBpm}
               keyCamelot={metrics.key}

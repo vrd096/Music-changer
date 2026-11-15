@@ -52,7 +52,6 @@ export const SidePanelApp: React.FC = () => {
   const [metrics, setMetrics] = useState<MetricsState>(EMPTY_METRICS);
   const [, setMetricsTick] = useState(0);
   const [showMT, setShowMT] = useState(true);
-  const [isDrmSite, setIsDrmSite] = useState(false);
 
   const effectiveBpm = useMemo(() => {
     if (metrics.bpm !== null) {
@@ -92,19 +91,10 @@ export const SidePanelApp: React.FC = () => {
       if (data.visibleComponents)
         setVisibleComponents((prev) => ({ ...prev, ...data.visibleComponents }));
     });
-    chrome.storage.local.get(['isDrmSite', 'metricsState'], (data) => {
+    chrome.storage.local.get(['metricsState'], (data) => {
       if (isMetricsState(data.metricsState)) setMetrics(data.metricsState);
-      if (data.isDrmSite) setIsDrmSite(true);
     });
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-      const url = tabs[0]?.url || '';
-      // SoundCloud отдаёт обычный поток: показываем честный статус, DRM только у Spotify
-      const drm = url.includes('spotify.com');
-      setIsDrmSite(drm);
-      if (!drm) {
-        chrome.storage.local.remove('isDrmSite').catch(() => {});
-      }
-
       const tabId = tabs[0]?.id;
       if (tabId) {
         activeTabIdRef.current = tabId;
@@ -138,9 +128,6 @@ export const SidePanelApp: React.FC = () => {
       console.log('[SidePanel] storage.onChanged:', Object.keys(changes));
       if (changes.metricsState !== undefined && isMetricsState(changes.metricsState.newValue)) {
         setMetrics(changes.metricsState.newValue);
-      }
-      if (changes.isDrmSite?.newValue) {
-        setIsDrmSite(true);
       }
     };
     chrome.storage.onChanged.addListener(handleStorageChange);
@@ -542,7 +529,7 @@ export const SidePanelApp: React.FC = () => {
               onPresetSelect={handlePresetSelect}
             />
           )}
-          {visibleComponents.bpmkey && !isDrmSite && (
+          {visibleComponents.bpmkey && (
             <BpmKeyCard
               bpm={effectiveBpm}
               keyCamelot={metrics.key}
