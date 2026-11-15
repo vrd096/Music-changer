@@ -11,7 +11,9 @@ import {
 } from './interception/strategy-preclaim';
 import { createAudioContextHookStrategy } from './interception/strategy-hook';
 import { createBufferStrategy } from './interception/strategy-buffer';
+import { createClaimedSourceStrategy } from './interception/strategy-claimed';
 import { createFallbackStrategy } from './interception/strategy-fallback';
+import { installClaimedSourceRegistry } from './interception/claimed-sources';
 import { createPipeline, type ProcessingPipeline } from './processing/pipeline';
 import type { InterceptionStrategy } from './interception/types';
 import { getOrCreateEarlyContext } from './interception/context-provider';
@@ -52,6 +54,7 @@ function getStrategiesForElement(el: HTMLMediaElement): InterceptionStrategy[] {
       createBufferStrategy({ useProxy: needsProxyFetch(caps) }),
       createAudioContextHookStrategy(2500),
       createPreClaimStrategy(),
+      createClaimedSourceStrategy(),
       createFallbackStrategy(),
     ];
   }
@@ -67,6 +70,7 @@ function getStrategiesForElement(el: HTMLMediaElement): InterceptionStrategy[] {
   window.postMessage({ __tp_drm: true }, '*');
   return [
     createDirectStrategy(),
+    createClaimedSourceStrategy(),
     createPreClaimStrategy(),
     createAudioContextHookStrategy(),
     createBufferStrategy(),
@@ -368,6 +372,9 @@ if (!(window as any)[INIT_FLAG]) {
       console.log('[Content] Universal pipeline mode — detecting media elements');
       console.log('[DEBUG] Page URL:', window.location.href);
       installPlayTrap();
+      // Ловим чужие MediaElementSource на document_start: к моменту каскада
+      // сайт вроде SoundCloud обычно уже подключил элемент к своему AudioContext.
+      installClaimedSourceRegistry();
       // Создаём контекст заранее, чтобы слушатели жеста успели его разбудить
       // до того, как каскад дойдёт до Pre-Claim.
       getOrCreateEarlyContext();

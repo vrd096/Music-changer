@@ -98,7 +98,8 @@ export const SidePanelApp: React.FC = () => {
     });
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       const url = tabs[0]?.url || '';
-      const drm = url.includes('spotify.com') || url.includes('soundcloud.com');
+      // SoundCloud отдаёт обычный поток: показываем честный статус, DRM только у Spotify
+      const drm = url.includes('spotify.com');
       setIsDrmSite(drm);
       if (!drm) {
         chrome.storage.local.remove('isDrmSite').catch(() => {});

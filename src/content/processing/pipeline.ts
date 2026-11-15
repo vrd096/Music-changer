@@ -593,6 +593,28 @@ export function createPipeline(): ProcessingPipeline {
     }
   }
 
+  /**
+   * Узлы AudioNode нельзя переносить между контекстами: при смене контекста
+   * (например, отдали готовый узел сайта через Claimed Source) строим граф заново.
+   */
+  function resetAudioNodes(): void {
+    try {
+      workletNode?.disconnect();
+    } catch {}
+    try {
+      captureNode?.disconnect();
+    } catch {}
+    try {
+      gainNode?.disconnect();
+    } catch {}
+    workletNode = null;
+    captureNode = null;
+    gainNode = null;
+    eqFilters.length = 0;
+    workletConnected = false;
+    captureReady = false;
+  }
+
   const pipeline: ProcessingPipeline = {
     connect(sourceNode: AudioNode | null, mediaEl?: HTMLMediaElement | null) {
       console.log(
@@ -637,7 +659,12 @@ export function createPipeline(): ProcessingPipeline {
       }
 
       if (sourceNode && sourceNode.context) {
-        audioContext = sourceNode.context as AudioContext;
+        const nextContext = sourceNode.context as AudioContext;
+        if (audioContext && nextContext !== audioContext) {
+          console.log('[Pipeline] audio context changed — rebuilding nodes');
+          resetAudioNodes();
+        }
+        audioContext = nextContext;
       }
 
       if (sourceNode && !isBufferSource) {
