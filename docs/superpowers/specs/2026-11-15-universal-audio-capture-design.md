@@ -139,6 +139,8 @@ export interface MetricsState {
 4. `analyzing` без heartbeat дольше 20 с → `unavailable` с причиной `analysis-timeout`. Пайплайн подтверждает анализ каждые 5 с, потому что `RealTimeBpmAnalyzer` стабилизируется до 60 с и молчание означает сбой, а не медленный расчёт.
 5. Пауза элемента → `idle`, не `unavailable` и не `analyzing`.
 6. Смена вкладки или элемента → состояние сбрасывается по `tabId`/`src`, а не остаётся глобальным.
+7. Тишина в захвате (RMS ниже `1e-4` дольше 8 с, `readyState` без данных, реклама, отцепленный video) → `unavailable` с причиной `no-signal`; при возврате сигнала статус сам возвращается в `analyzing`.
+8. Медиа короче 30 с (`duration > 0 && duration < 30`) — карточка BPM/KEY не показывается; при неизвестной длительности карточка остаётся.
 
 Хранение: `chrome.storage.local.metricsState` вместо `isDetecting`, `detectedBpm`, `detectedKey`. Читатели — [`App.tsx`](../../../src/popup/App.tsx:78) и [`sidepanel/App.tsx`](../../../src/sidepanel/App.tsx:74); поллинг каждые 500 мс убирается, остаётся `chrome.storage.onChanged`.
 

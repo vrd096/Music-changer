@@ -26,6 +26,9 @@
   "bpmReasonTabCapture": {
     "message": "Нужен захват"
   },
+  "bpmReasonNoSignal": {
+    "message": "Нет сигнала"
+  },
   "bpmReasonUnavailable": {
     "message": "Недоступно"
   }

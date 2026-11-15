@@ -15,6 +15,7 @@ import {
   EMPTY_METRICS,
   METRICS_ANALYSIS_TIMEOUT_MS,
   isMetricsState,
+  isTooShortForAnalysis,
   reportToMetricsState,
   resolveAnalysisStatus,
   resolveUnavailableReason,
@@ -72,6 +73,8 @@ export const PopupApp: React.FC = () => {
   const bpmStatus = resolveAnalysisStatus(metrics.bpmStatus, metrics.updatedAt);
   const keyStatus = resolveAnalysisStatus(metrics.keyStatus, metrics.updatedAt);
   const unavailableReason = resolveUnavailableReason(metrics);
+  // Короткие ролики (меньше 30 c) не анализируем: BPM/KEY там бессмысленны
+  const hideShortMedia = isTooShortForAnalysis(metrics);
 
   // analyzing без обновлений должен превратиться в unavailable, а не крутиться вечно
   useEffect(() => {
@@ -577,7 +580,7 @@ export const PopupApp: React.FC = () => {
               onPresetSelect={handlePresetSelect}
             />
           )}
-          {visibleComponents.bpmkey && (
+          {visibleComponents.bpmkey && !hideShortMedia && (
             <BpmKeyCard
               bpm={effectiveBpm}
               keyCamelot={metrics.key}

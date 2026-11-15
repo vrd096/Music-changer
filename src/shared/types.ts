@@ -175,6 +175,7 @@ export type MetricsUnavailableReason =
   | 'needs-gesture'
   | 'analysis-timeout'
   | 'tabcapture-needed'
+  | 'no-signal'
   | 'unknown';
 
 /** Payload of the METRICS_UPDATE message (content pipeline, legacy engine, offscreen) */
@@ -185,6 +186,8 @@ export interface MetricsReport {
   keyStatus?: AnalysisStatus;
   reason?: MetricsUnavailableReason | null;
   strategyLevel?: number;
+  /** Длительность медиа в секундах, нужна для фильтра коротких роликов */
+  duration?: number;
   /** Used only by legacy senders without explicit statuses */
   isCapturing?: boolean;
 }
@@ -198,6 +201,8 @@ export interface MetricsState {
   keyStatus: AnalysisStatus;
   reason: MetricsUnavailableReason | null;
   strategyLevel: number;
+  /** 0 = неизвестно */
+  duration: number;
   updatedAt: number;
 }
 

@@ -26,6 +26,9 @@
   "bpmReasonTabCapture": {
     "message": "Tab capture"
   },
+  "bpmReasonNoSignal": {
+    "message": "No signal"
+  },
   "bpmReasonUnavailable": {
     "message": "Unavailable"
   }

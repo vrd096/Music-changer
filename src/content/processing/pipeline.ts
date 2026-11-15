@@ -100,6 +100,12 @@ export function createPipeline(): ProcessingPipeline {
   let keyStatus: AnalysisStatus = 'idle';
   let unavailableReason: MetricsUnavailableReason | null = null;
 
+  /** Ниже этого RMS считаем, что в захват идёт тишина */
+  const SILENCE_RMS_THRESHOLD = 1e-4;
+  /** Сколько тишины терпим до honest-статуса unavailable */
+  const SILENCE_WINDOW_MS = 8000;
+  let lastSignalAt = 0;
+
   function sendMetricsUpdate(): void {
     const report: MetricsReport = {
       bpm: lastBpm,
@@ -108,6 +114,7 @@ export function createPipeline(): ProcessingPipeline {
       keyStatus,
       reason: unavailableReason,
       strategyLevel,
+      duration: mediaElement && Number.isFinite(mediaElement.duration) ? mediaElement.duration : 0,
     };
     const msg = { type: 'METRICS_UPDATE', payload: report };
     console.log('[Pipeline] sendMetricsUpdate:', report);
@@ -125,7 +132,28 @@ export function createPipeline(): ProcessingPipeline {
   function startMetricsHeartbeat(): void {
     if (metricsHeartbeat !== null) return;
     metricsHeartbeat = setInterval(() => {
-      if (bpmStatus === 'analyzing' || keyStatus === 'analyzing') sendMetricsUpdate();
+      if (bpmStatus !== 'analyzing' && keyStatus !== 'analyzing') {
+        stopMetricsHeartbeat();
+        return;
+      }
+
+      // Захват идёт, но в него приходит только тишина: элемент не отдаёт данные
+      // (autoplay, реклама, отцепленный video). Без этого «analyzing» жил бы вечно.
+      if (captureReady && Date.now() - lastSignalAt > SILENCE_WINDOW_MS) {
+        console.log(
+          '[Pipeline] no signal for',
+          Math.round((Date.now() - lastSignalAt) / 1000),
+          's — marking unavailable',
+        );
+        bpmStatus = 'unavailable';
+        keyStatus = 'unavailable';
+        unavailableReason = 'no-signal';
+        stopMetricsHeartbeat();
+        sendMetricsUpdate();
+        return;
+      }
+
+      sendMetricsUpdate();
     }, 5000);
   }
 
@@ -390,12 +418,26 @@ export function createPipeline(): ProcessingPipeline {
     captureNode.port.onmessage = (event: MessageEvent) => {
       if (event.data?.type === 'audio' && event.data.samples instanceof Float32Array) {
         chunkCount++;
+        const samples = event.data.samples;
+
+        let sum = 0;
+        for (let i = 0; i < samples.length; i++) sum += samples[i] * samples[i];
+        const rms = Math.sqrt(sum / samples.length);
+
+        if (rms >= SILENCE_RMS_THRESHOLD) {
+          lastSignalAt = Date.now();
+          // Сигнал вернулся (сняли паузу, закончилась реклама) — снова анализируем
+          if (unavailableReason === 'no-signal') {
+            console.log('[Pipeline] signal restored — resuming analysis');
+            bpmStatus = lastBpm === null ? 'analyzing' : 'done';
+            keyStatus = lastKey === null ? 'analyzing' : 'done';
+            unavailableReason = null;
+            startMetricsHeartbeat();
+            sendMetricsUpdate();
+          }
+        }
 
         if (chunkCount <= 5 || chunkCount % 100 === 0) {
-          const samples = event.data.samples;
-          let sum = 0;
-          for (let i = 0; i < samples.length; i++) sum += samples[i] * samples[i];
-          const rms = Math.sqrt(sum / samples.length);
           console.log(
             '[Pipeline] CAPTURE chunk #' + chunkCount,
             'len=' + samples.length,
@@ -403,12 +445,13 @@ export function createPipeline(): ProcessingPipeline {
           );
         }
 
-        bpmAnalyzer?.addChunk(event.data.samples);
-        keyAnalyzer?.addChunk(event.data.samples);
+        bpmAnalyzer?.addChunk(samples);
+        keyAnalyzer?.addChunk(samples);
       }
     };
 
     captureReady = true;
+    lastSignalAt = Date.now();
     bpmStatus = 'analyzing';
     keyStatus = 'analyzing';
     unavailableReason = null;

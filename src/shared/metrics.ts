@@ -21,8 +21,12 @@ export const EMPTY_METRICS: MetricsState = {
   keyStatus: 'idle',
   reason: null,
   strategyLevel: 0,
+  duration: 0,
   updatedAt: 0,
 };
+
+/** Ролики короче этого порога не анализируем — там нет смысла в BPM/KEY */
+export const MIN_ANALYZED_DURATION_S = 30;
 
 export function isMetricsState(value: unknown): value is MetricsState {
   if (!value || typeof value !== 'object') return false;
@@ -55,8 +59,14 @@ export function reportToMetricsState(
     keyStatus: report.keyStatus ?? (key !== null ? 'done' : legacyStatus),
     reason: report.reason ?? null,
     strategyLevel: report.strategyLevel ?? 0,
+    duration: typeof report.duration === 'number' && report.duration > 0 ? report.duration : 0,
     updatedAt: now,
   };
+}
+
+/** Короткие ролики не показывают BPM/KEY */
+export function isTooShortForAnalysis(metrics: MetricsState): boolean {
+  return metrics.duration > 0 && metrics.duration < MIN_ANALYZED_DURATION_S;
 }
 
 /** analyzing без обновлений дольше таймаута показывается как unavailable */

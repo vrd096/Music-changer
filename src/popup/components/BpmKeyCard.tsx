@@ -22,6 +22,7 @@ const REASON_TEXT: Record<MetricsUnavailableReason, [string, string]> = {
   'needs-gesture': ['bpmReasonPressPlay', 'Press play'],
   'analysis-timeout': ['bpmReasonNoResult', 'No result'],
   'tabcapture-needed': ['bpmReasonTabCapture', 'Tab capture'],
+  'no-signal': ['bpmReasonNoSignal', 'No signal'],
   unknown: ['bpmReasonUnavailable', 'Unavailable'],
 };
 

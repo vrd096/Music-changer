@@ -2,7 +2,9 @@ import { describe, it, expect } from 'vitest';
 import {
   EMPTY_METRICS,
   METRICS_ANALYSIS_TIMEOUT_MS,
+  MIN_ANALYZED_DURATION_S,
   isMetricsState,
+  isTooShortForAnalysis,
   reportToMetricsState,
   resolveAnalysisStatus,
   resolveUnavailableReason,
@@ -24,6 +26,7 @@ describe('reportToMetricsState', () => {
       keyStatus: 'analyzing',
       reason: null,
       strategyLevel: 4,
+      duration: 0,
       updatedAt: 1000,
     });
   });
@@ -63,6 +66,28 @@ describe('reportToMetricsState', () => {
       5,
     );
     expect(state.reason).toBe('cross-origin-no-cors');
+  });
+});
+
+describe('duration и короткие ролики', () => {
+  it('переносит длительность из отчёта', () => {
+    const state = reportToMetricsState({ bpm: null, key: null, duration: 245.7 }, 1, 5);
+    expect(state.duration).toBe(245.7);
+  });
+
+  it('игнорирует отрицательную и NaN длительность', () => {
+    expect(reportToMetricsState({ bpm: null, key: null, duration: -5 }, 1, 5).duration).toBe(0);
+    expect(reportToMetricsState({ bpm: null, key: null, duration: NaN }, 1, 5).duration).toBe(0);
+  });
+
+  it('прячет карточку для роликов короче порога', () => {
+    const short = { ...EMPTY_METRICS, duration: MIN_ANALYZED_DURATION_S - 1 };
+    const long = { ...EMPTY_METRICS, duration: MIN_ANALYZED_DURATION_S + 1 };
+    const unknown = { ...EMPTY_METRICS, duration: 0 };
+
+    expect(isTooShortForAnalysis(short)).toBe(true);
+    expect(isTooShortForAnalysis(long)).toBe(false);
+    expect(isTooShortForAnalysis(unknown)).toBe(false);
   });
 });
 
