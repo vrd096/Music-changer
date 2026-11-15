@@ -60,6 +60,8 @@ Dev: `vite@5.4`, `typescript@5.3.3`, `tailwindcss@4.3` + `@tailwindcss/vite`, `v
 | `src/content/content-dispatcher.ts` | ISOLATED-world мост MAIN ↔ `chrome.runtime` через DOM-события                             | —                                                                             |
 | `src/content/interception/`         | Стратегии перехвата + ранний `AudioContext`                                               | [`context-provider.ts`](../../src/content/interception/context-provider.ts:1) |
 | `src/content/processing/`           | `ProcessingPipeline` (граф нод, EQ, скорость, тон), `BpmAnalyzer`, `KeyAnalyzer`          | [`pipeline.ts`](../../src/content/processing/pipeline.ts:38)                  |
+| `src/content/interception/probe.ts` | Capability-пробы элемента: `kind`, `sameOrigin`, `corsEnabled`; выбор транспорта          | [`probe.ts`](../../src/content/interception/probe.ts:1)                       |
+| `src/shared/metrics.ts`             | Правила состояния BPM/KEY (`AnalysisStatus`, `MetricsState`, таймаут, heartbeat)          | [`metrics.ts`](../../src/shared/metrics.ts:1)                                 |
 | `src/content/platform-adapters/`    | Поиск медиа-элемента под конкретный сайт                                                  | [`index.ts`](../../src/content/platform-adapters/index.ts:18)                 |
 | `src/offscreen/`                    | Offscreen-документ: захват потока `tabCapture` через `AudioEngine`                        | [`offscreen.ts`](../../src/offscreen/offscreen.ts:1)                          |
 | `src/tabcapture/`                   | Отдельная вкладка-захватчик (`chrome.tabCapture`)                                         | [`tabcapture.ts`](../../src/tabcapture/tabcapture.ts:1)                       |
@@ -76,7 +78,8 @@ Dev: `vite@5.4`, `typescript@5.3.3`, `tailwindcss@4.3` + `@tailwindcss/vite`, `v
 5. **Два аудиодвижка.** `ProcessingPipeline` — универсальный; `AudioEngine` — legacy, включается только на Beatport: `const useLegacyEngine = isBeatport` ([`content.ts`](../../src/content/content.ts:14)). Не унифицировать.
 6. **Каскад.** Флаг `cascadeLock` гарантирует один прогон; `handledElements: WeakSet` защищает от повторной обработки; fallback закреплён на уровне 5.
 7. **Worklets и `rb.wasm`** обязаны лежать в корне `dist/` и быть в `web_accessible_resources` ([`manifest.json`](../../src/manifest.json:55)) — иначе страница не сможет их загрузить.
-8. **CORS Beatport** решается декларативным правилом [`rules.json`](../../src/rules.json:1), а не `fetch`-хаком.
+8. **Кросс-доменное аудио** качается через service worker: MAIN → `__tp_fetch_audio` → диспетчер → `FETCH_AUDIO` → `ArrayBuffer` → base64 → [`decodeAudioData`](../../src/content/interception/strategy-buffer.ts:1). `rules.json` остаётся только для legacy-хостов, новые CDN в него не добавляются.
+9. **Состояние BPM/KEY** живёт в `metricsState` и только в нём: `bpmStatus`/`keyStatus` независимы, `isDetecting`/`detectedBpm`/`detectedKey` удалены. Спиннер возможен только при `analyzing`, а пайплайн подтверждает анализ heartbeat-ом каждые 5 с.
 
 ### Порядок стратегий (не переставлять без теста)
 
@@ -98,7 +101,7 @@ Dev: `vite@5.4`, `typescript@5.3.3`, `tailwindcss@4.3` + `@tailwindcss/vite`, `v
 | dispatcher → MAIN      | CustomEvent                          | `tp-command`, `tp-tabcapture-ready`                                     |
 | SW ↔ offscreen         | `chrome.runtime.sendMessage`         | `STREAM_ID`, `KILL_AUDIO`, `GET_STATE`, `STATE_UPDATE`                  |
 
-Ключи `chrome.storage`: `local` — `runtimeLog`, `eqSettings`, `isDrmSite`, `detectedBpm`, `detectedKey`, `sidepanelOnceTabId`; `sync` — `uiMode`.
+Ключи `chrome.storage`: `local` — `runtimeLog`, `eqSettings`, `isDrmSite`, `metricsState`, `sidepanelOnceTabId`; `sync` — `uiMode`.
 
 ## 6. Паттерны
 

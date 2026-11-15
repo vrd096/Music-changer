@@ -1,5 +1,11 @@
 import { createWorkletLoader, type WorkletLoader } from './worklet-loader';
-import { DEFAULT_EQ_BANDS, type EqBand } from '../../shared/types';
+import {
+  DEFAULT_EQ_BANDS,
+  type AnalysisStatus,
+  type EqBand,
+  type MetricsReport,
+  type MetricsUnavailableReason,
+} from '../../shared/types';
 import type { AudioEngineState } from '../interception/types';
 import { BpmAnalyzer } from './bpm-analyzer';
 import { KeyAnalyzer } from './key-analyzer';
@@ -20,6 +26,7 @@ export interface ProcessingPipeline {
   setMasterTempo(v: boolean): void;
   getState(): AudioEngineState;
   setStrategyLevel(level: number): void;
+  setAnalysisUnavailable(reason: MetricsUnavailableReason): void;
   stopCurrentAudio(): void;
   destroy(): void;
 }
@@ -89,13 +96,21 @@ export function createPipeline(): ProcessingPipeline {
 
   let lastBpm: number | null = null;
   let lastKey: string | null = null;
+  let bpmStatus: AnalysisStatus = 'idle';
+  let keyStatus: AnalysisStatus = 'idle';
+  let unavailableReason: MetricsUnavailableReason | null = null;
 
   function sendMetricsUpdate(): void {
-    const msg = {
-      type: 'METRICS_UPDATE',
-      payload: { bpm: lastBpm, key: lastKey, isCapturing: true },
+    const report: MetricsReport = {
+      bpm: lastBpm,
+      key: lastKey,
+      bpmStatus,
+      keyStatus,
+      reason: unavailableReason,
+      strategyLevel,
     };
-    console.log('[Pipeline] sendMetricsUpdate:', { bpm: lastBpm, key: lastKey });
+    const msg = { type: 'METRICS_UPDATE', payload: report };
+    console.log('[Pipeline] sendMetricsUpdate:', report);
     try {
       window.postMessage({ __tp_metrics: true, detail: msg }, '*');
     } catch (err) {
@@ -103,13 +118,34 @@ export function createPipeline(): ProcessingPipeline {
     }
   }
 
+  // Анализатор BPM стабилизируется десятки секунд, поэтому «анализирую» подтверждаем
+  // heartbeat-ом: UI считает состояние зависшим, только если пайплайн замолчал.
+  let metricsHeartbeat: ReturnType<typeof setInterval> | null = null;
+
+  function startMetricsHeartbeat(): void {
+    if (metricsHeartbeat !== null) return;
+    metricsHeartbeat = setInterval(() => {
+      if (bpmStatus === 'analyzing' || keyStatus === 'analyzing') sendMetricsUpdate();
+    }, 5000);
+  }
+
+  function stopMetricsHeartbeat(): void {
+    if (metricsHeartbeat === null) return;
+    clearInterval(metricsHeartbeat);
+    metricsHeartbeat = null;
+  }
+
   function sendBpmResult(result: BpmResult): void {
     lastBpm = result.bpm;
+    bpmStatus = 'done';
+    if (keyStatus !== 'analyzing') stopMetricsHeartbeat();
     sendMetricsUpdate();
   }
 
   function sendKeyResult(result: KeyResult): void {
     lastKey = result.key;
+    keyStatus = 'done';
+    if (bpmStatus !== 'analyzing') stopMetricsHeartbeat();
     sendMetricsUpdate();
   }
 
@@ -156,6 +192,9 @@ export function createPipeline(): ProcessingPipeline {
     await loadSavedEqBands();
     if (!currentSource) {
       console.log('[Pipeline] No source (fallback mode) — BPM/Key not available');
+      bpmStatus = 'unavailable';
+      keyStatus = 'unavailable';
+      unavailableReason = unavailableReason ?? 'no-media';
       sendMetricsUpdate();
       return;
     }
@@ -277,6 +316,10 @@ export function createPipeline(): ProcessingPipeline {
       console.log('[Pipeline] initCaptureAndAnalyzers: resetting analyzers for new track');
       lastBpm = null;
       lastKey = null;
+      bpmStatus = 'analyzing';
+      keyStatus = 'analyzing';
+      unavailableReason = null;
+      startMetricsHeartbeat();
       bpmAnalyzer?.reset();
       keyAnalyzer?.reset();
       sendMetricsUpdate();
@@ -366,6 +409,11 @@ export function createPipeline(): ProcessingPipeline {
     };
 
     captureReady = true;
+    bpmStatus = 'analyzing';
+    keyStatus = 'analyzing';
+    unavailableReason = null;
+    startMetricsHeartbeat();
+    sendMetricsUpdate();
     console.log('[Pipeline] initCaptureAndAnalyzers: ✅ DONE, captureReady=true');
   }
 
@@ -600,6 +648,11 @@ export function createPipeline(): ProcessingPipeline {
 
       if (!sourceNode) {
         console.log('[Pipeline] Fallback mode — no source, clearing BPM/Key');
+        lastBpm = null;
+        lastKey = null;
+        bpmStatus = 'unavailable';
+        keyStatus = 'unavailable';
+        unavailableReason = unavailableReason ?? 'no-media';
         sendMetricsUpdate();
       }
 
@@ -738,6 +791,14 @@ export function createPipeline(): ProcessingPipeline {
       sendStateUpdate();
     },
 
+    setAnalysisUnavailable(reason: MetricsUnavailableReason) {
+      console.log('[Pipeline] setAnalysisUnavailable:', reason);
+      bpmStatus = 'unavailable';
+      keyStatus = 'unavailable';
+      unavailableReason = reason;
+      sendMetricsUpdate();
+    },
+
     stopCurrentAudio() {
       if (currentSource) {
         try {
@@ -751,6 +812,7 @@ export function createPipeline(): ProcessingPipeline {
 
     destroy() {
       isDestroyed = true;
+      stopMetricsHeartbeat();
       cleanupBufferElementHooks();
       stopBufferPlayback();
       try {

@@ -7,5 +7,26 @@
   },
   "appShortName": {
     "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "анализ"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Нет аудио"
+  },
+  "bpmReasonProtected": {
+    "message": "Защищённый поток"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Нажмите play"
+  },
+  "bpmReasonNoResult": {
+    "message": "Нет результата"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Нужен захват"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Недоступно"
   }
 }

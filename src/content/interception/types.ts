@@ -15,6 +15,10 @@ export interface InterceptionResult {
   sourceNode?: AudioNode;
   reason?: string;
   nextLevel?: number;
+  /** Пайплайн подключён без источника: работает только скорость и тон */
+  degraded?: boolean;
+  /** Разрешить повтор каскада при следующем воспроизведении */
+  retryOnNextPlay?: boolean;
 }
 
 export interface InterceptionStrategy {

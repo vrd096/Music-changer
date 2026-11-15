@@ -1,6 +1,7 @@
 import { runtimeLog } from '../shared/runtime-logger';
 import { isBlockedUrl, isVivExt, isYaBrowser, hasSidePanel } from '../shared/helpers';
-import type { ServiceWorkerMessage, ContentMessage } from '../shared/types';
+import type { ServiceWorkerMessage, ContentMessage, MetricsReport } from '../shared/types';
+import { EMPTY_METRICS, isMetricsState, reportToMetricsState } from '../shared/metrics';
 import { hasHostPermissions, registerContentScripts } from './content-scripts';
 import { updateBadge, highlightToolbarIcon } from './badge';
 
@@ -44,7 +45,24 @@ async function detectUiMode(): Promise<void> {
   }
 }
 
-const initPromise = detectUiMode();
+const initPromise = detectUiMode().then(() =>
+  chrome.storage.local.remove(['isDetecting', 'detectedBpm', 'detectedKey']).catch(() => {}),
+);
+
+/**
+ * Сбрасываем состояние только для отслеживаемой вкладки:
+ * навигация в другой вкладке (включая сам попап) не должна стирать анализ.
+ */
+async function resetMetricsState(tabId: number): Promise<void> {
+  try {
+    const data = await chrome.storage.local.get('metricsState');
+    const current = data.metricsState;
+    if (isMetricsState(current) && current.tabId !== null && current.tabId !== tabId) return;
+    await chrome.storage.local.set({ metricsState: { ...EMPTY_METRICS, tabId } });
+  } catch {
+    // ignore
+  }
+}
 
 async function ensureSidePanelForTab(tabId: number, setEnabled = false): Promise<void> {
   try {
@@ -118,6 +136,76 @@ async function ensureOffscreenDocument(): Promise<void> {
 
 let bpmKeyCaptureActive = false;
 let bpmKeyCaptureTabId: number | null = null;
+
+const FETCH_AUDIO_TIMEOUT_MS = 15000;
+const FETCH_AUDIO_MAX_BYTES = 32 * 1024 * 1024;
+
+interface FetchAudioMessage {
+  url?: string;
+  requestId?: string;
+}
+
+function arrayBufferToBase64(buffer: ArrayBuffer): string {
+  const bytes = new Uint8Array(buffer);
+  const chunkSize = 0x8000;
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
+/**
+ * Скачивание аудио из контекста расширения: CORS не применяется,
+ * поэтому не нужны правила под каждый CDN.
+ */
+async function handleFetchAudio(
+  msg: FetchAudioMessage,
+): Promise<{ ok: boolean; base64?: string; error?: string }> {
+  const url = typeof msg.url === 'string' ? msg.url : '';
+  if (!url.startsWith('http://') && !url.startsWith('https://')) {
+    return { ok: false, error: 'unsupported-url' };
+  }
+
+  const granted = await chrome.permissions.contains({ origins: ['*://*/*'] }).catch(() => false);
+  if (!granted) {
+    return { ok: false, error: 'no-host-permission' };
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FETCH_AUDIO_TIMEOUT_MS);
+  try {
+    const response = await fetch(url, { signal: controller.signal, credentials: 'omit' });
+    if (!response.ok) {
+      return { ok: false, error: `HTTP ${response.status}` };
+    }
+
+    const contentType = (response.headers.get('content-type') || '').toLowerCase();
+    const declaredLength = Number(response.headers.get('content-length') || 0);
+    if (declaredLength > FETCH_AUDIO_MAX_BYTES) {
+      return { ok: false, error: 'too-large' };
+    }
+    if (
+      contentType &&
+      !contentType.startsWith('audio/') &&
+      !contentType.startsWith('video/') &&
+      !contentType.includes('octet-stream')
+    ) {
+      return { ok: false, error: `not-media: ${contentType}` };
+    }
+
+    const buffer = await response.arrayBuffer();
+    if (buffer.byteLength > FETCH_AUDIO_MAX_BYTES) {
+      return { ok: false, error: 'too-large' };
+    }
+    console.log('[SW] FETCH_AUDIO ok:', url.substring(0, 120), buffer.byteLength);
+    return { ok: true, base64: arrayBufferToBase64(buffer) };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : 'fetch-failed' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 async function initiateBpmKeyCapture(tabId: number): Promise<void> {
   if (bpmKeyCaptureActive) {
@@ -434,7 +522,10 @@ chrome.tabs.onRemoved.addListener((tabId) => {
 const tabUrls = new Map<number, string>();
 
 chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
-  if (changeInfo.status === 'loading') tabUrls.delete(tabId);
+  if (changeInfo.status === 'loading') {
+    tabUrls.delete(tabId);
+    resetMetricsState(tabId);
+  }
   if (changeInfo.url) tabUrls.set(tabId, changeInfo.url);
 
   await initPromise;
@@ -476,36 +567,38 @@ chrome.runtime.onMessage.addListener((msg: any, sender, sendResponse) => {
   try {
     console.log('[SW] onMessage received:', msg.type, 'from:', sender.tab?.id);
     if (msg.type === 'METRICS_UPDATE') {
-      const p = msg.payload || msg;
-      const bpmVal = p.bpm;
-      const hasBpm = typeof bpmVal === 'number' && bpmVal > 0;
-      const hasKey = typeof p.key === 'string' && p.key.length > 0;
+      const report = (msg.payload || msg) as MetricsReport;
+      const metricsState = reportToMetricsState(report, sender.tab?.id ?? null);
       console.log(
-        '[SW] METRICS_UPDATE bpm=' +
-          bpmVal +
+        '[SW] METRICS_UPDATE → tab=' +
+          metricsState.tabId +
+          ' bpm=' +
+          metricsState.bpm +
           ' key=' +
-          p.key +
-          ' hasBpm=' +
-          hasBpm +
-          ' hasKey=' +
-          hasKey +
+          metricsState.key +
+          ' bpmStatus=' +
+          metricsState.bpmStatus +
+          ' keyStatus=' +
+          metricsState.keyStatus +
+          ' reason=' +
+          metricsState.reason +
           ' active=' +
           bpmKeyCaptureActive,
       );
-      chrome.storage.local
-        .set({
-          detectedBpm: bpmVal ?? null,
-          detectedKey: p.key ?? null,
-          isDetecting: !(hasBpm && hasKey),
-        })
-        .catch(() => {});
+      chrome.storage.local.set({ metricsState }).catch(() => {});
       sendWithRetry({ ...msg, _sourceTabId: sender.tab?.id }, 'metrics-forward');
-      if (hasBpm && bpmKeyCaptureActive) {
+      if (metricsState.bpm !== null && metricsState.bpmStatus === 'done' && bpmKeyCaptureActive) {
         console.log('[SW] Stopping BPM capture — BPM detected');
         stopBpmKeyCapture().catch(() => {});
       }
       sendResponse(true);
       return;
+    }
+    if (msg.type === 'FETCH_AUDIO') {
+      handleFetchAudio(msg as FetchAudioMessage).then(sendResponse, (err) =>
+        sendResponse({ ok: false, error: err instanceof Error ? err.message : 'fetch-failed' }),
+      );
+      return true;
     }
     if (msg.type === 'REQUEST_BPM_CAPTURE') {
       const targetTabId = msg.tabId ?? sender.tab?.id;

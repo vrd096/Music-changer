@@ -27,7 +27,10 @@
 				"browser_wait_for",
 				"browser_console_messages",
 				"browser_network_requests",
-				"browser_close"
+				"browser_close",
+				"browser_tabs",
+				"browser_navigate_back",
+				"browser_click"
 			]
 		},
 		"playwright-standalone": {

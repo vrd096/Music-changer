@@ -3,8 +3,16 @@
 // ============================================================
 
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
-import type { ServiceWorkerMessage, EqBand } from '../shared/types';
+import type { ServiceWorkerMessage, EqBand, MetricsReport, MetricsState } from '../shared/types';
 import { DEFAULT_EQ_BANDS } from '../shared/types';
+import {
+  EMPTY_METRICS,
+  METRICS_ANALYSIS_TIMEOUT_MS,
+  isMetricsState,
+  reportToMetricsState,
+  resolveAnalysisStatus,
+  resolveUnavailableReason,
+} from '../shared/metrics';
 import { useTheme } from '../shared/hooks/useTheme';
 import { HistoryPage } from '../shared/components/HistoryPage';
 import { TonalityCard } from '../popup/components/TonalityCard';
@@ -41,18 +49,31 @@ export const SidePanelApp: React.FC = () => {
   const [eqEnabled, setEqEnabled] = useState(false);
   const [eqBands, setEqBands] = useState<EqBand[]>(DEFAULT_EQ_BANDS.map((b) => ({ ...b })));
   const [masterTempo, setMasterTempo] = useState(false);
-  const [detectedBpm, setDetectedBpm] = useState<number | null>(null);
-  const [detectedKey, setDetectedKey] = useState<string | null>(null);
-  const [isDetecting, setIsDetecting] = useState(false);
+  const [metrics, setMetrics] = useState<MetricsState>(EMPTY_METRICS);
+  const [, setMetricsTick] = useState(0);
   const [showMT, setShowMT] = useState(true);
   const [isDrmSite, setIsDrmSite] = useState(false);
 
   const effectiveBpm = useMemo(() => {
-    if (detectedBpm !== null) {
-      return Math.round(detectedBpm * speed);
+    if (metrics.bpm !== null) {
+      return Math.round(metrics.bpm * speed);
     }
     return null;
-  }, [detectedBpm, speed]);
+  }, [metrics.bpm, speed]);
+
+  const bpmStatus = resolveAnalysisStatus(metrics.bpmStatus, metrics.updatedAt);
+  const keyStatus = resolveAnalysisStatus(metrics.keyStatus, metrics.updatedAt);
+  const unavailableReason = resolveUnavailableReason(metrics);
+
+  // analyzing без обновлений должен превратиться в unavailable, а не крутиться вечно
+  useEffect(() => {
+    if (metrics.bpmStatus !== 'analyzing' && metrics.keyStatus !== 'analyzing') return;
+    const timer = setTimeout(
+      () => setMetricsTick((value) => value + 1),
+      METRICS_ANALYSIS_TIMEOUT_MS + 100,
+    );
+    return () => clearTimeout(timer);
+  }, [metrics.bpmStatus, metrics.keyStatus, metrics.updatedAt]);
 
   const [uiMode, setUiMode] = useState<string>('popup');
   const [visibleComponents, setVisibleComponents] = useState<Record<string, boolean>>({
@@ -71,8 +92,8 @@ export const SidePanelApp: React.FC = () => {
       if (data.visibleComponents)
         setVisibleComponents((prev) => ({ ...prev, ...data.visibleComponents }));
     });
-    chrome.storage.local.get(['isDetecting', 'isDrmSite'], (data) => {
-      if (data.isDetecting !== undefined) setIsDetecting(data.isDetecting);
+    chrome.storage.local.get(['isDrmSite', 'metricsState'], (data) => {
+      if (isMetricsState(data.metricsState)) setMetrics(data.metricsState);
       if (data.isDrmSite) setIsDrmSite(true);
     });
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
@@ -114,23 +135,16 @@ export const SidePanelApp: React.FC = () => {
     });
     const handleStorageChange = (changes: Record<string, chrome.storage.StorageChange>) => {
       console.log('[SidePanel] storage.onChanged:', Object.keys(changes));
-      if (changes.isDetecting !== undefined) {
-        console.log('[SidePanel] storage.onChanged isDetecting:', changes.isDetecting.newValue);
-        setIsDetecting(changes.isDetecting.newValue);
+      if (changes.metricsState !== undefined && isMetricsState(changes.metricsState.newValue)) {
+        setMetrics(changes.metricsState.newValue);
       }
       if (changes.isDrmSite?.newValue) {
         setIsDrmSite(true);
       }
     };
     chrome.storage.onChanged.addListener(handleStorageChange);
-    const pollInterval = setInterval(() => {
-      chrome.storage.local.get(['isDetecting'], (data) => {
-        if (data.isDetecting !== undefined) setIsDetecting(data.isDetecting);
-      });
-    }, 1000);
     return () => {
       chrome.storage.onChanged.removeListener(handleStorageChange);
-      clearInterval(pollInterval);
     };
   }, []);
   const getActiveTabId = useCallback(async (): Promise<number | null> => {
@@ -208,10 +222,8 @@ export const SidePanelApp: React.FC = () => {
         ) {
           return;
         }
-        const p = msg.payload || msg;
-        if (p.bpm !== undefined) setDetectedBpm(p.bpm);
-        if (p.key !== undefined) setDetectedKey(p.key);
-        if (p.isCapturing) setIsDetecting(false);
+        const report = (msg.payload || msg) as MetricsReport;
+        setMetrics(reportToMetricsState(report, activeTabIdRef.current));
         return;
       }
       if (msg.sender === 'service-worker' && msg.command === 'connect') {
@@ -219,17 +231,13 @@ export const SidePanelApp: React.FC = () => {
         else {
           const isNewTab = msg.tabId && activeTabIdRef.current !== msg.tabId;
           setConnectionStatus('connected');
-          setIsDetecting(true);
           if (msg.tabId) activeTabIdRef.current = msg.tabId;
           if (isNewTab) {
-            setDetectedBpm(null);
-            setDetectedKey(null);
+            setMetrics({ ...EMPTY_METRICS, tabId: msg.tabId ?? null });
             setSpeed(1);
             setBpm(128);
             setSemitone(0);
-            chrome.storage.local
-              .remove(['detectedBpm', 'detectedKey', 'popupSpeed', 'popupSemitone'])
-              .catch(() => {});
+            chrome.storage.local.remove(['popupSpeed', 'popupSemitone']).catch(() => {});
           }
           if (msg.altUrl) {
             const url = msg.altUrl;
@@ -263,14 +271,23 @@ export const SidePanelApp: React.FC = () => {
               }
             })();
           }
-          chrome.storage.local.get(['popupSpeed', 'popupSemitone', 'popupMasterTempo'], (data) => {
-            if (data.popupSpeed !== undefined) {
-              setSpeed(data.popupSpeed);
-              setBpm(Math.round(data.popupSpeed * 128));
-            }
-            if (data.popupSemitone !== undefined) setSemitone(data.popupSemitone);
-            if (data.popupMasterTempo !== undefined) setMasterTempo(data.popupMasterTempo);
-          });
+          chrome.storage.local.get(
+            ['popupSpeed', 'popupSemitone', 'popupMasterTempo', 'metricsState'],
+            (data) => {
+              if (data.popupSpeed !== undefined) {
+                setSpeed(data.popupSpeed);
+                setBpm(Math.round(data.popupSpeed * 128));
+              }
+              if (data.popupSemitone !== undefined) setSemitone(data.popupSemitone);
+              if (data.popupMasterTempo !== undefined) setMasterTempo(data.popupMasterTempo);
+              if (
+                isMetricsState(data.metricsState) &&
+                data.metricsState.tabId === (msg.tabId ?? null)
+              ) {
+                setMetrics(data.metricsState);
+              }
+            },
+          );
         }
       }
     };
@@ -510,7 +527,7 @@ export const SidePanelApp: React.FC = () => {
               onSpeedChange={handleSpeedChange}
               onMasterTempoToggle={handleMasterTempoToggle}
               onReset={handleResetSpeed}
-              detectedBpm={detectedBpm}
+              detectedBpm={metrics.bpm}
             />
           )}
           {visibleComponents.eq && (
@@ -525,7 +542,13 @@ export const SidePanelApp: React.FC = () => {
             />
           )}
           {visibleComponents.bpmkey && !isDrmSite && (
-            <BpmKeyCard bpm={effectiveBpm} keyCamelot={detectedKey} isLoading={isDetecting} />
+            <BpmKeyCard
+              bpm={effectiveBpm}
+              keyCamelot={metrics.key}
+              bpmStatus={bpmStatus}
+              keyStatus={keyStatus}
+              reason={unavailableReason}
+            />
           )}
         </>
       )}

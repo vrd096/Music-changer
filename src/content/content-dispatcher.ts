@@ -50,10 +50,6 @@ window.addEventListener('message', ((event: MessageEvent) => {
   const detail = event.data.detail;
   console.log('[Dispatcher] tp-metrics-update received:', detail?.type, detail?.payload);
   if (!detail) return;
-  const p = detail.payload || detail;
-  if (p.bpm === null || p.key === null) {
-    chrome.storage.local.set({ detectedBpm: null, detectedKey: null }).catch(() => {});
-  }
   chrome.runtime.sendMessage(detail, () => {
     if (chrome.runtime.lastError) {
       console.warn('[Dispatcher] sendMessage failed:', chrome.runtime.lastError.message);
@@ -66,6 +62,41 @@ window.addEventListener('message', ((event: MessageEvent) => {
 window.addEventListener('tp-request-bpm-capture', ((_event: CustomEvent) => {
   console.log('[Dispatcher] tp-request-bpm-capture received');
   chrome.runtime.sendMessage({ type: 'REQUEST_BPM_CAPTURE' }, () => void chrome.runtime.lastError);
+}) as EventListener);
+
+interface ProxyFetchRequest {
+  __tp_fetch_audio?: boolean;
+  requestId?: string;
+  url?: string;
+}
+
+interface ProxyFetchResult {
+  ok?: boolean;
+  base64?: string;
+  error?: string;
+}
+
+// MAIN world не может обойти CORS — качаем через service worker
+window.addEventListener('message', ((event: MessageEvent) => {
+  const data = event.data as ProxyFetchRequest;
+  if (!data?.__tp_fetch_audio || !data.requestId || !data.url) return;
+  console.log('[Dispatcher] fetch request:', data.url.substring(0, 120));
+  chrome.runtime.sendMessage(
+    { type: 'FETCH_AUDIO', requestId: data.requestId, url: data.url },
+    (response: ProxyFetchResult | undefined) => {
+      const lastError = chrome.runtime.lastError?.message;
+      window.postMessage(
+        {
+          __tp_fetch_audio_result: true,
+          requestId: data.requestId,
+          ok: !lastError && !!response?.ok,
+          base64: response?.base64,
+          error: lastError || response?.error,
+        },
+        '*',
+      );
+    },
+  );
 }) as EventListener);
 
 chrome.runtime.onMessage.addListener((msg: any) => {

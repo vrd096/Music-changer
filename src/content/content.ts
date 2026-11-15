@@ -1,4 +1,5 @@
 import { isBlockedUrl } from '../shared/helpers';
+import type { MetricsUnavailableReason } from '../shared/types';
 import { INIT_FLAG, isBeatport } from './media-detection';
 import { createAudioEngine, type AudioEngineAPI } from './audio-engine';
 import { createMediaDetector } from './interception/detector';
@@ -14,12 +15,14 @@ import { createFallbackStrategy } from './interception/strategy-fallback';
 import { createPipeline, type ProcessingPipeline } from './processing/pipeline';
 import type { InterceptionStrategy } from './interception/types';
 import { getOrCreateEarlyContext } from './interception/context-provider';
+import { needsProxyFetch, probeMedia } from './interception/probe';
 
 const useLegacyEngine = isBeatport;
 
 let pipeline: ProcessingPipeline | null = null;
 let audioEngine: AudioEngineAPI | null = null;
 let pipelineActive = false;
+let degradedActive = false;
 let currentStrategyLevel = 0;
 let activeMediaElement: HTMLMediaElement | null = null;
 let lastConnectedSrc = '';
@@ -36,14 +39,17 @@ function isDirectHttpAudio(el: HTMLMediaElement): boolean {
 
 function getStrategiesForElement(el: HTMLMediaElement): InterceptionStrategy[] {
   if (isDirectHttpAudio(el)) {
+    const caps = probeMedia(el);
     console.log(
       '[Content] %c<audio> + direct HTTP URL detected — Buffer Fetch → Hook → PreClaim → Fallback',
       'color: orange',
       '\nsrc:',
       (el.src || el.currentSrc || '').substring(0, 120),
+      '\ncaps:',
+      JSON.stringify(caps),
     );
     return [
-      createBufferStrategy(),
+      createBufferStrategy({ useProxy: needsProxyFetch(caps) }),
       createAudioContextHookStrategy(2500),
       createPreClaimStrategy(),
       createFallbackStrategy(),
@@ -70,6 +76,14 @@ function getStrategiesForElement(el: HTMLMediaElement): InterceptionStrategy[] {
 
 const mediaPauseCleanup = new WeakMap<HTMLMediaElement, () => void>();
 
+function toUnavailableReason(failureReason?: string): MetricsUnavailableReason {
+  const reason = (failureReason || '').toLowerCase();
+  if (reason.includes('cross-origin') || reason.includes('cors')) return 'cross-origin-no-cors';
+  if (reason.includes('gesture')) return 'needs-gesture';
+  if (reason.includes('tabcapture')) return 'tabcapture-needed';
+  return 'unknown';
+}
+
 function attachPauseClearBpm(el: HTMLMediaElement): void {
   if (mediaPauseCleanup.has(el)) return;
   const onPause = () => {
@@ -77,7 +91,10 @@ function attachPauseClearBpm(el: HTMLMediaElement): void {
       window.postMessage(
         {
           __tp_metrics: true,
-          detail: { type: 'METRICS_UPDATE', payload: { bpm: null, key: null } },
+          detail: {
+            type: 'METRICS_UPDATE',
+            payload: { bpm: null, key: null, bpmStatus: 'idle', keyStatus: 'idle', reason: null },
+          },
         },
         '*',
       );
@@ -89,7 +106,7 @@ function attachPauseClearBpm(el: HTMLMediaElement): void {
   mediaPauseCleanup.set(el, () => el.removeEventListener('pause', onPause));
 }
 
-function applyFallback(el: HTMLMediaElement): void {
+function applyFallback(el: HTMLMediaElement, failureReason?: string): void {
   console.log('[Content] All strategies failed — applying Fallback (Level 5)');
   activeMediaElement = el;
   attachPauseClearBpm(el);
@@ -110,7 +127,11 @@ function applyFallback(el: HTMLMediaElement): void {
 
   pipeline?.connect(sourceNode, el);
   pipeline?.setStrategyLevel(5);
+  if (!sourceNode) {
+    pipeline?.setAnalysisUnavailable(toUnavailableReason(failureReason));
+  }
   pipelineActive = true;
+  degradedActive = !sourceNode;
   currentStrategyLevel = 5;
   lastConnectedSrc = el.src || el.currentSrc || '';
   handledElements.add(el);
@@ -178,6 +199,7 @@ async function tryCascadeStrategies(
 
   console.log('[Content] Starting cascade with', strategies.length, 'strategies');
   let resolveLock: () => void;
+  let lastFailureReason: string | undefined;
   cascadeLock = new Promise<void>((r) => {
     resolveLock = r;
   });
@@ -215,7 +237,11 @@ async function tryCascadeStrategies(
         );
         pipeline?.connect(result.sourceNode ?? null, el);
         pipeline?.setStrategyLevel(strategy.level);
+        if (result.degraded) {
+          pipeline?.setAnalysisUnavailable(toUnavailableReason(result.reason));
+        }
         pipelineActive = true;
+        degradedActive = result.degraded === true;
         currentStrategyLevel = strategy.level;
         activeMediaElement = el;
         attachPauseClearBpm(el);
@@ -226,14 +252,16 @@ async function tryCascadeStrategies(
         setTimeout(() => pipeline?.setSemitone(0), 100);
         return;
       }
+      lastFailureReason = result.reason;
     } catch (err) {
       console.warn('[Content]', strategy.name, 'threw:', err);
+      lastFailureReason = (err as Error)?.message;
       continue;
     }
   }
 
   if (!pipelineActive) {
-    applyFallback(el);
+    applyFallback(el, lastFailureReason);
   }
   resolveLock!();
   cascadeLock = null;
@@ -348,7 +376,8 @@ if (!(window as any)[INIT_FLAG]) {
       // перехватываем только тот элемент, который реально начал играть.
       window.addEventListener('tp-media-play', ((event: CustomEvent) => {
         const el = event.detail as HTMLMediaElement;
-        if (!el || pipelineActive || handledElements.has(el)) return;
+        if (!el) return;
+        if (!degradedActive && (pipelineActive || handledElements.has(el))) return;
         console.log('[Content] Media started playing — cascading for this element');
         tryCascadeStrategies(el, getStrategiesForElement(el));
       }) as EventListener);

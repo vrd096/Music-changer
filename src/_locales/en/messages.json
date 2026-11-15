@@ -7,5 +7,26 @@
   },
   "appShortName": {
     "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "analyzing"
+  },
+  "bpmReasonNoMedia": {
+    "message": "No audio"
+  },
+  "bpmReasonProtected": {
+    "message": "Protected"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Press play"
+  },
+  "bpmReasonNoResult": {
+    "message": "No result"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Tab capture"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Unavailable"
   }
 }
