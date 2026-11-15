@@ -3,7 +3,11 @@ import { INIT_FLAG, isBeatport } from './media-detection';
 import { createAudioEngine, type AudioEngineAPI } from './audio-engine';
 import { createMediaDetector } from './interception/detector';
 import { createDirectStrategy } from './interception/strategy-direct';
-import { createPreClaimStrategy } from './interception/strategy-preclaim';
+import {
+  createPreClaimStrategy,
+  hasPlayed,
+  installPlayTrap,
+} from './interception/strategy-preclaim';
 import { createAudioContextHookStrategy } from './interception/strategy-hook';
 import { createBufferStrategy } from './interception/strategy-buffer';
 import { createFallbackStrategy } from './interception/strategy-fallback';
@@ -40,7 +44,7 @@ function getStrategiesForElement(el: HTMLMediaElement): InterceptionStrategy[] {
     );
     return [
       createBufferStrategy(),
-      createAudioContextHookStrategy(),
+      createAudioContextHookStrategy(2500),
       createPreClaimStrategy(),
       createFallbackStrategy(),
     ];
@@ -335,7 +339,20 @@ if (!(window as any)[INIT_FLAG]) {
     } else {
       console.log('[Content] Universal pipeline mode — detecting media elements');
       console.log('[DEBUG] Page URL:', window.location.href);
+      installPlayTrap();
+      // Создаём контекст заранее, чтобы слушатели жеста успели его разбудить
+      // до того, как каскад дойдёт до Pre-Claim.
+      getOrCreateEarlyContext();
       pipeline = createPipeline();
+      // Страницы с десятками <audio> (прелоады) не должны занимать каскад:
+      // перехватываем только тот элемент, который реально начал играть.
+      window.addEventListener('tp-media-play', ((event: CustomEvent) => {
+        const el = event.detail as HTMLMediaElement;
+        if (!el || pipelineActive || handledElements.has(el)) return;
+        console.log('[Content] Media started playing — cascading for this element');
+        tryCascadeStrategies(el, getStrategiesForElement(el));
+      }) as EventListener);
+
       const detector = createMediaDetector();
       detector.onElement((el) => {
         console.log(
@@ -346,6 +363,11 @@ if (!(window as any)[INIT_FLAG]) {
           'paused=' + el.paused,
           'duration=' + el.duration,
         );
+        if (el.paused && !hasPlayed(el)) {
+          console.log('[Content] Skipping paused preload element — waiting for playback');
+          return;
+        }
+
         const strategies = getStrategiesForElement(el);
         tryCascadeStrategies(el, strategies);
       });

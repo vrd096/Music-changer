@@ -21,7 +21,11 @@ function muteOriginalElement(el: HTMLMediaElement): void {
   }
 }
 
-async function fetchAndDecode(url: string, ctx: AudioContext, signal: AbortSignal): Promise<AudioBuffer> {
+async function fetchAndDecode(
+  url: string,
+  ctx: AudioContext,
+  signal: AbortSignal,
+): Promise<AudioBuffer> {
   if (ctx.state === 'suspended') {
     await ctx.resume();
   }
@@ -67,6 +71,19 @@ export function createBufferStrategy(): InterceptionStrategy {
       return fetchAndDecode(src, ctx, abortController.signal)
         .then((audioBuffer) => {
           clearTimeout(timeout);
+
+          if (ctx.state !== 'running') {
+            console.warn(
+              '[BufferFetch] AudioContext suspended (autoplay policy) — element left untouched, waiting for user gesture',
+            );
+            return {
+              success: false,
+              strategy: 4,
+              reason: 'AudioContext suspended — needs user gesture',
+              nextLevel: 5,
+            } satisfies InterceptionResult;
+          }
+
           muteOriginalElement(el);
           const bufferSource = ctx.createBufferSource();
           bufferSource.buffer = audioBuffer;

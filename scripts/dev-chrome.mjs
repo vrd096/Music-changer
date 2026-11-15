@@ -13,12 +13,21 @@
  */
 
 import { spawn } from 'child_process';
-import { existsSync, mkdirSync, readdirSync } from 'fs';
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'fs';
 import { resolve, dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = resolve(ROOT, 'dist');
+const DEV_DIST = resolve(ROOT, '.tmp', 'dist-dev');
 const PROFILE = process.env.PROFILE_DIR
   ? resolve(ROOT, process.env.PROFILE_DIR)
   : resolve(ROOT, '.tmp', 'profile');
@@ -69,13 +78,34 @@ if (!chromePath) {
   process.exit(1);
 }
 
+/**
+ * Копирует dist/ в .tmp/dist-dev и добавляет host_permissions, чтобы контент-скрипты
+ * регистрировались без ручной выдачи optional_host_permissions.
+ */
+function prepareDevDist() {
+  prepareDir(DEV_DIST);
+  cpSync(DIST, DEV_DIST, { recursive: true });
+  const manifestPath = join(DEV_DIST, 'manifest.json');
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  manifest.host_permissions = ['*://*/*'];
+  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
+  return DEV_DIST;
+}
+
+function prepareDir(dir) {
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+}
+
+const EXTENSION_DIR = process.env.NO_DEV_MANIFEST ? DIST : prepareDevDist();
+
 mkdirSync(PROFILE, { recursive: true });
 
 const args = [
   `--remote-debugging-port=${PORT}`,
   `--user-data-dir=${PROFILE}`,
-  `--disable-extensions-except=${DIST}`,
-  `--load-extension=${DIST}`,
+  `--disable-extensions-except=${EXTENSION_DIR}`,
+  `--load-extension=${EXTENSION_DIR}`,
   '--no-first-run',
   '--no-default-browser-check',
   '--autoplay-policy=no-user-gesture-required',
@@ -85,7 +115,7 @@ const args = [
 ];
 
 console.log(`🚀 Chrome: ${chromePath}`);
-console.log(`📦 Расширение: ${DIST}`);
+console.log(`📦 Расширение: ${EXTENSION_DIR}`);
 console.log(`🗂️  Профиль: ${PROFILE}`);
 console.log(`🔌 CDP: http://127.0.0.1:${PORT}`);
 

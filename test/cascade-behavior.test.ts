@@ -237,7 +237,7 @@ describe('Strategy Cascade — Behavioral Tests', () => {
       const strategies = [
         createDirectStrategy(),
         createPreClaimStrategy(),
-        createAudioContextHookStrategy(),
+        createAudioContextHookStrategy(20),
         createBufferStrategy(),
         createFallbackStrategy(),
       ];
@@ -253,6 +253,6 @@ describe('Strategy Cascade — Behavioral Tests', () => {
       expect(results.length).toBe(5);
       expect(results[0]).toEqual({ level: 1, success: false });
       expect(results[4]).toEqual({ level: 5, success: true });
-    });
+    }, 20000);
   });
 });

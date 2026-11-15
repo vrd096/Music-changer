@@ -199,7 +199,14 @@ export const PopupApp: React.FC = () => {
     try {
       const urlObj = new URL(url);
       const pattern = `${urlObj.protocol}//${urlObj.hostname}/*`;
-      const granted = await chrome.permissions.request({ origins: [pattern] });
+
+      // Аудио обычно лежит на отдельном CDN-хосте, а modifyHeaders работает
+      // только при наличии разрешения на сам URL запроса — поэтому просим все сайты.
+      let granted = await chrome.permissions.request({ origins: ['*://*/*'] }).catch(() => false);
+      if (!granted) {
+        granted = await chrome.permissions.request({ origins: [pattern] }).catch(() => false);
+      }
+
       if (granted) {
         setPendingHostUrl(null);
         setConnectionStatus('connecting');
@@ -299,14 +306,21 @@ export const PopupApp: React.FC = () => {
               }
             })();
           }
-          chrome.storage.local.get(['popupSpeed', 'popupSemitone', 'popupMasterTempo'], (data) => {
-            if (data.popupSpeed !== undefined) {
-              setSpeed(data.popupSpeed);
-              setBpm(Math.round(data.popupSpeed * 128));
-            }
-            if (data.popupSemitone !== undefined) setSemitone(data.popupSemitone);
-            if (data.popupMasterTempo !== undefined) setMasterTempo(data.popupMasterTempo);
-          });
+          chrome.storage.local.get(
+            ['popupSpeed', 'popupSemitone', 'popupMasterTempo', 'detectedBpm', 'detectedKey'],
+            (data) => {
+              if (data.popupSpeed !== undefined) {
+                setSpeed(data.popupSpeed);
+                setBpm(Math.round(data.popupSpeed * 128));
+              }
+              if (data.popupSemitone !== undefined) setSemitone(data.popupSemitone);
+              if (data.popupMasterTempo !== undefined) setMasterTempo(data.popupMasterTempo);
+              if (typeof data.detectedBpm === 'number') setDetectedBpm(data.detectedBpm);
+              if (typeof data.detectedKey === 'string' && data.detectedKey) {
+                setDetectedKey(data.detectedKey);
+              }
+            },
+          );
         }
       }
     };
