@@ -10,7 +10,6 @@ import type {
   MetricsUnavailableReason,
 } from './types';
 
-/** Дольше этого статус analyzing считается зависшим */
 export const METRICS_ANALYSIS_TIMEOUT_MS = 20000;
 
 export const EMPTY_METRICS: MetricsState = {
@@ -22,10 +21,10 @@ export const EMPTY_METRICS: MetricsState = {
   reason: null,
   strategyLevel: 0,
   duration: 0,
+  speedAvailable: true,
   updatedAt: 0,
 };
 
-/** Ролики короче этого порога не анализируем — там нет смысла в BPM/KEY */
 export const MIN_ANALYZED_DURATION_S = 30;
 
 export function isMetricsState(value: unknown): value is MetricsState {
@@ -38,10 +37,6 @@ export function isMetricsState(value: unknown): value is MetricsState {
   );
 }
 
-/**
- * Собирает MetricsState из отчёта content-скрипта.
- * Отчёты без явных статусов (legacy engine, offscreen) выводятся из isCapturing.
- */
 export function reportToMetricsState(
   report: MetricsReport,
   tabId: number | null,
@@ -60,16 +55,15 @@ export function reportToMetricsState(
     reason: report.reason ?? null,
     strategyLevel: report.strategyLevel ?? 0,
     duration: typeof report.duration === 'number' && report.duration > 0 ? report.duration : 0,
+    speedAvailable: report.speedAvailable !== false,
     updatedAt: now,
   };
 }
 
-/** Короткие ролики не показывают BPM/KEY */
 export function isTooShortForAnalysis(metrics: MetricsState): boolean {
   return metrics.duration > 0 && metrics.duration < MIN_ANALYZED_DURATION_S;
 }
 
-/** analyzing без обновлений дольше таймаута показывается как unavailable */
 export function resolveAnalysisStatus(
   status: AnalysisStatus,
   updatedAt: number,
@@ -81,7 +75,6 @@ export function resolveAnalysisStatus(
   return status;
 }
 
-/** Причина недоступности: явная из отчёта либо выведенная из таймаута */
 export function resolveUnavailableReason(
   metrics: MetricsState,
   now: number = Date.now(),

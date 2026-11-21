@@ -42,6 +42,10 @@ window.addEventListener('tp-dispatcher-message', ((event: CustomEvent) => {
 }) as EventListener);
 
 window.addEventListener('message', ((event: MessageEvent) => {
+  if (event.data?.__tp_needs_tabcapture) {
+    chrome.storage.local.set({ tabcaptureNeeded: true }).catch(() => {});
+    return;
+  }
   if (!event.data?.__tp_metrics) return;
   const detail = event.data.detail;
   console.log('[Dispatcher] tp-metrics-update received:', detail?.type, detail?.payload);
@@ -60,6 +64,15 @@ window.addEventListener('tp-request-bpm-capture', ((_event: CustomEvent) => {
   chrome.runtime.sendMessage({ type: 'REQUEST_BPM_CAPTURE' }, () => void chrome.runtime.lastError);
 }) as EventListener);
 
+document.addEventListener('tp-tabcapture-command', ((event: CustomEvent) => {
+  const detail = event.detail;
+  if (!detail || typeof detail !== 'object') return;
+  console.log('[Dispatcher] tp-tabcapture-command:', JSON.stringify(detail));
+  chrome.runtime.sendMessage({ type: 'TABCAPTURE_COMMAND', params: detail }, () => {
+    void chrome.runtime.lastError;
+  });
+}) as EventListener);
+
 interface ProxyFetchRequest {
   __tp_fetch_audio?: boolean;
   requestId?: string;
@@ -72,7 +85,6 @@ interface ProxyFetchResult {
   error?: string;
 }
 
-// MAIN world не может обойти CORS — качаем через service worker
 window.addEventListener('message', ((event: MessageEvent) => {
   const data = event.data as ProxyFetchRequest;
   if (!data?.__tp_fetch_audio || !data.requestId || !data.url) return;
@@ -157,7 +169,6 @@ chrome.runtime.onMessage.addListener((msg: any, _sender, sendResponse) => {
 if (!(window as any)[INIT_FLAG]) {
   (window as any)[INIT_FLAG] = true;
 
-  // Expose extension origin for MAIN world via DOM (shared across worlds)
   document.documentElement.dataset.tpExtensionOrigin = extensionOrigin;
 
   if (!isBlockedUrl(window.location.href)) {

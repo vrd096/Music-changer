@@ -64,10 +64,8 @@ export const SidePanelApp: React.FC = () => {
   const bpmStatus = resolveAnalysisStatus(metrics.bpmStatus, metrics.updatedAt);
   const keyStatus = resolveAnalysisStatus(metrics.keyStatus, metrics.updatedAt);
   const unavailableReason = resolveUnavailableReason(metrics);
-  // Короткие ролики (меньше 30 c) не анализируем: BPM/KEY там бессмысленны
-  const hideShortMedia = isTooShortForAnalysis(metrics);
+  const hideShortMedia = metrics.speedAvailable !== false && isTooShortForAnalysis(metrics);
 
-  // analyzing без обновлений должен превратиться в unavailable, а не крутиться вечно
   useEffect(() => {
     if (metrics.bpmStatus !== 'analyzing' && metrics.keyStatus !== 'analyzing') return;
     const timer = setTimeout(
@@ -94,13 +92,14 @@ export const SidePanelApp: React.FC = () => {
       if (data.visibleComponents)
         setVisibleComponents((prev) => ({ ...prev, ...data.visibleComponents }));
     });
-    chrome.storage.local.get(['metricsState'], (data) => {
-      if (isMetricsState(data.metricsState)) setMetrics(data.metricsState);
-    });
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       const tabId = tabs[0]?.id;
       if (tabId) {
         activeTabIdRef.current = tabId;
+        chrome.storage.local.get(['metricsState'], (stateData) => {
+          const saved = stateData.metricsState;
+          if (isMetricsState(saved) && saved.tabId === tabId) setMetrics(saved);
+        });
         chrome.storage.local.get(['eqSettings'], (data) => {
           const saved = data['eqSettings'];
           if (saved && typeof saved === 'object') {
@@ -130,7 +129,9 @@ export const SidePanelApp: React.FC = () => {
     const handleStorageChange = (changes: Record<string, chrome.storage.StorageChange>) => {
       console.log('[SidePanel] storage.onChanged:', Object.keys(changes));
       if (changes.metricsState !== undefined && isMetricsState(changes.metricsState.newValue)) {
-        setMetrics(changes.metricsState.newValue);
+        const next = changes.metricsState.newValue;
+        const tabId = activeTabIdRef.current;
+        if (tabId === null || next.tabId === null || next.tabId === tabId) setMetrics(next);
       }
     };
     chrome.storage.onChanged.addListener(handleStorageChange);
@@ -507,7 +508,7 @@ export const SidePanelApp: React.FC = () => {
               onReset={handleResetTonality}
             />
           )}
-          {visibleComponents.speed && (
+          {visibleComponents.speed && metrics.speedAvailable !== false && (
             <SpeedCard
               mediaType={mediaType}
               bpm={bpm}

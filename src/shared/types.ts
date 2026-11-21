@@ -178,7 +178,6 @@ export type MetricsUnavailableReason =
   | 'no-signal'
   | 'unknown';
 
-/** Payload of the METRICS_UPDATE message (content pipeline, legacy engine, offscreen) */
 export interface MetricsReport {
   bpm: number | null;
   key: string | null;
@@ -186,13 +185,11 @@ export interface MetricsReport {
   keyStatus?: AnalysisStatus;
   reason?: MetricsUnavailableReason | null;
   strategyLevel?: number;
-  /** Длительность медиа в секундах, нужна для фильтра коротких роликов */
   duration?: number;
-  /** Used only by legacy senders without explicit statuses */
+  speedAvailable?: boolean;
   isCapturing?: boolean;
 }
 
-/** BPM/KEY state, scoped to a single tab */
 export interface MetricsState {
   tabId: number | null;
   bpm: number | null;
@@ -201,12 +198,11 @@ export interface MetricsState {
   keyStatus: AnalysisStatus;
   reason: MetricsUnavailableReason | null;
   strategyLevel: number;
-  /** 0 = неизвестно */
   duration: number;
+  speedAvailable: boolean;
   updatedAt: number;
 }
 
-/** Settings */
 export interface Settings {
   uiLanguage: string;
   termLanguage: string;

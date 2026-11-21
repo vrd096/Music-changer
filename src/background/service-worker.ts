@@ -139,6 +139,27 @@ async function ensureOffscreenDocument(): Promise<void> {
 let bpmKeyCaptureActive = false;
 let bpmKeyCaptureTabId: number | null = null;
 
+const CAPTURE_STATE_KEY = 'tpCaptureState';
+
+async function persistCaptureState(active: boolean, tabId: number | null): Promise<void> {
+  try {
+    await chrome.storage.session.set({ [CAPTURE_STATE_KEY]: { active, tabId } });
+  } catch {
+    // ignore
+  }
+}
+
+async function isCaptureActive(): Promise<boolean> {
+  if (bpmKeyCaptureActive) return true;
+  try {
+    const data = await chrome.storage.session.get(CAPTURE_STATE_KEY);
+    const raw = data[CAPTURE_STATE_KEY] as { active?: unknown } | undefined;
+    return raw?.active === true;
+  } catch {
+    return false;
+  }
+}
+
 const FETCH_AUDIO_TIMEOUT_MS = 15000;
 const FETCH_AUDIO_MAX_BYTES = 32 * 1024 * 1024;
 
@@ -210,6 +231,7 @@ async function handleFetchAudio(
 }
 
 async function initiateBpmKeyCapture(tabId: number): Promise<void> {
+  if (bpmKeyCaptureActive && bpmKeyCaptureTabId === tabId) return;
   if (bpmKeyCaptureActive) {
     await stopBpmKeyCapture();
   }
@@ -225,6 +247,7 @@ async function initiateBpmKeyCapture(tabId: number): Promise<void> {
     chrome.runtime.sendMessage({ type: 'STREAM_ID', payload: { streamId } }).catch(() => {});
     bpmKeyCaptureActive = true;
     bpmKeyCaptureTabId = tabId;
+    await persistCaptureState(true, tabId);
     chrome.runtime.sendMessage({ type: 'TABCAPTURE_READY' }).catch(() => {});
   } catch (e) {
     console.error('[SW] BPM capture failed:', e);
@@ -241,6 +264,7 @@ async function stopBpmKeyCapture(): Promise<void> {
   offscreenReady = false;
   bpmKeyCaptureActive = false;
   bpmKeyCaptureTabId = null;
+  await persistCaptureState(false, null);
 }
 
 async function sendRuntimeMessage(msg: ServiceWorkerMessage, context: string): Promise<boolean> {
@@ -570,7 +594,9 @@ chrome.runtime.onMessage.addListener((msg: any, sender, sendResponse) => {
     console.log('[SW] onMessage received:', msg.type, 'from:', sender.tab?.id);
     if (msg.type === 'METRICS_UPDATE') {
       const report = (msg.payload || msg) as MetricsReport;
-      const metricsState = reportToMetricsState(report, sender.tab?.id ?? null);
+      const sourceTabId =
+        sender.tab?.id ?? (bpmKeyCaptureActive ? (bpmKeyCaptureTabId ?? null) : null);
+      const metricsState = reportToMetricsState(report, sourceTabId);
       console.log(
         '[SW] METRICS_UPDATE → tab=' +
           metricsState.tabId +
@@ -588,8 +614,13 @@ chrome.runtime.onMessage.addListener((msg: any, sender, sendResponse) => {
           bpmKeyCaptureActive,
       );
       chrome.storage.local.set({ metricsState }).catch(() => {});
-      sendWithRetry({ ...msg, _sourceTabId: sender.tab?.id }, 'metrics-forward');
-      if (metricsState.bpm !== null && metricsState.bpmStatus === 'done' && bpmKeyCaptureActive) {
+      sendWithRetry({ ...msg, _sourceTabId: sourceTabId ?? undefined }, 'metrics-forward');
+      if (
+        metricsState.bpm !== null &&
+        metricsState.bpmStatus === 'done' &&
+        bpmKeyCaptureActive &&
+        report.speedAvailable !== false
+      ) {
         console.log('[SW] Stopping BPM capture — BPM detected');
         stopBpmKeyCapture().catch(() => {});
       }
@@ -602,11 +633,27 @@ chrome.runtime.onMessage.addListener((msg: any, sender, sendResponse) => {
       );
       return true;
     }
+    if (msg.type === 'tabcapture-needed') {
+      chrome.storage.local.set({ tabcaptureNeeded: true }).catch(() => {});
+      sendResponse(true);
+      return;
+    }
     if (msg.type === 'REQUEST_BPM_CAPTURE') {
       const targetTabId = msg.tabId ?? sender.tab?.id;
       if (targetTabId) {
         initiateBpmKeyCapture(targetTabId).catch(() => {});
       }
+      sendResponse(true);
+      return;
+    }
+    if (msg.type === 'TABCAPTURE_COMMAND') {
+      (async () => {
+        const active = await isCaptureActive();
+        console.log('[SW] TABCAPTURE_COMMAND', JSON.stringify(msg.params), '| active=' + active);
+        if (active && msg.params && typeof msg.params === 'object') {
+          chrome.runtime.sendMessage({ type: 'DSP_COMMAND', payload: msg.params }).catch(() => {});
+        }
+      })();
       sendResponse(true);
       return;
     }

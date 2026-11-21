@@ -27,8 +27,18 @@ describe('reportToMetricsState', () => {
       reason: null,
       strategyLevel: 4,
       duration: 0,
+      speedAvailable: true,
       updatedAt: 1000,
     });
+  });
+
+  it('скрывает скорость по speedAvailable: false (DRM/tabCapture)', () => {
+    const state = reportToMetricsState(
+      { bpm: null, key: null, isCapturing: true, speedAvailable: false },
+      7,
+      5,
+    );
+    expect(state.speedAvailable).toBe(false);
   });
 
   it('выводит статусы legacy-отправителей из isCapturing', () => {

@@ -1,10 +1,15 @@
+import { SoundTouchNode } from '@soundtouchjs/audio-worklet';
 import { BpmAnalyzer, type BpmResult } from '../content/processing/bpm-analyzer';
 import { KeyAnalyzer, type KeyResult } from '../content/processing/key-analyzer';
+import { DEFAULT_EQ_BANDS, type EqBand } from '../shared/types';
 
 export class AudioEngine {
   private ctx: AudioContext | null = null;
   private sourceNode: MediaStreamAudioSourceNode | null = null;
   private captureNode: AudioWorkletNode | null = null;
+  private workletNode: SoundTouchNode | null = null;
+  private eqFilters: BiquadFilterNode[] = [];
+  private gainNode: GainNode | null = null;
   private bpmAnalyzer: BpmAnalyzer | null = null;
   private keyAnalyzer: KeyAnalyzer | null = null;
 
@@ -13,6 +18,10 @@ export class AudioEngine {
 
   private lastBpm: number | null = null;
   private lastKey: string | null = null;
+
+  private eqBands: EqBand[] = DEFAULT_EQ_BANDS.map((band) => ({ ...band }));
+  private semitone = 0;
+  private eqEnabled = false;
 
   private static readonly SILENCE_THRESHOLD = 0.0005;
   private static readonly SILENCE_CHUNKS_REQUIRED = 13;
@@ -71,6 +80,8 @@ export class AudioEngine {
 
       this.sourceNode.connect(this.captureNode);
 
+      await this.buildOutputChain();
+
       this.bpmAnalyzer = new BpmAnalyzer(this.ctx.sampleRate, 1.5);
       this.bpmAnalyzer.setCallback((result) => this.handleBpmResult(result));
       this.bpmAnalyzer.start();
@@ -91,10 +102,84 @@ export class AudioEngine {
 
       this.sendMetricsUpdate({ bpm: null, key: null, isCapturing: true });
 
-      console.log('[OffscreenAE] Audio engine initialized');
+      console.log('[OffscreenAE] Audio engine initialized (DSP → destination)');
     } catch (error) {
       console.error('[OffscreenAE] Init failed:', error);
     }
+  }
+
+  private async buildOutputChain(): Promise<void> {
+    if (!this.ctx || !this.sourceNode) return;
+    const ctx = this.ctx;
+
+    this.gainNode = ctx.createGain();
+    this.gainNode.gain.value = 1;
+
+    this.eqFilters = this.eqBands.map((band) => {
+      const filter = ctx.createBiquadFilter();
+      filter.type = band.type;
+      filter.frequency.value = band.frequency;
+      filter.gain.value = 0;
+      filter.Q.value = band.Q;
+      return filter;
+    });
+
+    let tail: AudioNode = this.sourceNode;
+
+    try {
+      await SoundTouchNode.register(ctx, chrome.runtime.getURL('soundtouch-processor.js'));
+      this.workletNode = new SoundTouchNode({ context: ctx });
+      this.sourceNode.connect(this.workletNode);
+      tail = this.workletNode;
+    } catch (error) {
+      console.warn('[OffscreenAE] SoundTouch недоступен, играем напрямую:', error);
+      this.workletNode = null;
+    }
+
+    for (const filter of this.eqFilters) {
+      tail.connect(filter);
+      tail = filter;
+    }
+
+    tail.connect(this.gainNode);
+    this.gainNode.connect(ctx.destination);
+
+    this.applyTone();
+    this.applyEq();
+  }
+
+  private applyTone(): void {
+    if (!this.workletNode) return;
+    const rateParam = this.workletNode.parameters.get('playbackRate');
+    if (rateParam) rateParam.value = 1;
+    const pitchParam = this.workletNode.parameters.get('pitchSemitones');
+    if (pitchParam) pitchParam.value = Math.max(-24, Math.min(24, this.semitone));
+  }
+
+  private applyEq(): void {
+    for (let i = 0; i < this.eqFilters.length && i < this.eqBands.length; i++) {
+      this.eqFilters[i].gain.value = this.eqEnabled ? this.eqBands[i].gain : 0;
+    }
+  }
+
+  setSemitone(value: number): void {
+    this.semitone = value;
+    this.applyTone();
+  }
+
+  setEqEnabled(value: boolean): void {
+    this.eqEnabled = value;
+    this.applyEq();
+  }
+
+  setEqBand(index: number, gain: number): void {
+    if (index < 0 || index >= this.eqBands.length) return;
+    this.eqBands[index].gain = gain;
+    this.applyEq();
+  }
+
+  getDspState(): { semitone: number; eqEnabled: boolean } {
+    return { semitone: this.semitone, eqEnabled: this.eqEnabled };
   }
 
   private detectSilence(samples: Float32Array): void {
@@ -143,7 +228,7 @@ export class AudioEngine {
     chrome.runtime
       .sendMessage({
         type: 'METRICS_UPDATE',
-        payload: metrics,
+        payload: { ...metrics, speedAvailable: false },
       })
       .catch(() => {});
   }
@@ -172,6 +257,21 @@ export class AudioEngine {
 
     this.captureNode?.disconnect();
     this.captureNode = null;
+
+    this.workletNode?.disconnect();
+    this.workletNode = null;
+
+    this.eqFilters.forEach((filter) => {
+      try {
+        filter.disconnect();
+      } catch {
+        // ignore
+      }
+    });
+    this.eqFilters = [];
+
+    this.gainNode?.disconnect();
+    this.gainNode = null;
 
     this.sourceNode?.disconnect();
     this.sourceNode = null;

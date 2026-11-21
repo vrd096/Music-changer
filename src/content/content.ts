@@ -14,6 +14,7 @@ import { createBufferStrategy } from './interception/strategy-buffer';
 import { createClaimedSourceStrategy } from './interception/strategy-claimed';
 import { createFallbackStrategy } from './interception/strategy-fallback';
 import { installClaimedSourceRegistry } from './interception/claimed-sources';
+import { installDrmGuard, isProtectedMedia } from './interception/drm-guard';
 import { createPipeline, type ProcessingPipeline } from './processing/pipeline';
 import type { InterceptionStrategy } from './interception/types';
 import { getOrCreateEarlyContext } from './interception/context-provider';
@@ -29,6 +30,8 @@ let currentStrategyLevel = 0;
 let activeMediaElement: HTMLMediaElement | null = null;
 let lastConnectedSrc = '';
 const handledElements = new WeakSet<HTMLMediaElement>();
+
+let drmModeActive = false;
 
 let cascadeLock: Promise<void> | null = null;
 
@@ -109,6 +112,75 @@ function attachPauseClearBpm(el: HTMLMediaElement): void {
   mediaPauseCleanup.set(el, () => el.removeEventListener('pause', onPause));
 }
 
+function sendDrmMetrics(): void {
+  try {
+    window.postMessage(
+      {
+        __tp_metrics: true,
+        detail: {
+          type: 'METRICS_UPDATE',
+          payload: {
+            bpm: null,
+            key: null,
+            bpmStatus: 'unavailable',
+            keyStatus: 'unavailable',
+            reason: 'tabcapture-needed',
+            speedAvailable: false,
+          },
+        },
+      },
+      '*',
+    );
+  } catch {
+    // ignore
+  }
+}
+
+function enterDrmMode(): void {
+  if (drmModeActive) return;
+  drmModeActive = true;
+  console.log('[Content] DRM/EME detected — media untouched, BPM/KEY/EQ via tabCapture');
+  sendDrmMetrics();
+  try {
+    window.dispatchEvent(new CustomEvent('tp-request-bpm-capture', { detail: { reason: 'drm' } }));
+  } catch {
+    // ignore
+  }
+}
+
+function handleDrmCommand(params: Record<string, unknown>): void {
+  const payload: Record<string, unknown> = {};
+  if (typeof params.semitone === 'number') payload.semitone = params.semitone;
+  if (typeof params.eqEnabled === 'boolean') payload.eqEnabled = params.eqEnabled;
+
+  const band = params.eqBand;
+  if (band && typeof band === 'object') {
+    const { index, gain } = band as { index?: unknown; gain?: unknown };
+    if (typeof index === 'number' && typeof gain === 'number') payload.eqBand = { index, gain };
+  }
+
+  if (Object.keys(payload).length > 0) {
+    console.log('[Content] DRM mode — forwarding to tabCapture engine:', JSON.stringify(payload));
+    try {
+      document.dispatchEvent(new CustomEvent('tp-tabcapture-command', { detail: payload }));
+    } catch {
+      // ignore
+    }
+  }
+
+  if (params.action === 'play' || params.action === 'pause') {
+    const media = activeMediaElement || document.querySelector('audio, video');
+    if (media) {
+      if (params.action === 'play') (media as HTMLMediaElement).play().catch(() => {});
+      else (media as HTMLMediaElement).pause();
+    }
+  }
+
+  if (typeof params.semitone === 'number') {
+    chrome?.storage?.local?.set({ popupSemitone: params.semitone });
+  }
+}
+
 function applyFallback(el: HTMLMediaElement, failureReason?: string): void {
   console.log('[Content] All strategies failed — applying Fallback (Level 5)');
   activeMediaElement = el;
@@ -160,10 +232,33 @@ function notifyPopupTabCaptureNeeded(el: HTMLMediaElement): void {
   }
 }
 
+async function isProtectedMediaAsync(el: HTMLMediaElement): Promise<boolean> {
+  if (isProtectedMedia(el)) return true;
+  const src = el.src || el.currentSrc || '';
+  if (!src.startsWith('blob:')) return false;
+
+  const deadline = Date.now() + 500;
+  while (Date.now() < deadline) {
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    if (isProtectedMedia(el)) {
+      console.log('[Content] blob stream became protected (MediaKeys detected)');
+      return true;
+    }
+  }
+  return false;
+}
+
 async function tryCascadeStrategies(
   el: HTMLMediaElement,
   strategies: InterceptionStrategy[],
 ): Promise<void> {
+  if (await isProtectedMediaAsync(el)) {
+    activeMediaElement = el;
+    handledElements.add(el);
+    enterDrmMode();
+    return;
+  }
+
   if (cascadeLock) {
     console.log('[Content] Cascade running, waiting...');
     await cascadeLock;
@@ -285,6 +380,11 @@ document.addEventListener('transpose-dispatch-controls-to-content', ((event: Cus
   if (!msg || typeof msg !== 'object') return;
   const { command, ...params } = msg;
 
+  if (drmModeActive) {
+    handleDrmCommand(params as Record<string, unknown>);
+    return;
+  }
+
   if (useLegacyEngine && audioEngine) {
     if (params.speed !== undefined) audioEngine.setSpeed(params.speed);
     if (params.semitone !== undefined) audioEngine.setSemitone(params.semitone);
@@ -370,16 +470,11 @@ if (!(window as any)[INIT_FLAG]) {
     } else {
       console.log('[Content] Universal pipeline mode — detecting media elements');
       console.log('[DEBUG] Page URL:', window.location.href);
+      installDrmGuard();
       installPlayTrap();
-      // Ловим чужие MediaElementSource на document_start: к моменту каскада
-      // сайт вроде SoundCloud обычно уже подключил элемент к своему AudioContext.
       installClaimedSourceRegistry();
-      // Создаём контекст заранее, чтобы слушатели жеста успели его разбудить
-      // до того, как каскад дойдёт до Pre-Claim.
       getOrCreateEarlyContext();
       pipeline = createPipeline();
-      // Страницы с десятками <audio> (прелоады) не должны занимать каскад:
-      // перехватываем только тот элемент, который реально начал играть.
       window.addEventListener('tp-media-play', ((event: CustomEvent) => {
         const el = event.detail as HTMLMediaElement;
         if (!el) return;

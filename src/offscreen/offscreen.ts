@@ -2,17 +2,74 @@ import { AudioEngine } from './audio-engine';
 
 let engine: AudioEngine | null = null;
 
-async function handleMessage(message: any): Promise<void> {
+interface EqBandPayload {
+  gain?: number;
+}
+
+interface OffscreenPayload {
+  streamId?: string;
+  semitone?: number;
+  eqEnabled?: boolean;
+  eqBand?: { index?: number; gain?: number };
+}
+
+interface OffscreenMessage {
+  type?: string;
+  payload?: OffscreenPayload;
+}
+
+function applyPayload(payload: OffscreenPayload): void {
+  if (!engine) return;
+
+  if (typeof payload.semitone === 'number') engine.setSemitone(payload.semitone);
+  if (typeof payload.eqEnabled === 'boolean') engine.setEqEnabled(payload.eqEnabled);
+
+  const band = payload.eqBand;
+  if (band && typeof band.index === 'number' && typeof band.gain === 'number') {
+    engine.setEqBand(band.index, band.gain);
+  }
+}
+
+async function applySavedSettings(): Promise<void> {
+  if (!engine) return;
+  try {
+    const data = await chrome.storage.local.get(['popupSemitone', 'eqSettings']);
+    applyPayload({
+      semitone: typeof data.popupSemitone === 'number' ? data.popupSemitone : 0,
+    });
+
+    const eq = data.eqSettings as { enabled?: boolean; bands?: EqBandPayload[] } | undefined;
+    if (eq && typeof eq === 'object') {
+      if (Array.isArray(eq.bands)) {
+        eq.bands.forEach((band, index) => {
+          if (typeof band?.gain === 'number') engine?.setEqBand(index, band.gain);
+        });
+      }
+      if (typeof eq.enabled === 'boolean') engine.setEqEnabled(eq.enabled);
+    }
+  } catch (error) {
+    console.warn('[Offscreen] applySavedSettings failed:', error);
+  }
+}
+
+async function handleMessage(message: OffscreenMessage): Promise<void> {
   switch (message.type) {
     case 'STREAM_ID': {
-      const { streamId } = message.payload as { streamId: string };
+      const { streamId } = message.payload ?? {};
 
       if (engine) {
         await engine.destroy();
         engine = null;
       }
+      if (!streamId) return;
       engine = new AudioEngine();
       await engine.init(streamId);
+      await applySavedSettings();
+      break;
+    }
+
+    case 'DSP_COMMAND': {
+      applyPayload(message.payload ?? {});
       break;
     }
 
@@ -40,7 +97,7 @@ async function handleMessage(message: any): Promise<void> {
   }
 }
 
-chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((message: OffscreenMessage, _sender, sendResponse) => {
   handleMessage(message).catch(console.error);
   sendResponse({ received: true });
   return true;

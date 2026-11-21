@@ -48,8 +48,6 @@ export const PopupApp: React.FC = () => {
     'connecting' | 'connected' | 'disconnected' | 'no-permission'
   >('connecting');
   const [pendingHostUrl, setPendingHostUrl] = useState<string | null>(null);
-  const [tabCaptureNeeded, setTabCaptureNeeded] = useState(false);
-  const [tabCaptureAudioUrl, setTabCaptureAudioUrl] = useState('');
 
   const [semitone, setSemitone] = useState(0);
   const [speed, setSpeed] = useState(1);
@@ -73,10 +71,8 @@ export const PopupApp: React.FC = () => {
   const bpmStatus = resolveAnalysisStatus(metrics.bpmStatus, metrics.updatedAt);
   const keyStatus = resolveAnalysisStatus(metrics.keyStatus, metrics.updatedAt);
   const unavailableReason = resolveUnavailableReason(metrics);
-  // Короткие ролики (меньше 30 c) не анализируем: BPM/KEY там бессмысленны
-  const hideShortMedia = isTooShortForAnalysis(metrics);
+  const hideShortMedia = metrics.speedAvailable !== false && isTooShortForAnalysis(metrics);
 
-  // analyzing без обновлений должен превратиться в unavailable, а не крутиться вечно
   useEffect(() => {
     if (metrics.bpmStatus !== 'analyzing' && metrics.keyStatus !== 'analyzing') return;
     const timer = setTimeout(
@@ -104,17 +100,19 @@ export const PopupApp: React.FC = () => {
       if (data.visibleComponents)
         setVisibleComponents((prev) => ({ ...prev, ...data.visibleComponents }));
     });
-    chrome.storage.local.get(['tabcaptureNeeded', 'tabcaptureAudioUrl', 'metricsState'], (data) => {
-      if (data.tabcaptureNeeded) {
-        setTabCaptureNeeded(true);
-        setTabCaptureAudioUrl(data.tabcaptureAudioUrl || '');
-      }
-      if (isMetricsState(data.metricsState)) setMetrics(data.metricsState);
-    });
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       const tabId = tabs[0]?.id;
       if (tabId) {
         activeTabIdRef.current = tabId;
+        chrome.storage.local.get(['metricsState'], (stateData) => {
+          const saved = stateData.metricsState;
+          if (isMetricsState(saved) && saved.tabId === tabId) {
+            setMetrics(saved);
+            if (saved.reason === 'tabcapture-needed') {
+              chrome.runtime.sendMessage({ type: 'REQUEST_BPM_CAPTURE', tabId }).catch(() => {});
+            }
+          }
+        });
         chrome.storage.local.get(['eqSettings'], (data) => {
           const saved = data['eqSettings'];
           if (saved && typeof saved === 'object') {
@@ -142,12 +140,10 @@ export const PopupApp: React.FC = () => {
       }
     });
     const handleStorageChange = (changes: Record<string, chrome.storage.StorageChange>) => {
-      if (changes.tabcaptureNeeded?.newValue) {
-        setTabCaptureNeeded(true);
-        setTabCaptureAudioUrl(changes.tabcaptureAudioUrl?.newValue || '');
-      }
       if (changes.metricsState !== undefined && isMetricsState(changes.metricsState.newValue)) {
-        setMetrics(changes.metricsState.newValue);
+        const next = changes.metricsState.newValue;
+        const tabId = activeTabIdRef.current;
+        if (tabId === null || next.tabId === null || next.tabId === tabId) setMetrics(next);
       }
     };
     chrome.storage.onChanged.addListener(handleStorageChange);
@@ -212,8 +208,6 @@ export const PopupApp: React.FC = () => {
       const urlObj = new URL(url);
       const pattern = `${urlObj.protocol}//${urlObj.hostname}/*`;
 
-      // Аудио обычно лежит на отдельном CDN-хосте, а modifyHeaders работает
-      // только при наличии разрешения на сам URL запроса — поэтому просим все сайты.
       let granted = await chrome.permissions.request({ origins: ['*://*/*'] }).catch(() => false);
       if (!granted) {
         granted = await chrome.permissions.request({ origins: [pattern] }).catch(() => false);
@@ -228,17 +222,6 @@ export const PopupApp: React.FC = () => {
         }, 5000);
       }
     } catch {}
-  }, []);
-
-  const requestTabCapture = useCallback(async () => {
-    const tabId = activeTabIdRef.current;
-    if (!tabId) return;
-    try {
-      await chrome.runtime.sendMessage({ type: 'request-tabcapture', tabId });
-      setTabCaptureNeeded(false);
-    } catch {
-      // ignore
-    }
   }, []);
 
   useEffect(() => {
@@ -260,11 +243,6 @@ export const PopupApp: React.FC = () => {
         const report = (msg.payload || msg) as MetricsReport;
         console.log('[Popup] METRICS_UPDATE:', JSON.stringify(report));
         setMetrics(reportToMetricsState(report, activeTabIdRef.current));
-        return;
-      }
-      if (msg.type === 'tabcapture-needed') {
-        setTabCaptureNeeded(true);
-        setTabCaptureAudioUrl(msg.url || '');
         return;
       }
       if (msg.sender === 'service-worker' && msg.command === 'connect') {
@@ -504,21 +482,6 @@ export const PopupApp: React.FC = () => {
 
   const renderMain = () => (
     <div className="flex-1 px-3 py-2.5" style={{ overflowY: 'auto' }}>
-      {tabCaptureNeeded && (
-        <div
-          className="flex flex-col items-center justify-center gap-2 py-3 mb-2 rounded-lg text-center"
-          style={{ background: 'var(--bg-card)', border: '1px solid var(--accent-primary)' }}>
-          <p className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-            TabCapture required for pitch control
-          </p>
-          <button
-            onClick={requestTabCapture}
-            className="px-4 py-1.5 rounded-lg border-0 cursor-pointer font-medium text-white text-[11px]"
-            style={{ background: 'var(--accent-primary)' }}>
-            Enable TabCapture
-          </button>
-        </div>
-      )}
       {pendingHostUrl && (
         <div
           className="flex flex-col items-center justify-center gap-3 py-10 text-center"
@@ -555,7 +518,7 @@ export const PopupApp: React.FC = () => {
               onReset={handleResetTonality}
             />
           )}
-          {visibleComponents.speed && (
+          {visibleComponents.speed && metrics.speedAvailable !== false && (
             <SpeedCard
               mediaType={mediaType}
               bpm={bpm}
