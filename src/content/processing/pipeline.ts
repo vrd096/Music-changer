@@ -27,6 +27,7 @@ export interface ProcessingPipeline {
   getState(): AudioEngineState;
   setStrategyLevel(level: number): void;
   setAnalysisUnavailable(reason: MetricsUnavailableReason): void;
+  resetAnalysis(): void;
   stopCurrentAudio(): void;
   destroy(): void;
 }
@@ -332,6 +333,15 @@ export function createPipeline(): ProcessingPipeline {
     applyBufferPlaybackRate();
   }
 
+  function reconnectCapture(): void {
+    if (!captureNode || !currentSource) return;
+    try {
+      currentSource.connect(captureNode);
+    } catch (err) {
+      console.warn('[Pipeline] source→capture reconnect failed:', err);
+    }
+  }
+
   async function initCaptureAndAnalyzers(ctx: AudioContext): Promise<void> {
     console.log(
       '[Pipeline] initCaptureAndAnalyzers: called, captureReady=',
@@ -350,6 +360,7 @@ export function createPipeline(): ProcessingPipeline {
       startMetricsHeartbeat();
       bpmAnalyzer?.reset();
       keyAnalyzer?.reset();
+      reconnectCapture();
       sendMetricsUpdate();
       return;
     }
@@ -866,6 +877,21 @@ export function createPipeline(): ProcessingPipeline {
       bpmStatus = 'unavailable';
       keyStatus = 'unavailable';
       unavailableReason = reason;
+      sendMetricsUpdate();
+    },
+
+    resetAnalysis() {
+      if (!captureReady || !captureNode) return;
+      console.log('[Pipeline] resetAnalysis: track changed — re-analyzing BPM/Key');
+      lastBpm = null;
+      lastKey = null;
+      bpmStatus = 'analyzing';
+      keyStatus = 'analyzing';
+      unavailableReason = null;
+      bpmAnalyzer?.reset();
+      keyAnalyzer?.reset();
+      reconnectCapture();
+      startMetricsHeartbeat();
       sendMetricsUpdate();
     },
 

@@ -205,9 +205,6 @@ export class AudioEngine {
   private resetAnalyzers(): void {
     this.bpmAnalyzer?.reset();
     this.keyAnalyzer?.reset();
-    this.lastBpm = null;
-    this.lastKey = null;
-    this.sendMetricsUpdate({ bpm: null, key: null, isCapturing: true });
   }
 
   private handleBpmResult(result: BpmResult): void {

@@ -80,7 +80,7 @@ function getStrategiesForElement(el: HTMLMediaElement): InterceptionStrategy[] {
   ];
 }
 
-const mediaPauseCleanup = new WeakMap<HTMLMediaElement, () => void>();
+const mediaTrackCleanup = new WeakMap<HTMLMediaElement, () => void>();
 
 function toUnavailableReason(failureReason?: string): MetricsUnavailableReason {
   const reason = (failureReason || '').toLowerCase();
@@ -90,26 +90,64 @@ function toUnavailableReason(failureReason?: string): MetricsUnavailableReason {
   return 'unknown';
 }
 
-function attachPauseClearBpm(el: HTMLMediaElement): void {
-  if (mediaPauseCleanup.has(el)) return;
-  const onPause = () => {
-    try {
-      window.postMessage(
-        {
-          __tp_metrics: true,
-          detail: {
-            type: 'METRICS_UPDATE',
-            payload: { bpm: null, key: null, bpmStatus: 'idle', keyStatus: 'idle', reason: null },
-          },
-        },
-        '*',
-      );
-    } catch {
-      /* ignore */
-    }
+function readTrackSignature(): string {
+  const metadata = navigator.mediaSession?.metadata;
+  if (!metadata) return '';
+  return `${metadata.title}|${metadata.artist}`;
+}
+
+function attachTrackChangeReset(el: HTMLMediaElement): void {
+  if (mediaTrackCleanup.has(el)) return;
+  let knownSrc = el.currentSrc || el.src || '';
+  let knownTrack = readTrackSignature();
+  let lastTime = el.currentTime;
+  let lastDuration = el.duration;
+  const resetForNewTrack = () => {
+    knownTrack = readTrackSignature();
+    pipeline?.resetAnalysis();
   };
-  el.addEventListener('pause', onPause);
-  mediaPauseCleanup.set(el, () => el.removeEventListener('pause', onPause));
+  const onSourceChanged = () => {
+    const nextSrc = el.currentSrc || el.src || '';
+    if (!nextSrc || nextSrc === 'about:blank' || nextSrc === knownSrc) return;
+    knownSrc = nextSrc;
+    console.log('[Content] Track changed — re-analyzing BPM/Key:', nextSrc.substring(0, 120));
+    resetForNewTrack();
+  };
+  const onTrackEnded = () => {
+    console.log('[Content] Track ended — re-analyzing BPM/Key for the next one');
+    resetForNewTrack();
+  };
+  const trackPoll = setInterval(() => {
+    const time = el.currentTime;
+    const duration = el.duration;
+    const signature = readTrackSignature();
+    let isNewTrack = false;
+    if (signature && signature !== knownTrack) {
+      if (knownTrack) isNewTrack = true;
+      knownTrack = signature;
+    }
+    const durationChanged =
+      Number.isFinite(duration) &&
+      Number.isFinite(lastDuration) &&
+      Math.abs(duration - lastDuration) > 1;
+    if (!isNewTrack && lastTime > 10 && time < 2 && durationChanged) isNewTrack = true;
+    lastTime = time;
+    lastDuration = duration;
+    if (!isNewTrack) return;
+    console.log('[Content] New track detected — re-analyzing BPM/Key');
+    resetForNewTrack();
+  }, 2000);
+  el.addEventListener('loadstart', onSourceChanged);
+  el.addEventListener('emptied', onSourceChanged);
+  el.addEventListener('loadedmetadata', onSourceChanged);
+  el.addEventListener('ended', onTrackEnded);
+  mediaTrackCleanup.set(el, () => {
+    clearInterval(trackPoll);
+    el.removeEventListener('loadstart', onSourceChanged);
+    el.removeEventListener('emptied', onSourceChanged);
+    el.removeEventListener('loadedmetadata', onSourceChanged);
+    el.removeEventListener('ended', onTrackEnded);
+  });
 }
 
 function sendDrmMetrics(): void {
@@ -184,7 +222,7 @@ function handleDrmCommand(params: Record<string, unknown>): void {
 function applyFallback(el: HTMLMediaElement, failureReason?: string): void {
   console.log('[Content] All strategies failed — applying Fallback (Level 5)');
   activeMediaElement = el;
-  attachPauseClearBpm(el);
+  attachTrackChangeReset(el);
   try {
     el.preservesPitch = false;
   } catch {
@@ -342,7 +380,7 @@ async function tryCascadeStrategies(
         degradedActive = result.degraded === true;
         currentStrategyLevel = strategy.level;
         activeMediaElement = el;
-        attachPauseClearBpm(el);
+        attachTrackChangeReset(el);
         lastConnectedSrc = el.src || el.currentSrc || '';
         handledElements.add(el);
         resolveLock!();
