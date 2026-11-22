@@ -31,7 +31,8 @@
 				"browser_tabs",
 				"browser_navigate_back",
 				"browser_click",
-				"browser_run_code_unsafe"
+				"browser_run_code_unsafe",
+				"browser_find"
 			]
 		},
 		"playwright-standalone": {
