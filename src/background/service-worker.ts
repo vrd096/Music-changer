@@ -23,7 +23,7 @@ async function detectUiMode(): Promise<void> {
     }
 
     const syncData = await chrome.storage.sync.get('uiMode');
-    uiMode = syncData.uiMode === 'sidepanel' ? 'sidepanel' : 'popup';
+    uiMode = syncData.uiMode === 'popup' ? 'popup' : 'sidepanel';
 
     const localData = await chrome.storage.local.get('sidepanelOnceTabId');
     sidePanelOnceTabId =
@@ -99,11 +99,12 @@ async function updateUiForTab(tab: chrome.tabs.Tab | undefined): Promise<void> {
   if (!tab?.id) return;
   try {
     if (isSidePanelMode()) {
-      await ensureSidePanelForTab(tab.id);
+      await ensureSidePanelForTab(tab.id, true);
       await chrome.action.setPopup({ tabId: tab.id, popup: '' });
     } else {
       if (sidePanelEnabled) {
         await chrome.sidePanel.setOptions({ tabId: tab.id, enabled: false });
+        sidePanelTabs.delete(tab.id);
       }
       await chrome.action.setPopup({ tabId: tab.id, popup: 'popup/index.html' });
     }
