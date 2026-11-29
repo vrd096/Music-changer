@@ -80,7 +80,9 @@ function uninstallHook(): void {
   pendingResolvers.clear();
 }
 
-export function createAudioContextHookStrategy(): InterceptionStrategy {
+export function createAudioContextHookStrategy(
+  timeoutMs: number = HOOK_TIMEOUT_MS,
+): InterceptionStrategy {
   return {
     level: 3,
     name: 'AudioContext Hook',
@@ -126,7 +128,7 @@ export function createAudioContextHookStrategy(): InterceptionStrategy {
             reason: 'Hook timed out waiting for AudioContext creation',
             nextLevel: 4,
           });
-        }, HOOK_TIMEOUT_MS);
+        }, timeoutMs);
 
         pendingResolvers.set(el, { resolve, timeout });
       });

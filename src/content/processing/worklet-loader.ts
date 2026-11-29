@@ -5,22 +5,22 @@ export interface WorkletLoader {
   load(ctx: AudioContext): Promise<AudioWorkletNode | null>;
 }
 
+/**
+ * Кэш привязан к конкретному AudioContext: узел одного контекста нельзя
+ * подключить к другому. Сайт может отдать свой контекст (Claimed Source),
+ * поэтому одной кэш-ячейки недостаточно.
+ */
 export function createWorkletLoader(): WorkletLoader {
-  let workletInitPromise: Promise<AudioWorkletNode | null> | null = null;
-  let isTpReady = false;
+  const cache = new WeakMap<AudioContext, Promise<AudioWorkletNode | null>>();
 
   return {
-    async load(ctx: AudioContext): Promise<AudioWorkletNode | null> {
-      if (isTpReady && workletInitPromise) {
-        return workletInitPromise;
-      }
+    load(ctx: AudioContext): Promise<AudioWorkletNode | null> {
+      const existing = cache.get(ctx);
+      if (existing) return existing;
 
-      if (workletInitPromise) {
-        return workletInitPromise;
-      }
-
-      workletInitPromise = initWorklet(ctx);
-      return workletInitPromise;
+      const promise = initWorklet(ctx);
+      cache.set(ctx, promise);
+      return promise;
     },
   };
 
@@ -32,7 +32,7 @@ export function createWorkletLoader(): WorkletLoader {
 
     if (!extOrigin) {
       console.warn('[WorkletLoader] Extension origin not available');
-      workletInitPromise = null;
+      cache.delete(ctx);
       return null;
     }
 
@@ -47,13 +47,11 @@ export function createWorkletLoader(): WorkletLoader {
       console.log('[WorkletLoader] soundtouch-processor.js registered');
 
       const workletNode = new SoundTouchNode({ context: ctx });
-      isTpReady = true;
       console.log('[WorkletLoader] SoundTouchJS processor ready');
-
       return workletNode;
     } catch (err) {
       logError('WorkletLoader', 'SoundTouchJS setup failed', err);
-      workletInitPromise = null;
+      cache.delete(ctx);
       return null;
     }
   }

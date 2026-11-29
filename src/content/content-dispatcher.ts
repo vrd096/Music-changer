@@ -42,18 +42,14 @@ window.addEventListener('tp-dispatcher-message', ((event: CustomEvent) => {
 }) as EventListener);
 
 window.addEventListener('message', ((event: MessageEvent) => {
-  if (event.data?.__tp_drm) {
-    chrome.storage.local.set({ isDrmSite: true }).catch(() => {});
+  if (event.data?.__tp_needs_tabcapture) {
+    chrome.storage.local.set({ tabcaptureNeeded: true }).catch(() => {});
     return;
   }
   if (!event.data?.__tp_metrics) return;
   const detail = event.data.detail;
   console.log('[Dispatcher] tp-metrics-update received:', detail?.type, detail?.payload);
   if (!detail) return;
-  const p = detail.payload || detail;
-  if (p.bpm === null || p.key === null) {
-    chrome.storage.local.set({ detectedBpm: null, detectedKey: null }).catch(() => {});
-  }
   chrome.runtime.sendMessage(detail, () => {
     if (chrome.runtime.lastError) {
       console.warn('[Dispatcher] sendMessage failed:', chrome.runtime.lastError.message);
@@ -66,6 +62,49 @@ window.addEventListener('message', ((event: MessageEvent) => {
 window.addEventListener('tp-request-bpm-capture', ((_event: CustomEvent) => {
   console.log('[Dispatcher] tp-request-bpm-capture received');
   chrome.runtime.sendMessage({ type: 'REQUEST_BPM_CAPTURE' }, () => void chrome.runtime.lastError);
+}) as EventListener);
+
+document.addEventListener('tp-tabcapture-command', ((event: CustomEvent) => {
+  const detail = event.detail;
+  if (!detail || typeof detail !== 'object') return;
+  console.log('[Dispatcher] tp-tabcapture-command:', JSON.stringify(detail));
+  chrome.runtime.sendMessage({ type: 'TABCAPTURE_COMMAND', params: detail }, () => {
+    void chrome.runtime.lastError;
+  });
+}) as EventListener);
+
+interface ProxyFetchRequest {
+  __tp_fetch_audio?: boolean;
+  requestId?: string;
+  url?: string;
+}
+
+interface ProxyFetchResult {
+  ok?: boolean;
+  base64?: string;
+  error?: string;
+}
+
+window.addEventListener('message', ((event: MessageEvent) => {
+  const data = event.data as ProxyFetchRequest;
+  if (!data?.__tp_fetch_audio || !data.requestId || !data.url) return;
+  console.log('[Dispatcher] fetch request:', data.url.substring(0, 120));
+  chrome.runtime.sendMessage(
+    { type: 'FETCH_AUDIO', requestId: data.requestId, url: data.url },
+    (response: ProxyFetchResult | undefined) => {
+      const lastError = chrome.runtime.lastError?.message;
+      window.postMessage(
+        {
+          __tp_fetch_audio_result: true,
+          requestId: data.requestId,
+          ok: !lastError && !!response?.ok,
+          base64: response?.base64,
+          error: lastError || response?.error,
+        },
+        '*',
+      );
+    },
+  );
 }) as EventListener);
 
 chrome.runtime.onMessage.addListener((msg: any) => {
@@ -130,7 +169,6 @@ chrome.runtime.onMessage.addListener((msg: any, _sender, sendResponse) => {
 if (!(window as any)[INIT_FLAG]) {
   (window as any)[INIT_FLAG] = true;
 
-  // Expose extension origin for MAIN world via DOM (shared across worlds)
   document.documentElement.dataset.tpExtensionOrigin = extensionOrigin;
 
   if (!isBlockedUrl(window.location.href)) {

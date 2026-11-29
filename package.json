@@ -7,6 +7,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs --watch",
+    "dev:chrome": "node scripts/dev-chrome.mjs",
     "clean": "node -e \"const{rmSync,existsSync}=require('fs');const p='./dist';if(existsSync(p))rmSync(p,{recursive:true,force:true});console.log('Cleaned dist/');\"",
     "package": "cd dist && bestzip ../music-pitch-changer-v1.0.0.zip *"
   },

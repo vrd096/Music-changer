@@ -1,5 +1,11 @@
 import { createWorkletLoader, type WorkletLoader } from './worklet-loader';
-import { DEFAULT_EQ_BANDS, type EqBand } from '../../shared/types';
+import {
+  DEFAULT_EQ_BANDS,
+  type AnalysisStatus,
+  type EqBand,
+  type MetricsReport,
+  type MetricsUnavailableReason,
+} from '../../shared/types';
 import type { AudioEngineState } from '../interception/types';
 import { BpmAnalyzer } from './bpm-analyzer';
 import { KeyAnalyzer } from './key-analyzer';
@@ -20,6 +26,8 @@ export interface ProcessingPipeline {
   setMasterTempo(v: boolean): void;
   getState(): AudioEngineState;
   setStrategyLevel(level: number): void;
+  setAnalysisUnavailable(reason: MetricsUnavailableReason): void;
+  resetAnalysis(): void;
   stopCurrentAudio(): void;
   destroy(): void;
 }
@@ -89,13 +97,28 @@ export function createPipeline(): ProcessingPipeline {
 
   let lastBpm: number | null = null;
   let lastKey: string | null = null;
+  let bpmStatus: AnalysisStatus = 'idle';
+  let keyStatus: AnalysisStatus = 'idle';
+  let unavailableReason: MetricsUnavailableReason | null = null;
+
+  /** Ниже этого RMS считаем, что в захват идёт тишина */
+  const SILENCE_RMS_THRESHOLD = 1e-4;
+  /** Сколько тишины терпим до honest-статуса unavailable */
+  const SILENCE_WINDOW_MS = 8000;
+  let lastSignalAt = 0;
 
   function sendMetricsUpdate(): void {
-    const msg = {
-      type: 'METRICS_UPDATE',
-      payload: { bpm: lastBpm, key: lastKey, isCapturing: true },
+    const report: MetricsReport = {
+      bpm: lastBpm,
+      key: lastKey,
+      bpmStatus,
+      keyStatus,
+      reason: unavailableReason,
+      strategyLevel,
+      duration: mediaElement && Number.isFinite(mediaElement.duration) ? mediaElement.duration : 0,
     };
-    console.log('[Pipeline] sendMetricsUpdate:', { bpm: lastBpm, key: lastKey });
+    const msg = { type: 'METRICS_UPDATE', payload: report };
+    console.log('[Pipeline] sendMetricsUpdate:', report);
     try {
       window.postMessage({ __tp_metrics: true, detail: msg }, '*');
     } catch (err) {
@@ -103,13 +126,55 @@ export function createPipeline(): ProcessingPipeline {
     }
   }
 
+  // Анализатор BPM стабилизируется десятки секунд, поэтому «анализирую» подтверждаем
+  // heartbeat-ом: UI считает состояние зависшим, только если пайплайн замолчал.
+  let metricsHeartbeat: ReturnType<typeof setInterval> | null = null;
+
+  function startMetricsHeartbeat(): void {
+    if (metricsHeartbeat !== null) return;
+    metricsHeartbeat = setInterval(() => {
+      if (bpmStatus !== 'analyzing' && keyStatus !== 'analyzing') {
+        stopMetricsHeartbeat();
+        return;
+      }
+
+      // Захват идёт, но в него приходит только тишина: элемент не отдаёт данные
+      // (autoplay, реклама, отцепленный video). Без этого «analyzing» жил бы вечно.
+      if (captureReady && Date.now() - lastSignalAt > SILENCE_WINDOW_MS) {
+        console.log(
+          '[Pipeline] no signal for',
+          Math.round((Date.now() - lastSignalAt) / 1000),
+          's — marking unavailable',
+        );
+        bpmStatus = 'unavailable';
+        keyStatus = 'unavailable';
+        unavailableReason = 'no-signal';
+        stopMetricsHeartbeat();
+        sendMetricsUpdate();
+        return;
+      }
+
+      sendMetricsUpdate();
+    }, 5000);
+  }
+
+  function stopMetricsHeartbeat(): void {
+    if (metricsHeartbeat === null) return;
+    clearInterval(metricsHeartbeat);
+    metricsHeartbeat = null;
+  }
+
   function sendBpmResult(result: BpmResult): void {
     lastBpm = result.bpm;
+    bpmStatus = 'done';
+    if (keyStatus !== 'analyzing') stopMetricsHeartbeat();
     sendMetricsUpdate();
   }
 
   function sendKeyResult(result: KeyResult): void {
     lastKey = result.key;
+    keyStatus = 'done';
+    if (bpmStatus !== 'analyzing') stopMetricsHeartbeat();
     sendMetricsUpdate();
   }
 
@@ -156,6 +221,9 @@ export function createPipeline(): ProcessingPipeline {
     await loadSavedEqBands();
     if (!currentSource) {
       console.log('[Pipeline] No source (fallback mode) — BPM/Key not available');
+      bpmStatus = 'unavailable';
+      keyStatus = 'unavailable';
+      unavailableReason = unavailableReason ?? 'no-media';
       sendMetricsUpdate();
       return;
     }
@@ -265,6 +333,15 @@ export function createPipeline(): ProcessingPipeline {
     applyBufferPlaybackRate();
   }
 
+  function reconnectCapture(): void {
+    if (!captureNode || !currentSource) return;
+    try {
+      currentSource.connect(captureNode);
+    } catch (err) {
+      console.warn('[Pipeline] source→capture reconnect failed:', err);
+    }
+  }
+
   async function initCaptureAndAnalyzers(ctx: AudioContext): Promise<void> {
     console.log(
       '[Pipeline] initCaptureAndAnalyzers: called, captureReady=',
@@ -277,8 +354,13 @@ export function createPipeline(): ProcessingPipeline {
       console.log('[Pipeline] initCaptureAndAnalyzers: resetting analyzers for new track');
       lastBpm = null;
       lastKey = null;
+      bpmStatus = 'analyzing';
+      keyStatus = 'analyzing';
+      unavailableReason = null;
+      startMetricsHeartbeat();
       bpmAnalyzer?.reset();
       keyAnalyzer?.reset();
+      reconnectCapture();
       sendMetricsUpdate();
       return;
     }
@@ -347,12 +429,26 @@ export function createPipeline(): ProcessingPipeline {
     captureNode.port.onmessage = (event: MessageEvent) => {
       if (event.data?.type === 'audio' && event.data.samples instanceof Float32Array) {
         chunkCount++;
+        const samples = event.data.samples;
+
+        let sum = 0;
+        for (let i = 0; i < samples.length; i++) sum += samples[i] * samples[i];
+        const rms = Math.sqrt(sum / samples.length);
+
+        if (rms >= SILENCE_RMS_THRESHOLD) {
+          lastSignalAt = Date.now();
+          // Сигнал вернулся (сняли паузу, закончилась реклама) — снова анализируем
+          if (unavailableReason === 'no-signal') {
+            console.log('[Pipeline] signal restored — resuming analysis');
+            bpmStatus = lastBpm === null ? 'analyzing' : 'done';
+            keyStatus = lastKey === null ? 'analyzing' : 'done';
+            unavailableReason = null;
+            startMetricsHeartbeat();
+            sendMetricsUpdate();
+          }
+        }
 
         if (chunkCount <= 5 || chunkCount % 100 === 0) {
-          const samples = event.data.samples;
-          let sum = 0;
-          for (let i = 0; i < samples.length; i++) sum += samples[i] * samples[i];
-          const rms = Math.sqrt(sum / samples.length);
           console.log(
             '[Pipeline] CAPTURE chunk #' + chunkCount,
             'len=' + samples.length,
@@ -360,12 +456,18 @@ export function createPipeline(): ProcessingPipeline {
           );
         }
 
-        bpmAnalyzer?.addChunk(event.data.samples);
-        keyAnalyzer?.addChunk(event.data.samples);
+        bpmAnalyzer?.addChunk(samples);
+        keyAnalyzer?.addChunk(samples);
       }
     };
 
     captureReady = true;
+    lastSignalAt = Date.now();
+    bpmStatus = 'analyzing';
+    keyStatus = 'analyzing';
+    unavailableReason = null;
+    startMetricsHeartbeat();
+    sendMetricsUpdate();
     console.log('[Pipeline] initCaptureAndAnalyzers: ✅ DONE, captureReady=true');
   }
 
@@ -545,6 +647,28 @@ export function createPipeline(): ProcessingPipeline {
     }
   }
 
+  /**
+   * Узлы AudioNode нельзя переносить между контекстами: при смене контекста
+   * (например, отдали готовый узел сайта через Claimed Source) строим граф заново.
+   */
+  function resetAudioNodes(): void {
+    try {
+      workletNode?.disconnect();
+    } catch {}
+    try {
+      captureNode?.disconnect();
+    } catch {}
+    try {
+      gainNode?.disconnect();
+    } catch {}
+    workletNode = null;
+    captureNode = null;
+    gainNode = null;
+    eqFilters.length = 0;
+    workletConnected = false;
+    captureReady = false;
+  }
+
   const pipeline: ProcessingPipeline = {
     connect(sourceNode: AudioNode | null, mediaEl?: HTMLMediaElement | null) {
       console.log(
@@ -589,7 +713,12 @@ export function createPipeline(): ProcessingPipeline {
       }
 
       if (sourceNode && sourceNode.context) {
-        audioContext = sourceNode.context as AudioContext;
+        const nextContext = sourceNode.context as AudioContext;
+        if (audioContext && nextContext !== audioContext) {
+          console.log('[Pipeline] audio context changed — rebuilding nodes');
+          resetAudioNodes();
+        }
+        audioContext = nextContext;
       }
 
       if (sourceNode && !isBufferSource) {
@@ -600,6 +729,11 @@ export function createPipeline(): ProcessingPipeline {
 
       if (!sourceNode) {
         console.log('[Pipeline] Fallback mode — no source, clearing BPM/Key');
+        lastBpm = null;
+        lastKey = null;
+        bpmStatus = 'unavailable';
+        keyStatus = 'unavailable';
+        unavailableReason = unavailableReason ?? 'no-media';
         sendMetricsUpdate();
       }
 
@@ -738,6 +872,29 @@ export function createPipeline(): ProcessingPipeline {
       sendStateUpdate();
     },
 
+    setAnalysisUnavailable(reason: MetricsUnavailableReason) {
+      console.log('[Pipeline] setAnalysisUnavailable:', reason);
+      bpmStatus = 'unavailable';
+      keyStatus = 'unavailable';
+      unavailableReason = reason;
+      sendMetricsUpdate();
+    },
+
+    resetAnalysis() {
+      if (!captureReady || !captureNode) return;
+      console.log('[Pipeline] resetAnalysis: track changed — re-analyzing BPM/Key');
+      lastBpm = null;
+      lastKey = null;
+      bpmStatus = 'analyzing';
+      keyStatus = 'analyzing';
+      unavailableReason = null;
+      bpmAnalyzer?.reset();
+      keyAnalyzer?.reset();
+      reconnectCapture();
+      startMetricsHeartbeat();
+      sendMetricsUpdate();
+    },
+
     stopCurrentAudio() {
       if (currentSource) {
         try {
@@ -751,6 +908,7 @@ export function createPipeline(): ProcessingPipeline {
 
     destroy() {
       isDestroyed = true;
+      stopMetricsHeartbeat();
       cleanupBufferElementHooks();
       stopBufferPlayback();
       try {

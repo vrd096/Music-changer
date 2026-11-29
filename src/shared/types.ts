@@ -165,7 +165,44 @@ export interface KeyboardShortcut {
 
 export type KeyboardShortcutMap = Record<string, KeyboardShortcut | KeyboardShortcut[]>;
 
-/** Settings */
+/** BPM/KEY analysis status of a single metric */
+export type AnalysisStatus = 'idle' | 'analyzing' | 'done' | 'unavailable';
+
+/** Machine-readable reason why BPM/KEY are unavailable */
+export type MetricsUnavailableReason =
+  | 'no-media'
+  | 'cross-origin-no-cors'
+  | 'needs-gesture'
+  | 'analysis-timeout'
+  | 'tabcapture-needed'
+  | 'no-signal'
+  | 'unknown';
+
+export interface MetricsReport {
+  bpm: number | null;
+  key: string | null;
+  bpmStatus?: AnalysisStatus;
+  keyStatus?: AnalysisStatus;
+  reason?: MetricsUnavailableReason | null;
+  strategyLevel?: number;
+  duration?: number;
+  speedAvailable?: boolean;
+  isCapturing?: boolean;
+}
+
+export interface MetricsState {
+  tabId: number | null;
+  bpm: number | null;
+  key: string | null;
+  bpmStatus: AnalysisStatus;
+  keyStatus: AnalysisStatus;
+  reason: MetricsUnavailableReason | null;
+  strategyLevel: number;
+  duration: number;
+  speedAvailable: boolean;
+  updatedAt: number;
+}
+
 export interface Settings {
   uiLanguage: string;
   termLanguage: string;

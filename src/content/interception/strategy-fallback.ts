@@ -16,6 +16,9 @@ export function createFallbackStrategy(): InterceptionStrategy {
         success: true,
         strategy: 5,
         sourceNode: undefined,
+        reason: 'no-source',
+        degraded: true,
+        retryOnNextPlay: true,
       };
     },
   };
