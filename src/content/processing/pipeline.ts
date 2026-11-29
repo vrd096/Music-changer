@@ -17,6 +17,7 @@ export interface ProcessingPipeline {
   connectSourceNode(sourceNode: AudioNode): void;
   setSpeed(v: number): void;
   setSemitone(v: number): void;
+  resetSemitone(): void;
   setPitch(v: number): void;
   setFormant(v: number): void;
   setLoopMode(m: 'off' | 'loop' | 'loop-one'): void;
@@ -696,7 +697,7 @@ export function createPipeline(): ProcessingPipeline {
       const wasWorkletConnected = workletConnected;
       workletConnected = false;
 
-      if (prevWorkletSource && sourceNode && prevWorkletSource !== sourceNode) {
+      if (prevWorkletSource && prevWorkletSource !== sourceNode) {
         try {
           (prevWorkletSource as any).stop?.();
         } catch {}
@@ -788,6 +789,22 @@ export function createPipeline(): ProcessingPipeline {
       }
       applyPitchState();
       applyBufferPlaybackRate();
+      sendStateUpdate();
+    },
+
+    resetSemitone() {
+      if (state.semitone === 0) return;
+      state.semitone = 0;
+      console.log(
+        '[Pipeline] resetSemitone — tonality cleared without graph rebuild | workletConnected:',
+        workletConnected,
+        '| isBuffer:',
+        isBufferSource,
+      );
+      if (workletConnected) {
+        applyPitchState();
+        applyBufferPlaybackRate();
+      }
       sendStateUpdate();
     },
 

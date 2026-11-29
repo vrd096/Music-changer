@@ -29,9 +29,9 @@ export function markMediaKeysSet(el?: HTMLMediaElement | null): void {
 
 export function isProtectedMedia(el?: HTMLMediaElement | null): boolean {
   if (!el) return false;
+  if (!isDrmHost()) return false;
   if (protectedElements.has(el)) return true;
   if (el.mediaKeys) return true;
-  if (!isDrmHost()) return false;
   if (emeRequested && (el.srcObject || (el.src || el.currentSrc || '').startsWith('blob:'))) {
     return true;
   }

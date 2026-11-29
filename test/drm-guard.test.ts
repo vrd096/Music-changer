@@ -35,6 +35,7 @@ describe('drm-guard', () => {
   });
 
   it('оценивает нативные MediaKeys элемента (Spotify)', () => {
+    setDrmHostOverride('open.spotify.com');
     const el = { mediaKeys: {} } as unknown as HTMLMediaElement;
     expect(isProtectedMedia(el)).toBe(true);
   });
@@ -60,7 +61,8 @@ describe('drm-guard', () => {
     expect(isProtectedMedia(el)).toBe(false);
   });
 
-  it('защищённым считается только элемент с MediaKeys (реклама не блокирует плеер)', () => {
+  it('защищённым считается только элемент с MediaKeys на DRM-хосте', () => {
+    setDrmHostOverride('open.spotify.com');
     const protectedEl = { srcObject: null } as unknown as HTMLMediaElement;
     const plainEl = { srcObject: null } as unknown as HTMLMediaElement;
 
@@ -68,5 +70,13 @@ describe('drm-guard', () => {
 
     expect(isProtectedMedia(protectedEl)).toBe(true);
     expect(isProtectedMedia(plainEl)).toBe(false);
+  });
+
+  it('MediaKeys на не-DRM сайте (SoundCloud) не включает DRM-режим', () => {
+    setDrmHostOverride('soundcloud.com');
+    markEmeRequested();
+    const el = { srcObject: null, mediaKeys: {} } as unknown as HTMLMediaElement;
+    markMediaKeysSet(el);
+    expect(isProtectedMedia(el)).toBe(false);
   });
 });

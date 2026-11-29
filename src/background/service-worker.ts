@@ -383,6 +383,11 @@ function processMessage(
       if (semitone !== undefined || loopMode !== undefined) {
         updateBadge(tabId, semitone, loopMode);
       }
+      if (semitone !== undefined) {
+        chrome.storage.local
+          .set({ popupSemitone: semitone, popupSemitoneTabId: tabId })
+          .catch(() => {});
+      }
       return;
     }
   } catch (err) {

@@ -483,18 +483,22 @@ export function createAudioEngine(): AudioEngineAPI {
 
   function sendStateUpdate(): void {
     try {
-      chrome.runtime?.sendMessage({
-        sender: 'content',
-        command: 'set-from-content',
-        speed: state.speed,
-        semitone: state.semitone,
-        pitch: state.pitch,
-        formant: state.formant,
-        loopMode: state.loopMode,
-        varispeed: state.varispeed,
-        eqEnabled: state.eqEnabled,
-        eqBands,
-      });
+      window.dispatchEvent(
+        new CustomEvent('tp-command', {
+          detail: {
+            sender: 'content',
+            command: 'set-from-content',
+            speed: state.speed,
+            semitone: state.semitone,
+            pitch: state.pitch,
+            formant: state.formant,
+            loopMode: state.loopMode,
+            varispeed: state.varispeed,
+            eqEnabled: state.eqEnabled,
+            eqBands,
+          },
+        }),
+      );
     } catch {}
   }
 
@@ -1093,6 +1097,9 @@ export function createAudioEngine(): AudioEngineAPI {
     lastKey = null;
     bpmAnalyzer?.reset();
     keyAnalyzer?.reset();
+    state.semitone = 0;
+    applyPitchState();
+    sendStateUpdate();
     sendMetricsUpdate();
   }
 
