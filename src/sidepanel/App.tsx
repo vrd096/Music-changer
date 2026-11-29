@@ -204,7 +204,12 @@ export const SidePanelApp: React.FC = () => {
     try {
       const urlObj = new URL(url);
       const pattern = `${urlObj.protocol}//${urlObj.hostname}/*`;
-      const granted = await chrome.permissions.request({ origins: [pattern] });
+
+      let granted = await chrome.permissions.request({ origins: ['*://*/*'] }).catch(() => false);
+      if (!granted) {
+        granted = await chrome.permissions.request({ origins: [pattern] }).catch(() => false);
+      }
+
       if (granted) {
         setPendingHostUrl(null);
         setConnectionStatus('connecting');
