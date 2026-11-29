@@ -96,6 +96,18 @@ function readTrackSignature(): string {
   return `${metadata.title}|${metadata.artist}`;
 }
 
+function resetTonalityToZero(): void {
+  if (useLegacyEngine && audioEngine) {
+    if (audioEngine.getState().semitone === 0) return;
+    console.log('[Content] Resetting tonality to 0 for the new track');
+    audioEngine.setSemitone(0);
+    return;
+  }
+  if (!pipeline || pipeline.getState().semitone === 0) return;
+  console.log('[Content] Resetting tonality to 0 for the new track');
+  pipeline.resetSemitone();
+}
+
 function attachTrackChangeReset(el: HTMLMediaElement): void {
   if (mediaTrackCleanup.has(el)) return;
   let knownSrc = el.currentSrc || el.src || '';
@@ -104,6 +116,7 @@ function attachTrackChangeReset(el: HTMLMediaElement): void {
   let lastDuration = el.duration;
   const resetForNewTrack = () => {
     knownTrack = readTrackSignature();
+    resetTonalityToZero();
     pipeline?.resetAnalysis();
   };
   const onSourceChanged = () => {
@@ -329,6 +342,12 @@ async function tryCascadeStrategies(
 
   if (pipelineActive && el !== activeMediaElement) {
     console.log('[Content] New media element detected, reconnecting pipeline');
+    if (activeMediaElement) {
+      try {
+        activeMediaElement.muted = true;
+      } catch {}
+    }
+    pipeline?.stopCurrentAudio();
     pipelineActive = false;
     activeMediaElement = null;
   }
@@ -385,7 +404,10 @@ async function tryCascadeStrategies(
         handledElements.add(el);
         resolveLock!();
         cascadeLock = null;
-        setTimeout(() => pipeline?.setSemitone(0), 100);
+        setTimeout(() => {
+          console.log('[Content] Cascade success — resetting tonality to 0');
+          resetTonalityToZero();
+        }, 100);
         return;
       }
       lastFailureReason = result.reason;

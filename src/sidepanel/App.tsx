@@ -133,6 +133,17 @@ export const SidePanelApp: React.FC = () => {
         const tabId = activeTabIdRef.current;
         if (tabId === null || next.tabId === null || next.tabId === tabId) setMetrics(next);
       }
+      if (changes.popupSemitone !== undefined || changes.popupSemitoneTabId !== undefined) {
+        chrome.storage.local.get(['popupSemitone', 'popupSemitoneTabId'], (data) => {
+          if (
+            data.popupSemitoneTabId === activeTabIdRef.current &&
+            typeof data.popupSemitone === 'number'
+          ) {
+            console.log('[SidePanel] semitone from storage:', data.popupSemitone);
+            setSemitone(data.popupSemitone);
+          }
+        });
+      }
     };
     chrome.storage.onChanged.addListener(handleStorageChange);
     return () => {
@@ -225,11 +236,14 @@ export const SidePanelApp: React.FC = () => {
           setConnectionStatus('connected');
           if (msg.tabId) activeTabIdRef.current = msg.tabId;
           if (isNewTab) {
+            console.log('[SidePanel] New tab — reset tonality to 0, tabId=', msg.tabId);
             setMetrics({ ...EMPTY_METRICS, tabId: msg.tabId ?? null });
             setSpeed(1);
             setBpm(128);
             setSemitone(0);
-            chrome.storage.local.remove(['popupSpeed', 'popupSemitone']).catch(() => {});
+            chrome.storage.local
+              .remove(['popupSpeed', 'popupSemitone', 'popupSemitoneTabId'])
+              .catch(() => {});
           }
           if (msg.altUrl) {
             const url = msg.altUrl;
@@ -264,14 +278,26 @@ export const SidePanelApp: React.FC = () => {
             })();
           }
           chrome.storage.local.get(
-            ['popupSpeed', 'popupSemitone', 'popupMasterTempo', 'metricsState'],
+            [
+              'popupSpeed',
+              'popupSemitone',
+              'popupSemitoneTabId',
+              'popupMasterTempo',
+              'metricsState',
+            ],
             (data) => {
-              if (data.popupSpeed !== undefined) {
+              const sameTab = data.popupSemitoneTabId === (msg.tabId ?? null);
+              if (!isNewTab && data.popupSpeed !== undefined) {
                 setSpeed(data.popupSpeed);
                 setBpm(Math.round(data.popupSpeed * 128));
               }
-              if (data.popupSemitone !== undefined) setSemitone(data.popupSemitone);
-              if (data.popupMasterTempo !== undefined) setMasterTempo(data.popupMasterTempo);
+              if (!isNewTab && sameTab && data.popupSemitone !== undefined) {
+                console.log('[SidePanel] Restore semitone from storage:', data.popupSemitone);
+                setSemitone(data.popupSemitone);
+              }
+              if (!isNewTab && data.popupMasterTempo !== undefined) {
+                setMasterTempo(data.popupMasterTempo);
+              }
               if (
                 isMetricsState(data.metricsState) &&
                 data.metricsState.tabId === (msg.tabId ?? null)
@@ -299,7 +325,12 @@ export const SidePanelApp: React.FC = () => {
 
   const saveState = useCallback((s: number, sm: number, mt: boolean) => {
     chrome.storage.local
-      .set({ popupSpeed: s, popupSemitone: sm, popupMasterTempo: mt })
+      .set({
+        popupSpeed: s,
+        popupSemitone: sm,
+        popupSemitoneTabId: activeTabIdRef.current,
+        popupMasterTempo: mt,
+      })
       .catch(() => {});
   }, []);
 
@@ -349,8 +380,9 @@ export const SidePanelApp: React.FC = () => {
 
   const handleResetTonality = useCallback(() => {
     setSemitone(0);
+    saveState(speed, 0, masterTempo);
     sendCommand({ semitone: 0 });
-  }, [sendCommand]);
+  }, [sendCommand, speed, masterTempo, saveState]);
 
   const handleResetSpeed = useCallback(() => {
     setSpeed(1);
