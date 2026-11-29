@@ -1,6 +1,9 @@
 import { RealTimeBpmAnalyzer } from 'realtime-bpm-analyzer';
 import type { BpmCandidates } from 'realtime-bpm-analyzer';
 
+const LOWPASS_FREQUENCY_HZ = 200;
+const LOWPASS_Q_DB = 1;
+
 export interface BpmResult {
   bpm: number;
   confidence: number;
@@ -22,7 +25,20 @@ export class BpmAnalyzer {
 
   private readonly WINDOW_SIZE = 50;
   private readonly MIN_VALUES_FOR_SHOW = 35;
+  private readonly MIN_ANALYZED_SECONDS = 9;
   private readonly MAX_STDDEV: number;
+
+  private analyzedSamples = 0;
+
+  private readonly lpB0: number;
+  private readonly lpB1: number;
+  private readonly lpB2: number;
+  private readonly lpA1: number;
+  private readonly lpA2: number;
+  private lpX1 = 0;
+  private lpX2 = 0;
+  private lpY1 = 0;
+  private lpY2 = 0;
 
   private valueWindow: number[] = [];
   private displayedBpm: number | null = null;
@@ -35,8 +51,25 @@ export class BpmAnalyzer {
     this.MAX_STDDEV = maxStddev ?? 6.0;
     this.buffer = new Float32Array(this.BUFFER_SIZE);
 
+    const w0 = (2 * Math.PI * LOWPASS_FREQUENCY_HZ) / sampleRate;
+    const cosW0 = Math.cos(w0);
+    const resonance = Math.pow(10, LOWPASS_Q_DB / 20);
+    const alpha = Math.sin(w0) / (2 * resonance);
+    const a0 = 1 + alpha;
+    this.lpB0 = (1 - cosW0) / 2 / a0;
+    this.lpB1 = (1 - cosW0) / a0;
+    this.lpB2 = this.lpB0;
+    this.lpA1 = (-2 * cosW0) / a0;
+    this.lpA2 = (1 - alpha) / a0;
+
     console.log(
-      '[BpmAnalyzer] constructor: sampleRate=' + sampleRate + ', BUFFER_SIZE=' + this.BUFFER_SIZE,
+      '[BpmAnalyzer] constructor: sampleRate=' +
+        sampleRate +
+        ', BUFFER_SIZE=' +
+        this.BUFFER_SIZE +
+        ', lowpass=' +
+        LOWPASS_FREQUENCY_HZ +
+        'Hz',
     );
 
     this.analyzer = new RealTimeBpmAnalyzer({
@@ -60,11 +93,12 @@ export class BpmAnalyzer {
         'len=' + samples.length + ' bufOffset=' + this.bufferOffset,
       );
     }
+    const filtered = this.applyLowpass(samples);
     let offset = 0;
-    while (offset < samples.length) {
+    while (offset < filtered.length) {
       const remaining = this.BUFFER_SIZE - this.bufferOffset;
-      const toCopy = Math.min(remaining, samples.length - offset);
-      this.buffer.set(samples.subarray(offset, offset + toCopy), this.bufferOffset);
+      const toCopy = Math.min(remaining, filtered.length - offset);
+      this.buffer.set(filtered.subarray(offset, offset + toCopy), this.bufferOffset);
       this.bufferOffset += toCopy;
       offset += toCopy;
 
@@ -91,6 +125,8 @@ export class BpmAnalyzer {
     this.displayedBpm = null;
     this.valueWindow = [];
     this.analysisChain = Promise.resolve();
+    this.analyzedSamples = 0;
+    this.resetLowpassState();
   }
 
   resetSoft(): void {
@@ -99,6 +135,34 @@ export class BpmAnalyzer {
     this.bufferOffset = 0;
     this.valueWindow = [];
     this.analysisChain = Promise.resolve();
+    this.analyzedSamples = 0;
+    this.resetLowpassState();
+  }
+
+  private resetLowpassState(): void {
+    this.lpX1 = 0;
+    this.lpX2 = 0;
+    this.lpY1 = 0;
+    this.lpY2 = 0;
+  }
+
+  private applyLowpass(samples: Float32Array): Float32Array {
+    const out = new Float32Array(samples.length);
+    for (let i = 0; i < samples.length; i++) {
+      const x = samples[i];
+      const y =
+        this.lpB0 * x +
+        this.lpB1 * this.lpX1 +
+        this.lpB2 * this.lpX2 -
+        this.lpA1 * this.lpY1 -
+        this.lpA2 * this.lpY2;
+      this.lpX2 = this.lpX1;
+      this.lpX1 = x;
+      this.lpY2 = this.lpY1;
+      this.lpY1 = y;
+      out[i] = y;
+    }
+    return out;
   }
 
   isLocked(): boolean {
@@ -112,6 +176,7 @@ export class BpmAnalyzer {
 
   private async analyzeChunk(data: Float32Array): Promise<void> {
     this.analyzeChunkCount++;
+    this.analyzedSamples += data.length;
     if (this.analyzeChunkCount <= 3 || this.analyzeChunkCount % 20 === 0) {
       console.log(
         '[BpmAnalyzer] analyzeChunk #' + this.analyzeChunkCount + ' sampleRate=' + this.sampleRate,
@@ -126,7 +191,10 @@ export class BpmAnalyzer {
           if (msg.type === 'bpm' || msg.type === 'bpmStable') {
             const c = msg.data?.bpm;
             if (c && c.length > 0) {
-              const top3 = c.slice(0, 5).map((v: any) => `${v.tempo}(${v.count})`).join(', ');
+              const top3 = c
+                .slice(0, 5)
+                .map((v: any) => `${v.tempo}(${v.count})`)
+                .join(', ');
               console.log('[BpmAnalyzer] candidates: ' + top3);
             }
             this.handleResult(msg.data);
@@ -220,16 +288,22 @@ export class BpmAnalyzer {
       this.valueWindow.shift();
     }
 
+    const analyzedSeconds = this.analyzedSamples / this.sampleRate;
+
     console.log(
       '[BpmAnalyzer] window=' +
         this.valueWindow.length +
         '/' +
         this.MIN_VALUES_FOR_SHOW +
         ' raw=' +
-        rawBpm,
+        rawBpm +
+        ' analyzed=' +
+        analyzedSeconds.toFixed(1) +
+        's',
     );
 
     if (this.valueWindow.length < this.MIN_VALUES_FOR_SHOW) return;
+    if (analyzedSeconds < this.MIN_ANALYZED_SECONDS) return;
 
     const sorted = [...this.valueWindow].sort((a, b) => a - b);
     const median = sorted[Math.floor(sorted.length / 2)];
