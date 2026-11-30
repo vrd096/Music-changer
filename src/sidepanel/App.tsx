@@ -14,6 +14,7 @@ import {
   resolveAnalysisStatus,
   resolveUnavailableReason,
 } from '../shared/metrics';
+import { hasSidePanel } from '../shared/helpers';
 import { useTheme } from '../shared/hooks/useTheme';
 import { HistoryPage } from '../shared/components/HistoryPage';
 import { TonalityCard } from '../popup/components/TonalityCard';
@@ -75,7 +76,7 @@ export const SidePanelApp: React.FC = () => {
     return () => clearTimeout(timer);
   }, [metrics.bpmStatus, metrics.keyStatus, metrics.updatedAt]);
 
-  const [uiMode, setUiMode] = useState<string>('popup');
+  const [uiMode, setUiMode] = useState<string>(hasSidePanel() ? 'sidepanel' : 'popup');
   const [visibleComponents, setVisibleComponents] = useState<Record<string, boolean>>({
     tonality: true,
     speed: true,
@@ -203,7 +204,12 @@ export const SidePanelApp: React.FC = () => {
     try {
       const urlObj = new URL(url);
       const pattern = `${urlObj.protocol}//${urlObj.hostname}/*`;
-      const granted = await chrome.permissions.request({ origins: [pattern] });
+
+      let granted = await chrome.permissions.request({ origins: ['*://*/*'] }).catch(() => false);
+      if (!granted) {
+        granted = await chrome.permissions.request({ origins: [pattern] }).catch(() => false);
+      }
+
       if (granted) {
         setPendingHostUrl(null);
         setConnectionStatus('connecting');
