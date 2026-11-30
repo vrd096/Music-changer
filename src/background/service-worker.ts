@@ -553,10 +553,14 @@ chrome.tabs.onRemoved.addListener((tabId) => {
 
 const tabUrls = new Map<number, string>();
 
+chrome.webNavigation.onCommitted.addListener((details) => {
+  if (details.frameId !== 0) return;
+  resetMetricsState(details.tabId);
+});
+
 chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
   if (changeInfo.status === 'loading') {
     tabUrls.delete(tabId);
-    resetMetricsState(tabId);
   }
   if (changeInfo.url) tabUrls.set(tabId, changeInfo.url);
 
