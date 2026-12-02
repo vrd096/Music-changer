@@ -180,5 +180,24 @@ if (!(window as any)[INIT_FLAG]) {
 
     isReady = true;
     processQueue();
+
+    chrome.storage.local.get(['processingEnabled'], (data) => {
+      if (typeof data.processingEnabled !== 'boolean') return;
+      dispatchPower(data.processingEnabled);
+    });
+
+    chrome.storage.onChanged.addListener((changes) => {
+      const next = changes.processingEnabled?.newValue;
+      if (typeof next !== 'boolean') return;
+      dispatchPower(next);
+    });
   }
+}
+
+function dispatchPower(power: boolean): void {
+  document.dispatchEvent(
+    new CustomEvent('transpose-dispatch-controls-to-content', {
+      detail: { sender: 'controls', power },
+    }),
+  );
 }

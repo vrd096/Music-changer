@@ -204,6 +204,7 @@ export interface AudioEngineAPI {
   setVarispeed(varispeed: boolean): void;
   setEqEnabled(enabled: boolean): void;
   setEqBand(index: number, gain: number): void;
+  setProcessingEnabled(enabled: boolean): void;
   attachToMedia(element: HTMLMediaElement, skipAudioWorklet?: boolean): void;
   prepareBeatportAudio(url: string): void;
   pauseBeatportPlayback(): void;
@@ -230,6 +231,7 @@ export function createAudioEngine(): AudioEngineAPI {
   let mutationObserver: MutationObserver | null = null;
   const currentAdapter: PlatformAdapter = getAdapter();
   let skipAudioWorklet = false;
+  let processingEnabled = true;
   const eqFilters: BiquadFilterNode[] = [];
   const eqBands: EqBand[] = DEFAULT_EQ_BANDS.map((b) => ({ ...b }));
   let bufferSource: AudioBufferSourceNode | null = null;
@@ -434,10 +436,11 @@ export function createAudioEngine(): AudioEngineAPI {
 
   function applyPlaybackRate(speed: number): void {
     if (!mediaElement) return;
-    const clampedSpeed = Math.max(0.25, Math.min(16, speed));
+    const targetSpeed = processingEnabled ? speed : 1;
+    const clampedSpeed = Math.max(0.25, Math.min(16, targetSpeed));
     mediaElement.playbackRate = clampedSpeed;
     applyPitchState();
-    if (mediaElement) hijackPlaybackRate(mediaElement, speed);
+    if (mediaElement) hijackPlaybackRate(mediaElement, targetSpeed);
   }
   function applyLoopMode(mode: 'off' | 'loop' | 'loop-one'): void {
     if (mediaElement) mediaElement.loop = mode === 'loop' || mode === 'loop-one';
@@ -450,8 +453,8 @@ export function createAudioEngine(): AudioEngineAPI {
   }
 
   function applyPitchState(): void {
-    const semitone = state.semitone || 0;
-    const speed = state.speed || 1;
+    const semitone = processingEnabled ? state.semitone || 0 : 0;
+    const speed = processingEnabled ? state.speed || 1 : 1;
 
     if (tpWorkletNode) {
       const stNode = tpWorkletNode as SoundTouchNode;
@@ -570,7 +573,7 @@ export function createAudioEngine(): AudioEngineAPI {
 
   function _applyEqState(): void {
     for (let i = 0; i < eqFilters.length && i < eqBands.length; i++)
-      eqFilters[i].gain.value = state.eqEnabled ? eqBands[i].gain : 0;
+      eqFilters[i].gain.value = processingEnabled && state.eqEnabled ? eqBands[i].gain : 0;
   }
 
   async function initAudioWorklet(): Promise<void> {
@@ -764,10 +767,10 @@ export function createAudioEngine(): AudioEngineAPI {
     if (isBeatport && bufferSource && _isBufferPlaying) {
       _updateBeatportPlaybackRate();
     }
-    if (isBeatport && mediaElement) {
+    if (isBeatport && mediaElement && processingEnabled) {
       [100, 300, 800, 2000].forEach((d) =>
         setTimeout(() => {
-          if (mediaElement && state.speed === speed) {
+          if (mediaElement && state.speed === speed && processingEnabled) {
             hijackPlaybackRate(mediaElement, speed);
             mediaElement.playbackRate = Math.max(0.25, Math.min(16, speed));
           }
@@ -776,6 +779,7 @@ export function createAudioEngine(): AudioEngineAPI {
     }
   }
   function _getBeatportPlaybackRate(): number {
+    if (!processingEnabled) return 1;
     const hasWorklet = !!tpWorkletNode;
     if (hasWorklet) {
       const rate = Math.max(0.25, Math.min(16, state.speed || 1));
@@ -870,6 +874,17 @@ export function createAudioEngine(): AudioEngineAPI {
       _applyEqState();
       sendStateUpdate();
     }
+  }
+
+  function setProcessingEnabled(enabled: boolean): void {
+    if (processingEnabled === enabled) return;
+    processingEnabled = enabled;
+    console.log('[AudioEngine] processing', enabled ? 'ENABLED' : 'DISABLED');
+    applyPlaybackRate(state.speed);
+    applyPitchState();
+    _applyEqState();
+    _updateBeatportPlaybackRate();
+    sendStateUpdate();
   }
 
   function _muteOriginalElement(): void {
@@ -1156,6 +1171,7 @@ export function createAudioEngine(): AudioEngineAPI {
     setVarispeed,
     setEqEnabled,
     setEqBand,
+    setProcessingEnabled,
     attachToMedia,
     prepareBeatportAudio,
     pauseBeatportPlayback,

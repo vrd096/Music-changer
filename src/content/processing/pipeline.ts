@@ -25,6 +25,8 @@ export interface ProcessingPipeline {
   setEqEnabled(v: boolean): void;
   setEqBand(index: number, gain: number): void;
   setMasterTempo(v: boolean): void;
+  setProcessingEnabled(enabled: boolean): void;
+  isProcessingEnabled(): boolean;
   getState(): AudioEngineState;
   setStrategyLevel(level: number): void;
   setAnalysisUnavailable(reason: MetricsUnavailableReason): void;
@@ -80,6 +82,7 @@ export function createPipeline(): ProcessingPipeline {
   let isDestroyed = false;
   let workletConnected = false;
   let strategyLevel = 0;
+  let processingEnabled = true;
 
   let isBufferSource = false;
   let bufferStartOffset = 0;
@@ -206,7 +209,7 @@ export function createPipeline(): ProcessingPipeline {
 
   function applyEqState(): void {
     for (let i = 0; i < eqFilters.length && i < eqBands.length; i++) {
-      eqFilters[i].gain.value = state.eqEnabled ? eqBands[i].gain : 0;
+      eqFilters[i].gain.value = processingEnabled && state.eqEnabled ? eqBands[i].gain : 0;
     }
   }
 
@@ -473,6 +476,7 @@ export function createPipeline(): ProcessingPipeline {
   }
 
   function getBufferPlaybackRate(): number {
+    if (!processingEnabled) return 1;
     if (workletConnected) {
       return Math.max(0.25, Math.min(16, state.speed || 1));
     }
@@ -616,7 +620,7 @@ export function createPipeline(): ProcessingPipeline {
   function applyPitchState(): void {
     if (!workletNode) return;
 
-    const semitone = getEffectiveSemitone();
+    const semitone = processingEnabled ? getEffectiveSemitone() : 0;
 
     const stNode = workletNode as any;
     if (stNode.pitchSemitones) {
@@ -633,7 +637,7 @@ export function createPipeline(): ProcessingPipeline {
       return;
     }
     if (mediaElement) {
-      const clampedSpeed = Math.max(0.25, Math.min(16, speed));
+      const clampedSpeed = Math.max(0.25, Math.min(16, processingEnabled ? speed : 1));
       try {
         mediaElement.playbackRate = clampedSpeed;
       } catch (err) {
@@ -865,6 +869,20 @@ export function createPipeline(): ProcessingPipeline {
         applyEqState();
         sendStateUpdate();
       }
+    },
+
+    setProcessingEnabled(enabled: boolean) {
+      if (processingEnabled === enabled) return;
+      processingEnabled = enabled;
+      console.log('[Pipeline] processing', enabled ? 'ENABLED' : 'DISABLED');
+      applyPlaybackRate(state.speed);
+      applyPitchState();
+      applyEqState();
+      sendStateUpdate();
+    },
+
+    isProcessingEnabled() {
+      return processingEnabled;
     },
 
     getState() {

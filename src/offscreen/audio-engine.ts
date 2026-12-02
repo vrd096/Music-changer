@@ -22,6 +22,7 @@ export class AudioEngine {
   private eqBands: EqBand[] = DEFAULT_EQ_BANDS.map((band) => ({ ...band }));
   private semitone = 0;
   private eqEnabled = false;
+  private processingEnabled = true;
 
   private static readonly SILENCE_THRESHOLD = 0.0005;
   private static readonly SILENCE_CHUNKS_REQUIRED = 13;
@@ -153,12 +154,14 @@ export class AudioEngine {
     const rateParam = this.workletNode.parameters.get('playbackRate');
     if (rateParam) rateParam.value = 1;
     const pitchParam = this.workletNode.parameters.get('pitchSemitones');
-    if (pitchParam) pitchParam.value = Math.max(-24, Math.min(24, this.semitone));
+    const semitone = this.processingEnabled ? this.semitone : 0;
+    if (pitchParam) pitchParam.value = Math.max(-24, Math.min(24, semitone));
   }
 
   private applyEq(): void {
     for (let i = 0; i < this.eqFilters.length && i < this.eqBands.length; i++) {
-      this.eqFilters[i].gain.value = this.eqEnabled ? this.eqBands[i].gain : 0;
+      this.eqFilters[i].gain.value =
+        this.processingEnabled && this.eqEnabled ? this.eqBands[i].gain : 0;
     }
   }
 
@@ -169,6 +172,12 @@ export class AudioEngine {
 
   setEqEnabled(value: boolean): void {
     this.eqEnabled = value;
+    this.applyEq();
+  }
+
+  setProcessingEnabled(value: boolean): void {
+    this.processingEnabled = value;
+    this.applyTone();
     this.applyEq();
   }
 

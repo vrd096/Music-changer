@@ -10,6 +10,7 @@ interface OffscreenPayload {
   streamId?: string;
   semitone?: number;
   eqEnabled?: boolean;
+  processingEnabled?: boolean;
   eqBand?: { index?: number; gain?: number };
 }
 
@@ -23,6 +24,8 @@ function applyPayload(payload: OffscreenPayload): void {
 
   if (typeof payload.semitone === 'number') engine.setSemitone(payload.semitone);
   if (typeof payload.eqEnabled === 'boolean') engine.setEqEnabled(payload.eqEnabled);
+  if (typeof payload.processingEnabled === 'boolean')
+    engine.setProcessingEnabled(payload.processingEnabled);
 
   const band = payload.eqBand;
   if (band && typeof band.index === 'number' && typeof band.gain === 'number') {
@@ -33,7 +36,11 @@ function applyPayload(payload: OffscreenPayload): void {
 async function applySavedSettings(): Promise<void> {
   if (!engine) return;
   try {
-    const data = await chrome.storage.local.get(['popupSemitone', 'eqSettings']);
+    const data = await chrome.storage.local.get([
+      'popupSemitone',
+      'eqSettings',
+      'processingEnabled',
+    ]);
     applyPayload({
       semitone: typeof data.popupSemitone === 'number' ? data.popupSemitone : 0,
     });
@@ -46,6 +53,10 @@ async function applySavedSettings(): Promise<void> {
         });
       }
       if (typeof eq.enabled === 'boolean') engine.setEqEnabled(eq.enabled);
+    }
+
+    if (typeof data.processingEnabled === 'boolean') {
+      applyPayload({ processingEnabled: data.processingEnabled });
     }
   } catch (error) {
     console.warn('[Offscreen] applySavedSettings failed:', error);
