@@ -203,6 +203,7 @@ function handleDrmCommand(params: Record<string, unknown>): void {
   const payload: Record<string, unknown> = {};
   if (typeof params.semitone === 'number') payload.semitone = params.semitone;
   if (typeof params.eqEnabled === 'boolean') payload.eqEnabled = params.eqEnabled;
+  if (typeof params.power === 'boolean') payload.processingEnabled = params.power;
 
   const band = params.eqBand;
   if (band && typeof band === 'object') {
@@ -446,6 +447,7 @@ document.addEventListener('transpose-dispatch-controls-to-content', ((event: Cus
   }
 
   if (useLegacyEngine && audioEngine) {
+    if (typeof params.power === 'boolean') audioEngine.setProcessingEnabled(params.power);
     if (params.speed !== undefined) audioEngine.setSpeed(params.speed);
     if (params.semitone !== undefined) audioEngine.setSemitone(params.semitone);
     if (params.pitch !== undefined) audioEngine.setPitch(params.pitch);
@@ -474,10 +476,11 @@ document.addEventListener('transpose-dispatch-controls-to-content', ((event: Cus
     currentStrategyLevel,
   );
 
+  if (typeof params.power === 'boolean') pipeline.setProcessingEnabled(params.power);
   if (params.speed !== undefined) {
     pipeline.setSpeed(params.speed);
     const media = activeMediaElement || document.querySelector('audio, video');
-    if (media) {
+    if (media && pipeline.isProcessingEnabled()) {
       try {
         media.playbackRate = Math.max(0.25, Math.min(16, params.speed));
       } catch {

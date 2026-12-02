@@ -93,6 +93,9 @@ export const SidePanelApp: React.FC = () => {
       if (data.visibleComponents)
         setVisibleComponents((prev) => ({ ...prev, ...data.visibleComponents }));
     });
+    chrome.storage.local.get(['processingEnabled'], (data) => {
+      if (typeof data.processingEnabled === 'boolean') setPowerOn(data.processingEnabled);
+    });
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       const tabId = tabs[0]?.id;
       if (tabId) {
@@ -133,6 +136,10 @@ export const SidePanelApp: React.FC = () => {
         const next = changes.metricsState.newValue;
         const tabId = activeTabIdRef.current;
         if (tabId === null || next.tabId === null || next.tabId === tabId) setMetrics(next);
+      }
+      if (changes.processingEnabled !== undefined) {
+        const next = changes.processingEnabled.newValue;
+        if (typeof next === 'boolean') setPowerOn(next);
       }
       if (changes.popupSemitone !== undefined || changes.popupSemitoneTabId !== undefined) {
         chrome.storage.local.get(['popupSemitone', 'popupSemitoneTabId'], (data) => {
@@ -447,9 +454,11 @@ export const SidePanelApp: React.FC = () => {
     });
   }, []);
   const togglePower = useCallback(() => {
-    setPowerOn((p) => !p);
-    sendCommand({ command: 'toggle-power' });
-  }, [sendCommand]);
+    const next = !powerOn;
+    setPowerOn(next);
+    chrome.storage.local.set({ processingEnabled: next }).catch(() => {});
+    sendCommand({ power: next });
+  }, [powerOn, sendCommand]);
 
   const tbBtn =
     'w-6 h-6 rounded-full border-0 bg-transparent cursor-pointer flex items-center justify-center text-[13px] flex-shrink-0';
@@ -484,7 +493,7 @@ export const SidePanelApp: React.FC = () => {
         <button
           className={tbBtn + ' text-[15px]'}
           style={{ color: 'var(--text-secondary)' }}
-          onClick={() => setCurrentPage('settings')}
+          onClick={() => setCurrentPage((page) => (page === 'settings' ? 'main' : 'settings'))}
           title="Настройки">
           ⚙
         </button>

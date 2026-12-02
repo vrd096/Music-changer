@@ -49,6 +49,7 @@ export const PopupApp: React.FC = () => {
     'connecting' | 'connected' | 'disconnected' | 'no-permission'
   >('connecting');
   const [pendingHostUrl, setPendingHostUrl] = useState<string | null>(null);
+  const [powerOn, setPowerOn] = useState(true);
 
   const [semitone, setSemitone] = useState(0);
   const [speed, setSpeed] = useState(1);
@@ -101,6 +102,9 @@ export const PopupApp: React.FC = () => {
       if (data.visibleComponents)
         setVisibleComponents((prev) => ({ ...prev, ...data.visibleComponents }));
     });
+    chrome.storage.local.get(['processingEnabled'], (data) => {
+      if (typeof data.processingEnabled === 'boolean') setPowerOn(data.processingEnabled);
+    });
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       const tabId = tabs[0]?.id;
       if (tabId) {
@@ -141,6 +145,10 @@ export const PopupApp: React.FC = () => {
       }
     });
     const handleStorageChange = (changes: Record<string, chrome.storage.StorageChange>) => {
+      if (changes.processingEnabled !== undefined) {
+        const next = changes.processingEnabled.newValue;
+        if (typeof next === 'boolean') setPowerOn(next);
+      }
       if (changes.metricsState !== undefined && isMetricsState(changes.metricsState.newValue)) {
         const next = changes.metricsState.newValue;
         const tabId = activeTabIdRef.current;
@@ -468,6 +476,12 @@ export const PopupApp: React.FC = () => {
       return updated;
     });
   }, []);
+  const togglePower = useCallback(() => {
+    const next = !powerOn;
+    setPowerOn(next);
+    chrome.storage.local.set({ processingEnabled: next }).catch(() => {});
+    sendCommand({ power: next });
+  }, [powerOn, sendCommand]);
 
   const renderHeader = () => (
     <header
@@ -484,7 +498,17 @@ export const PopupApp: React.FC = () => {
       </div>
       <div className="flex items-center gap-1">
         <button
-          onClick={() => setCurrentPage('settings')}
+          onClick={togglePower}
+          className="w-7 h-7 rounded-full border-0 bg-transparent cursor-pointer flex items-center justify-center font-semibold"
+          style={{
+            color: powerOn ? 'var(--accent-secondary)' : 'var(--text-muted)',
+            fontSize: '11px',
+          }}
+          title={powerOn ? 'Выключить обработку' : 'Включить обработку'}>
+          {powerOn ? 'ON' : 'OFF'}
+        </button>
+        <button
+          onClick={() => setCurrentPage((page) => (page === 'settings' ? 'main' : 'settings'))}
           className="w-7 h-7 rounded-full border-0 bg-transparent cursor-pointer flex items-center justify-center"
           style={{ color: 'var(--text-secondary)', fontSize: '15px' }}
           title="Настройки">
