@@ -493,7 +493,7 @@ export const SidePanelApp: React.FC = () => {
         <button
           className={tbBtn + ' text-[15px]'}
           style={{ color: 'var(--text-secondary)' }}
-          onClick={() => setCurrentPage('settings')}
+          onClick={() => setCurrentPage((page) => (page === 'settings' ? 'main' : 'settings'))}
           title="Настройки">
           ⚙
         </button>

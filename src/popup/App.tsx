@@ -508,7 +508,7 @@ export const PopupApp: React.FC = () => {
           {powerOn ? 'ON' : 'OFF'}
         </button>
         <button
-          onClick={() => setCurrentPage('settings')}
+          onClick={() => setCurrentPage((page) => (page === 'settings' ? 'main' : 'settings'))}
           className="w-7 h-7 rounded-full border-0 bg-transparent cursor-pointer flex items-center justify-center"
           style={{ color: 'var(--text-secondary)', fontSize: '15px' }}
           title="Настройки">
