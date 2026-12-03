@@ -48,6 +48,7 @@ export class BpmAnalyzer {
   private readonly tracker: BeatTracker;
   private trackerCheckpointIndex = 0;
   private lastTrackerAlign = 0;
+  private lastLibraryPick: number | null = null;
 
   private addChunkCount = 0;
   private analyzeChunkCount = 0;
@@ -131,6 +132,7 @@ export class BpmAnalyzer {
     this.tracker.reset();
     this.trackerCheckpointIndex = 0;
     this.lastTrackerAlign = 0;
+    this.lastLibraryPick = null;
     this.buffer.fill(0);
     this.bufferOffset = 0;
     this.displayedBpm = null;
@@ -145,6 +147,7 @@ export class BpmAnalyzer {
     this.tracker.reset();
     this.trackerCheckpointIndex = 0;
     this.lastTrackerAlign = 0;
+    this.lastLibraryPick = null;
     this.buffer.fill(0);
     this.bufferOffset = 0;
     this.valueWindow = [];
@@ -291,27 +294,38 @@ export class BpmAnalyzer {
       this.trackerCheckpointIndex++;
       const estimate = this.tracker.estimate();
       if (!estimate) continue;
-      if (this.displayedBpm !== null) {
-        const improved = estimate.align > this.lastTrackerAlign * 1.08;
-        const changed = Math.abs(estimate.bpm - this.displayedBpm) >= 2;
-        if (!improved || !changed) {
-          if (estimate.align > this.lastTrackerAlign) this.lastTrackerAlign = estimate.align;
-          continue;
-        }
+      const fused = this.fuseWithLibrary(estimate.bpm);
+      const changed = this.displayedBpm === null || Math.abs(fused - this.displayedBpm) >= 2;
+      const improved = estimate.align > this.lastTrackerAlign * 1.08;
+      const lateRefine = seconds >= 30;
+      if (!changed || (this.displayedBpm !== null && !improved && !lateRefine)) {
+        if (estimate.align > this.lastTrackerAlign) this.lastTrackerAlign = estimate.align;
+        continue;
       }
       this.lastTrackerAlign = estimate.align;
-      this.displayedBpm = estimate.bpm;
+      this.displayedBpm = fused;
       console.log(
-        '[BpmAnalyzer] tracker BPM ' +
+        '[BpmAnalyzer] BPM ' +
+          fused +
+          ' (tracker=' +
           estimate.bpm +
-          ' align=' +
+          ') align=' +
           estimate.align.toFixed(3) +
           ' at ' +
           seconds.toFixed(1) +
           's',
       );
-      this.callback?.({ bpm: estimate.bpm, confidence: 1 });
+      this.callback?.({ bpm: fused, confidence: 1 });
     }
+  }
+
+  private fuseWithLibrary(trackerBpm: number): number {
+    const libraryBpm = this.lastLibraryPick;
+    if (libraryBpm === null) return trackerBpm;
+    if (Math.abs(libraryBpm - trackerBpm) <= 2) return trackerBpm;
+    const ratio = libraryBpm / trackerBpm;
+    if (ratio >= 1.15 && ratio <= 1.45) return libraryBpm;
+    return trackerBpm;
   }
 
   private handleResult(candidates: BpmCandidates): void {
@@ -324,10 +338,10 @@ export class BpmAnalyzer {
         (candidates.bpm ? candidates.bpm.length : 0),
     );
 
-    if (this.displayedBpm !== null) return;
-
     const rawBpm = this.pickBestBpm(candidates);
+    if (rawBpm !== null) this.lastLibraryPick = rawBpm;
     console.log('[BpmAnalyzer] pickBestBpm returned:', rawBpm);
+    if (this.displayedBpm !== null) return;
     if (rawBpm === null) return;
 
     this.valueWindow.push(rawBpm);
