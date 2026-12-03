@@ -1,5 +1,6 @@
 import { RealTimeBpmAnalyzer } from 'realtime-bpm-analyzer';
 import type { BpmCandidates } from 'realtime-bpm-analyzer';
+import { BeatTracker } from './beat-tracker';
 
 const LOWPASS_FREQUENCY_HZ = 200;
 const LOWPASS_Q_DB = 1;
@@ -25,8 +26,9 @@ export class BpmAnalyzer {
 
   private readonly WINDOW_SIZE = 50;
   private readonly MIN_VALUES_FOR_SHOW = 35;
-  private readonly MIN_ANALYZED_SECONDS = 9;
+  private readonly MIN_ANALYZED_SECONDS = 45;
   private readonly MAX_STDDEV: number;
+  private readonly TRACKER_CHECKPOINTS = [20, 25, 30, 38, 46, 55, 65, 80, 100];
 
   private analyzedSamples = 0;
 
@@ -43,12 +45,16 @@ export class BpmAnalyzer {
   private valueWindow: number[] = [];
   private displayedBpm: number | null = null;
 
+  private readonly tracker: BeatTracker;
+  private trackerCheckpointIndex = 0;
+  private lastTrackerAlign = 0;
+
   private addChunkCount = 0;
   private analyzeChunkCount = 0;
 
   constructor(sampleRate: number, maxStddev?: number) {
     this.sampleRate = sampleRate;
-    this.MAX_STDDEV = maxStddev ?? 6.0;
+    this.MAX_STDDEV = maxStddev ?? 1.5;
     this.buffer = new Float32Array(this.BUFFER_SIZE);
 
     const w0 = (2 * Math.PI * LOWPASS_FREQUENCY_HZ) / sampleRate;
@@ -72,6 +78,7 @@ export class BpmAnalyzer {
         'Hz',
     );
 
+    this.tracker = new BeatTracker(sampleRate);
     this.analyzer = new RealTimeBpmAnalyzer({
       continuousAnalysis: true,
       stabilizationTime: 60000,
@@ -93,6 +100,7 @@ export class BpmAnalyzer {
         'len=' + samples.length + ' bufOffset=' + this.bufferOffset,
       );
     }
+    this.tracker.push(samples);
     const filtered = this.applyLowpass(samples);
     let offset = 0;
     while (offset < filtered.length) {
@@ -120,6 +128,9 @@ export class BpmAnalyzer {
 
   reset(): void {
     this.analyzer.reset();
+    this.tracker.reset();
+    this.trackerCheckpointIndex = 0;
+    this.lastTrackerAlign = 0;
     this.buffer.fill(0);
     this.bufferOffset = 0;
     this.displayedBpm = null;
@@ -131,6 +142,9 @@ export class BpmAnalyzer {
 
   resetSoft(): void {
     this.analyzer.reset();
+    this.tracker.reset();
+    this.trackerCheckpointIndex = 0;
+    this.lastTrackerAlign = 0;
     this.buffer.fill(0);
     this.bufferOffset = 0;
     this.valueWindow = [];
@@ -177,6 +191,7 @@ export class BpmAnalyzer {
   private async analyzeChunk(data: Float32Array): Promise<void> {
     this.analyzeChunkCount++;
     this.analyzedSamples += data.length;
+    this.emitTrackedBpm();
     if (this.analyzeChunkCount <= 3 || this.analyzeChunkCount % 20 === 0) {
       console.log(
         '[BpmAnalyzer] analyzeChunk #' + this.analyzeChunkCount + ' sampleRate=' + this.sampleRate,
@@ -265,6 +280,38 @@ export class BpmAnalyzer {
 
     scored.sort((a, b) => b.score - a.score);
     return scored[0].tempo;
+  }
+
+  private emitTrackedBpm(): void {
+    const seconds = this.tracker.analyzedSeconds;
+    while (
+      this.trackerCheckpointIndex < this.TRACKER_CHECKPOINTS.length &&
+      seconds >= this.TRACKER_CHECKPOINTS[this.trackerCheckpointIndex]
+    ) {
+      this.trackerCheckpointIndex++;
+      const estimate = this.tracker.estimate();
+      if (!estimate) continue;
+      if (this.displayedBpm !== null) {
+        const improved = estimate.align > this.lastTrackerAlign * 1.08;
+        const changed = Math.abs(estimate.bpm - this.displayedBpm) >= 2;
+        if (!improved || !changed) {
+          if (estimate.align > this.lastTrackerAlign) this.lastTrackerAlign = estimate.align;
+          continue;
+        }
+      }
+      this.lastTrackerAlign = estimate.align;
+      this.displayedBpm = estimate.bpm;
+      console.log(
+        '[BpmAnalyzer] tracker BPM ' +
+          estimate.bpm +
+          ' align=' +
+          estimate.align.toFixed(3) +
+          ' at ' +
+          seconds.toFixed(1) +
+          's',
+      );
+      this.callback?.({ bpm: estimate.bpm, confidence: 1 });
+    }
   }
 
   private handleResult(candidates: BpmCandidates): void {
