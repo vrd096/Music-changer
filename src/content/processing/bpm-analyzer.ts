@@ -1,8 +1,14 @@
 import { RealTimeBpmAnalyzer } from 'realtime-bpm-analyzer';
 import type { BpmCandidates } from 'realtime-bpm-analyzer';
+import { BeatTracker, type GridEstimate } from './beat-tracker';
 
 const LOWPASS_FREQUENCY_HZ = 200;
 const LOWPASS_Q_DB = 1;
+const PREVIEW_SECONDS = 12;
+
+function isDistinctGrid(grid: GridEstimate): boolean {
+  return grid.strength >= 0.65 && grid.margin >= grid.strength * 0.2;
+}
 
 export interface BpmResult {
   bpm: number;
@@ -20,13 +26,16 @@ export class BpmAnalyzer {
   private bufferOffset = 0;
 
   private analysisChain: Promise<void> = Promise.resolve();
+  private generation = 0;
+  private previewStarted = false;
 
   private callback: BpmCallback | null = null;
 
   private readonly WINDOW_SIZE = 50;
   private readonly MIN_VALUES_FOR_SHOW = 35;
-  private readonly MIN_ANALYZED_SECONDS = 9;
+  private readonly MIN_ANALYZED_SECONDS = 45;
   private readonly MAX_STDDEV: number;
+  private readonly TRACKER_CHECKPOINTS = [4, 6, 8, 10, 12, 16, 20, 25, 30, 38, 46, 55, 65, 80, 100];
 
   private analyzedSamples = 0;
 
@@ -43,12 +52,19 @@ export class BpmAnalyzer {
   private valueWindow: number[] = [];
   private displayedBpm: number | null = null;
 
+  private readonly tracker: BeatTracker;
+  private trackerCheckpointIndex = 0;
+  private lastTrackerAlign = 0;
+  private gridStrength = 0;
+  private previousGridBpm: number | null = null;
+  private lastLibraryPick: number | null = null;
+
   private addChunkCount = 0;
   private analyzeChunkCount = 0;
 
   constructor(sampleRate: number, maxStddev?: number) {
     this.sampleRate = sampleRate;
-    this.MAX_STDDEV = maxStddev ?? 6.0;
+    this.MAX_STDDEV = maxStddev ?? 1.5;
     this.buffer = new Float32Array(this.BUFFER_SIZE);
 
     const w0 = (2 * Math.PI * LOWPASS_FREQUENCY_HZ) / sampleRate;
@@ -72,6 +88,7 @@ export class BpmAnalyzer {
         'Hz',
     );
 
+    this.tracker = new BeatTracker(sampleRate);
     this.analyzer = new RealTimeBpmAnalyzer({
       continuousAnalysis: true,
       stabilizationTime: 60000,
@@ -85,6 +102,33 @@ export class BpmAnalyzer {
     this.callback = cb;
   }
 
+  analyzePreview(
+    buffer: Pick<AudioBuffer, 'sampleRate' | 'duration' | 'length' | 'copyFromChannel'>,
+  ): void {
+    if (this.previewStarted || this.isLocked() || buffer.duration < PREVIEW_SECONDS) return;
+    this.previewStarted = true;
+    const generation = this.generation;
+    const tracker = new BeatTracker(buffer.sampleRate);
+    const chunk = new Float32Array(Math.round(buffer.sampleRate / 2));
+    const length = buffer.sampleRate * PREVIEW_SECONDS;
+    const start = Math.floor(((buffer.length - length) * 2) / 3);
+    let offset = 0;
+    const step = () => {
+      if (generation !== this.generation || this.isLocked()) return;
+      const samples = chunk.subarray(0, length - offset);
+      buffer.copyFromChannel(samples, 0, start + offset);
+      tracker.push(samples);
+      offset += samples.length;
+      if (offset < length) {
+        setTimeout(step, 0);
+        return;
+      }
+      const grid = tracker.estimateGrid();
+      if (grid && (isDistinctGrid(grid) || grid.margin >= 0.4)) this.publishGrid(grid);
+    };
+    setTimeout(step, 0);
+  }
+
   addChunk(samples: Float32Array): void {
     this.addChunkCount++;
     if (this.addChunkCount <= 3 || this.addChunkCount % 50 === 0) {
@@ -93,6 +137,13 @@ export class BpmAnalyzer {
         'len=' + samples.length + ' bufOffset=' + this.bufferOffset,
       );
     }
+    if (this.trackerCheckpointIndex < this.TRACKER_CHECKPOINTS.length) {
+      this.tracker.push(samples);
+      this.emitTrackedBpm();
+    } else if (this.isLocked()) {
+      return;
+    }
+    if (this.gridStrength > 0) return;
     const filtered = this.applyLowpass(samples);
     let offset = 0;
     while (offset < filtered.length) {
@@ -105,7 +156,10 @@ export class BpmAnalyzer {
       if (this.bufferOffset >= this.BUFFER_SIZE) {
         const data = new Float32Array(this.buffer);
         this.bufferOffset = 0;
-        this.analysisChain = this.analysisChain.then(() => this.analyzeChunk(data));
+        const generation = this.generation;
+        this.analysisChain = this.analysisChain.then(() => {
+          if (generation === this.generation) return this.analyzeChunk(data, generation);
+        });
       }
     }
   }
@@ -119,18 +173,20 @@ export class BpmAnalyzer {
   }
 
   reset(): void {
-    this.analyzer.reset();
-    this.buffer.fill(0);
-    this.bufferOffset = 0;
     this.displayedBpm = null;
-    this.valueWindow = [];
-    this.analysisChain = Promise.resolve();
-    this.analyzedSamples = 0;
-    this.resetLowpassState();
+    this.resetSoft();
   }
 
   resetSoft(): void {
+    this.generation++;
+    this.previewStarted = false;
     this.analyzer.reset();
+    this.tracker.reset();
+    this.trackerCheckpointIndex = 0;
+    this.lastTrackerAlign = 0;
+    this.gridStrength = 0;
+    this.previousGridBpm = null;
+    this.lastLibraryPick = null;
     this.buffer.fill(0);
     this.bufferOffset = 0;
     this.valueWindow = [];
@@ -174,7 +230,7 @@ export class BpmAnalyzer {
     this.reset();
   }
 
-  private async analyzeChunk(data: Float32Array): Promise<void> {
+  private async analyzeChunk(data: Float32Array, generation: number): Promise<void> {
     this.analyzeChunkCount++;
     this.analyzedSamples += data.length;
     if (this.analyzeChunkCount <= 3 || this.analyzeChunkCount % 20 === 0) {
@@ -188,12 +244,13 @@ export class BpmAnalyzer {
         channelData: data,
         bufferSize: this.BUFFER_SIZE,
         postMessage: (msg) => {
+          if (generation !== this.generation) return;
           if (msg.type === 'bpm' || msg.type === 'bpmStable') {
             const c = msg.data?.bpm;
             if (c && c.length > 0) {
               const top3 = c
                 .slice(0, 5)
-                .map((v: any) => `${v.tempo}(${v.count})`)
+                .map((v) => `${v.tempo}(${v.count})`)
                 .join(', ');
               console.log('[BpmAnalyzer] candidates: ' + top3);
             }
@@ -267,6 +324,67 @@ export class BpmAnalyzer {
     return scored[0].tempo;
   }
 
+  private publishGrid(grid: GridEstimate): void {
+    if (grid.strength < this.gridStrength) return;
+    this.gridStrength = grid.strength;
+    if (this.displayedBpm !== null && Math.abs(grid.bpm - this.displayedBpm) < 0.5) return;
+    this.displayedBpm = grid.bpm;
+    this.callback?.({ bpm: grid.bpm, confidence: 1 });
+  }
+
+  private emitTrackedBpm(): void {
+    const seconds = this.tracker.analyzedSeconds;
+    if (seconds < this.TRACKER_CHECKPOINTS[this.trackerCheckpointIndex]) return;
+    while (
+      this.trackerCheckpointIndex < this.TRACKER_CHECKPOINTS.length &&
+      seconds >= this.TRACKER_CHECKPOINTS[this.trackerCheckpointIndex]
+    ) {
+      this.trackerCheckpointIndex++;
+    }
+
+    const grid = this.tracker.estimateGrid();
+    const previous = this.previousGridBpm;
+    this.previousGridBpm = grid?.bpm ?? null;
+    if (grid) {
+      const repeated = previous !== null && Math.abs(grid.bpm - previous) < 1;
+      const clearLead = grid.margin >= Math.max(0.12, grid.strength * 0.15);
+      const stable = repeated && (grid.margin >= 0.08 || seconds >= 20);
+      const confirmed = seconds >= 8 && (clearLead || stable);
+      if (isDistinctGrid(grid) || confirmed) {
+        this.publishGrid(grid);
+        return;
+      }
+    }
+
+    if (this.gridStrength > 0 || seconds < 8 || (!grid && seconds < 20)) return;
+    const estimate = this.tracker.estimate();
+    if (!estimate) return;
+    if (grid && Math.abs(estimate.bpm - grid.bpm) <= 1.5) {
+      this.publishGrid(grid);
+      return;
+    }
+    if (seconds < 20) return;
+    const libraryAgrees =
+      this.lastLibraryPick !== null && Math.abs(this.lastLibraryPick - estimate.bpm) <= 2;
+    if (seconds < 25 && !libraryAgrees) return;
+    const fused = this.fuseWithLibrary(estimate.bpm);
+    const changed = this.displayedBpm === null || Math.abs(fused - this.displayedBpm) >= 2;
+    const improved = estimate.align > this.lastTrackerAlign * 1.08;
+    this.lastTrackerAlign = Math.max(this.lastTrackerAlign, estimate.align);
+    if (!changed || !improved) return;
+    this.displayedBpm = fused;
+    this.callback?.({ bpm: fused, confidence: 1 });
+  }
+
+  private fuseWithLibrary(trackerBpm: number): number {
+    const libraryBpm = this.lastLibraryPick;
+    if (libraryBpm === null) return trackerBpm;
+    if (Math.abs(libraryBpm - trackerBpm) <= 2) return trackerBpm;
+    const ratio = libraryBpm / trackerBpm;
+    if (ratio >= 1.15 && ratio <= 1.45) return libraryBpm;
+    return trackerBpm;
+  }
+
   private handleResult(candidates: BpmCandidates): void {
     console.log(
       '[BpmAnalyzer] handleResult called, displayedBpm=' +
@@ -277,10 +395,10 @@ export class BpmAnalyzer {
         (candidates.bpm ? candidates.bpm.length : 0),
     );
 
-    if (this.displayedBpm !== null) return;
-
     const rawBpm = this.pickBestBpm(candidates);
+    if (rawBpm !== null) this.lastLibraryPick = rawBpm;
     console.log('[BpmAnalyzer] pickBestBpm returned:', rawBpm);
+    if (this.displayedBpm !== null) return;
     if (rawBpm === null) return;
 
     this.valueWindow.push(rawBpm);
