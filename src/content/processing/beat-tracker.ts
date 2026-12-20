@@ -5,6 +5,21 @@ const BPM_MAX = 180;
 const TIGHTNESS = 100;
 const MAX_ONSET_SECONDS = 120;
 const TEMPO_CANDIDATES = 5;
+const GRID_BEATS = 8;
+
+export interface GridEstimate {
+  bpm: number;
+  strength: number;
+  margin: number;
+}
+
+function interpolate(values: Float32Array, position: number): number {
+  const i = Math.round(position);
+  const d = position - i;
+  const left = values[i - 1];
+  const right = values[i + 1];
+  return values[i] + 0.5 * d * (right - left + d * (right + left - 2 * values[i]));
+}
 
 export interface BeatEstimate {
   bpm: number;
@@ -28,11 +43,14 @@ export class BeatTracker {
   private readonly prevMag = new Float32Array(FRAME / 2);
 
   private onset: number[] = [];
+  private readonly lagProducts: Float64Array;
+  private correlatedFrames = 0;
 
   constructor(sampleRate: number) {
     this.sampleRate = sampleRate;
     this.rate = sampleRate / HOP;
     this.maxFrames = Math.round(this.rate * MAX_ONSET_SECONDS);
+    this.lagProducts = new Float64Array(Math.ceil((60 * this.rate * GRID_BEATS) / BPM_MIN) + 2);
 
     this.window = new Float32Array(FRAME);
     for (let i = 0; i < FRAME; i++) {
@@ -67,6 +85,7 @@ export class BeatTracker {
     this.frameFill = 0;
     this.prevMag.fill(0);
     this.onset = [];
+    this.correlatedFrames = 0;
   }
 
   push(samples: Float32Array): void {
@@ -96,6 +115,7 @@ export class BeatTracker {
     this.onset.push(flux);
     if (this.onset.length > this.maxFrames) {
       this.onset.splice(0, this.onset.length - this.maxFrames);
+      this.correlatedFrames = 0;
     }
   }
 
@@ -133,9 +153,9 @@ export class BeatTracker {
     }
   }
 
-  private normalizedOnset(): Float32Array | null {
+  private rectifiedOnset(minSeconds: number): Float32Array | null {
     const len = this.onset.length;
-    if (len < this.rate * 8) return null;
+    if (len < this.rate * minSeconds) return null;
     const mw = Math.max(1, Math.round(this.rate));
     const out = new Float32Array(len);
     let acc = 0;
@@ -145,35 +165,96 @@ export class BeatTracker {
       if (i >= mw) acc -= this.onset[i - mw];
       out[i] = Math.max(0, v - acc / Math.min(mw, i + 1));
     }
-    let mx = 0;
-    for (let i = 0; i < len; i++) if (out[i] > mx) mx = out[i];
-    if (mx <= 1e-9) return null;
-    for (let i = 0; i < len; i++) out[i] /= mx;
     return out;
   }
 
-  private tempoPeaks(onset: Float32Array): Array<{ bpm: number; ac: number }> {
+  private autocorrelation(onset: Float32Array): Float32Array | null {
     const len = onset.length;
-    let mean = 0;
-    for (let i = 0; i < len; i++) mean += onset[i];
-    mean /= len;
-    const x = new Float32Array(len);
-    let energy = 0;
-    for (let i = 0; i < len; i++) {
-      x[i] = onset[i] - mean;
-      energy += x[i] * x[i];
+    const products = this.lagProducts;
+    if (this.correlatedFrames === 0) products.fill(0);
+    for (let i = this.correlatedFrames; i < len; i++) {
+      const value = onset[i];
+      if (value === 0) continue;
+      const limit = Math.min(i + 1, products.length);
+      for (let lag = 0; lag < limit; lag++) products[lag] += value * onset[i - lag];
     }
-    if (energy <= 1e-9) return [];
+    this.correlatedFrames = len;
 
+    let sum = 0;
+    for (let i = 0; i < len; i++) sum += onset[i];
+    const mean = sum / len;
+    const energy = products[0] - mean * sum;
+    if (energy <= 1e-9) return null;
+
+    const ac = new Float32Array(products.length);
+    let pairSum = 2 * sum;
+    for (let lag = 1; lag < ac.length && lag < len; lag++) {
+      pairSum -= onset[lag - 1] + onset[len - lag];
+      const covariance = products[lag] - mean * pairSum + (len - lag) * mean * mean;
+      ac[lag] = covariance / energy;
+    }
+    return ac;
+  }
+
+  estimateGrid(): GridEstimate | null {
+    const onset = this.rectifiedOnset(4);
+    if (!onset) return null;
+    const frames = 60 * this.rate * GRID_BEATS;
+    const minLag = Math.floor(frames / BPM_MAX);
+    const maxLag = Math.ceil(frames / BPM_MIN);
+    const ac = this.autocorrelation(onset);
+    if (!ac) return null;
+    const scores = new Float32Array(maxLag + 2);
+    let best = minLag;
+    for (let lag = minLag; lag <= maxLag; lag++) {
+      const period = lag / GRID_BEATS;
+      scores[lag] =
+        0.25 * interpolate(ac, period / 2) +
+        0.75 * interpolate(ac, period) +
+        interpolate(ac, 2 * period) +
+        1.25 * interpolate(ac, 4 * period) +
+        1.5 * ac[lag];
+      if (scores[lag] > scores[best]) best = lag;
+    }
+
+    let runnerUp = 0;
+    for (let lag = minLag; lag <= maxLag; lag++) {
+      if (Math.abs(lag - best) > best * 0.03) runnerUp = Math.max(runnerUp, scores[lag]);
+    }
+    const strength = scores[best];
+    const margin = strength - runnerUp;
+    if (strength < 0.3 || margin < 0.03) return null;
+    const barSupport = interpolate(ac, best / 2) + ac[best];
+    if (this.analyzedSeconds < 8 && barSupport < 0.15) return null;
+
+    const fasterLag = Math.round((2 * best) / 3);
+    if (fasterLag >= minLag && this.analyzedSeconds < 20) {
+      const subdivision = interpolate(ac, best / (3 * GRID_BEATS));
+      const fasterScore = Math.max(scores[fasterLag - 1], scores[fasterLag], scores[fasterLag + 1]);
+      if (fasterScore >= strength * 0.65 || (strength < 0.6 && subdivision >= 0.12)) {
+        return null;
+      }
+    }
+
+    const left = scores[best - 1];
+    const right = scores[best + 1];
+    const curvature = 2 * strength - left - right;
+    const offset = curvature > 0 ? (right - left) / (2 * curvature) : 0;
+    const bpm = Math.max(BPM_MIN, Math.min(BPM_MAX, frames / (best + offset)));
+    const period = (best + offset) / GRID_BEATS;
+    if (
+      Math.round(bpm / 2) === BPM_MIN &&
+      interpolate(ac, period) < 0.1 &&
+      interpolate(ac, 2 * period) > 0.5
+    ) {
+      return { bpm: BPM_MIN, strength, margin };
+    }
+    return { bpm: Math.round(bpm * 10) / 10, strength, margin };
+  }
+
+  private tempoPeaks(ac: Float32Array): Array<{ bpm: number; ac: number }> {
     const minLag = Math.floor((60 * this.rate) / BPM_MAX);
     const maxLag = Math.ceil((60 * this.rate) / BPM_MIN);
-    const ac = new Float32Array(maxLag + 2);
-    for (let lag = 1; lag <= maxLag + 1; lag++) {
-      let c = 0;
-      const top = len - lag;
-      for (let i = 0; i < top; i++) c += x[i] * x[i + lag];
-      ac[lag] = c / energy;
-    }
 
     const peaks: Array<{ bpm: number; ac: number }> = [];
     for (let lag = minLag; lag <= maxLag; lag++) {
@@ -206,13 +287,16 @@ export class BeatTracker {
     for (let i = 0; i < n; i++) score[i] = onset[i];
     const lo = Math.max(1, Math.floor(tau * 0.5));
     const hi = Math.max(2, Math.ceil(tau * 2));
+    const penalties = new Float64Array(hi + 1);
+    for (let lag = lo; lag <= hi; lag++) {
+      const deviation = Math.log(lag / tau);
+      penalties[lag] = TIGHTNESS * deviation * deviation;
+    }
     for (let i = 1; i < n; i++) {
       let best = -Infinity;
       let bestJ = -1;
       for (let j = i - lo; j >= i - hi && j >= 0; j--) {
-        const ratio = (i - j) / tau;
-        const pen = TIGHTNESS * Math.log(ratio) * Math.log(ratio);
-        const v = score[j] - pen;
+        const v = score[j] - penalties[i - j];
         if (v > best) {
           best = v;
           bestJ = j;
@@ -265,10 +349,15 @@ export class BeatTracker {
   }
 
   estimate(): BeatEstimate | null {
-    const onset = this.normalizedOnset();
+    const onset = this.rectifiedOnset(8);
     if (!onset) return null;
-    const peaks = this.tempoPeaks(onset);
+    const ac = this.autocorrelation(onset);
+    if (!ac) return null;
+    const peaks = this.tempoPeaks(ac);
     if (peaks.length === 0) return null;
+    let max = 0;
+    for (const value of onset) max = Math.max(max, value);
+    for (let i = 0; i < onset.length; i++) onset[i] /= max;
     let best: BeatEstimate | null = null;
     for (const p of peaks) {
       const tracked = this.trackBeats(onset, p.bpm);

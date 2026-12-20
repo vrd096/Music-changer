@@ -18,6 +18,13 @@ function clickTrain(bpm: number, seconds: number): Float32Array {
 }
 
 describe('BeatTracker', () => {
+  it.each([90, 180])('distinguishes the grid at the %i BPM boundary', (bpm) => {
+    const tracker = new BeatTracker(SAMPLE_RATE);
+    tracker.push(clickTrain(bpm, 6));
+    const grid = tracker.estimateGrid();
+    expect(grid?.bpm).toBeCloseTo(bpm, 0);
+  });
+
   it('detects 120 BPM', () => {
     const tracker = new BeatTracker(SAMPLE_RATE);
     tracker.push(clickTrain(120, 20));
