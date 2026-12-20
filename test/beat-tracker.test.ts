@@ -34,6 +34,14 @@ describe('BeatTracker', () => {
     expect(Math.abs((estimate as { bpm: number }).bpm - 174)).toBeLessThanOrEqual(2);
   });
 
+  it('detects 135 BPM without whole-frame rounding', () => {
+    const tracker = new BeatTracker(SAMPLE_RATE);
+    tracker.push(clickTrain(135, 30));
+    const estimate = tracker.estimate();
+    expect(estimate).not.toBeNull();
+    expect(Math.abs((estimate as { bpm: number }).bpm - 135)).toBeLessThanOrEqual(0.6);
+  });
+
   it('returns null before enough audio', () => {
     const tracker = new BeatTracker(SAMPLE_RATE);
     tracker.push(clickTrain(120, 3));

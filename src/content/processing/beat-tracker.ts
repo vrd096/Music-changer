@@ -246,12 +246,22 @@ export class BeatTracker {
     for (const b of beats) sum += onset[b];
     const align = sum / beats.length;
 
-    const ibis: number[] = [];
-    for (let i = 1; i < beats.length; i++) ibis.push(beats[i] - beats[i - 1]);
-    ibis.sort((a, b) => a - b);
-    const med = ibis[Math.floor(ibis.length / 2)];
-    if (med <= 0) return null;
-    return { bpm: (60 * this.rate) / med, align };
+    const count = beats.length;
+    let sumX = 0;
+    let sumY = 0;
+    let sumXx = 0;
+    let sumXy = 0;
+    for (let i = 0; i < count; i++) {
+      sumX += i;
+      sumY += beats[i];
+      sumXx += i * i;
+      sumXy += i * beats[i];
+    }
+    const denom = count * sumXx - sumX * sumX;
+    if (denom === 0) return null;
+    const slope = (count * sumXy - sumX * sumY) / denom;
+    if (slope <= 0) return null;
+    return { bpm: (60 * this.rate) / slope, align };
   }
 
   estimate(): BeatEstimate | null {
