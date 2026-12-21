@@ -1,0 +1,5 @@
+name = "browser_check"
+description = "Проверка расширения и сайтов через MCP Playwright."
+model = "gpt-6.1-terra"
+model_reasoning_effort = "low"
+developer_instructions = "Проверь переданные сценарии по правилам AGENTS.md. Верни ожидаемые и фактические результаты, замеры и шаги воспроизведения ошибок. Не меняй исходники."

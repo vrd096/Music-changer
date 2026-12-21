@@ -954,7 +954,10 @@ export function createAudioEngine(): AudioEngineAPI {
     // Init BPM/Key analyzers via captureNode
     initBpmKeyAnalyzers(ctx).then(() => {
       if (bufferSource !== src) return;
-      if (src.buffer && src.playbackRate.value === 1) bpmAnalyzer?.analyzePreview(src.buffer);
+      if (src.buffer && src.playbackRate.value === 1) {
+        bpmAnalyzer?.analyzePreview(src.buffer);
+        keyAnalyzer?.analyzePreview(src.buffer);
+      }
       if (captureNode) {
         try {
           src.connect(captureNode);
