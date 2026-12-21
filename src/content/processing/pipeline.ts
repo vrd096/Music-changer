@@ -346,6 +346,12 @@ export function createPipeline(): ProcessingPipeline {
     }
   }
 
+  function analyzeBufferKey(): void {
+    if (!(currentSource instanceof AudioBufferSourceNode)) return;
+    if (!currentSource.buffer || currentSource.playbackRate.value !== 1) return;
+    keyAnalyzer?.analyzePreview(currentSource.buffer);
+  }
+
   async function initCaptureAndAnalyzers(ctx: AudioContext): Promise<void> {
     console.log(
       '[Pipeline] initCaptureAndAnalyzers: called, captureReady=',
@@ -365,6 +371,7 @@ export function createPipeline(): ProcessingPipeline {
       bpmAnalyzer?.reset();
       keyAnalyzer?.reset();
       reconnectCapture();
+      analyzeBufferKey();
       sendMetricsUpdate();
       return;
     }
@@ -466,6 +473,7 @@ export function createPipeline(): ProcessingPipeline {
     };
 
     captureReady = true;
+    analyzeBufferKey();
     lastSignalAt = Date.now();
     bpmStatus = 'analyzing';
     keyStatus = 'analyzing';

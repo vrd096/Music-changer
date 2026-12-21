@@ -1,0 +1,5 @@
+name = "scout"
+description = "Объёмный поиск по репозиторию, сбор фактов и фильтрация логов."
+model = "gpt-6-luna"
+model_reasoning_effort = "high"
+developer_instructions = "Работай только на чтение. Верни краткую сводку с путями, номерами строк или конкретными ошибками."
