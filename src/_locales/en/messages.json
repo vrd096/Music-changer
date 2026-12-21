@@ -1,9 +1,9 @@
 {
   "appDesc": {
-    "message": "Change the pitch, speed and equalizer of music. Detect BPM and musical key. For DJs and musicians."
+    "message": "Change the pitch of a song, adjust playback speed, and find its BPM and musical key right in your Chrome tab."
   },
   "appName": {
-    "message": "Music Pitch Changer — pitch \u00b7 speed \u00b7 EQ"
+    "message": "Music Pitch Changer — BPM & Key Finder"
   },
   "appShortName": {
     "message": "Music Pitch Changer"

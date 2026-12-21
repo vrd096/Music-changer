@@ -1,9 +1,9 @@
 {
   "appDesc": {
-    "message": "Меняйте тональность, скорость и эквалайзер музыки. Определение BPM и тональности. Для диджеев и музыкантов."
+    "message": "Сдвигайте высоту звука, меняйте скорость и определяйте BPM и тональность музыки прямо во вкладке Chrome."
   },
   "appName": {
-    "message": "Music Pitch Changer — тональность \u00b7 скорость \u00b7 эквалайзер"
+    "message": "Music Pitch Changer — определение BPM и тональности"
   },
   "appShortName": {
     "message": "Music Pitch Changer"
