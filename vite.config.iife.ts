@@ -15,6 +15,8 @@ export default defineConfig({
     },
   },
   build: {
+    sourcemap: false,
+    minify: process.env.NODE_ENV === 'development' ? false : 'esbuild',
     outDir: resolve(__dirname, 'dist'),
     emptyOutDir: false,
     rollupOptions: {
