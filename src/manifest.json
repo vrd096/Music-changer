@@ -60,7 +60,6 @@
         "bungee-processor.js",
         "soundtouch-processor.js",
         "capture-processor.js",
-        "assets/i18n/**",
         "popup/**",
         "sidepanel/**",
         "assets/debug/audio-worklet-test.js"

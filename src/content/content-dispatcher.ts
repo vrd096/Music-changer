@@ -156,7 +156,7 @@ chrome.runtime.onMessage.addListener((msg: any, _sender, sendResponse) => {
         : 'NULL',
     );
     document.dispatchEvent(
-      new CustomEvent('transpose-dispatch-controls-to-content', { detail: msg }),
+      new CustomEvent('tp-dispatch-controls-to-content', { detail: msg }),
     );
   } catch (err) {
     const errMsg = String((err as Error)?.message || err || '');
@@ -196,7 +196,7 @@ if (!(window as any)[INIT_FLAG]) {
 
 function dispatchPower(power: boolean): void {
   document.dispatchEvent(
-    new CustomEvent('transpose-dispatch-controls-to-content', {
+    new CustomEvent('tp-dispatch-controls-to-content', {
       detail: { sender: 'controls', power },
     }),
   );

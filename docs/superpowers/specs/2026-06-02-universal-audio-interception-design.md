@@ -69,7 +69,7 @@ POPUP/SIDEPANEL
   │ chrome.tabs.sendMessage({semitone, speed, ...})
   ▼
 CONTENT-DISPATCHER (ISOLATED world)
-  │ chrome.runtime.onMessage → CustomEvent('transpose-dispatch-controls-to-content')
+  │ chrome.runtime.onMessage → CustomEvent('tp-dispatch-controls-to-content')
   ▼
 CONTENT.TS (MAIN world) — Orchestrator
   │

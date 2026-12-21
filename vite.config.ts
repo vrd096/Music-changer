@@ -16,8 +16,6 @@ export default defineConfig({
         { src: 'manifest.json', dest: '.' },
         { src: '_locales', dest: '.' },
         { src: 'assets/icons', dest: 'assets' },
-        { src: 'assets/images', dest: 'assets' },
-        { src: 'assets/i18n', dest: 'assets' },
         { src: 'assets/debug/audio-worklet-test.js', dest: 'assets/debug' },
         { src: 'worklets/*', dest: '.' },
         { src: 'rules.json', dest: '.' },

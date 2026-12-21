@@ -1,7 +1,7 @@
-class TransposeDebugTestProcessor extends AudioWorkletProcessor {
+class MusicPitchChangerDebugTestProcessor extends AudioWorkletProcessor {
   process(inputs, outputs, parameters) {
     return true;
   }
 }
 
-registerProcessor('transpose_debug_test', TransposeDebugTestProcessor);
+registerProcessor('mpc_debug_test', MusicPitchChangerDebugTestProcessor);
