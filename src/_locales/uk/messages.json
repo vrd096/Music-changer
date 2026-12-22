@@ -1,0 +1,195 @@
+{
+  "appDesc": {
+    "message": "Змінюйте висоту звуку й швидкість відтворення, визначайте BPM і тональність треку просто у вкладці Chrome."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — визначення BPM і тональності"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Аналіз…"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Немає звуку"
+  },
+  "bpmReasonProtected": {
+    "message": "Захищено"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Почніть відтворення"
+  },
+  "bpmReasonNoResult": {
+    "message": "Немає результату"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Захоплення вкладки"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Немає сигналу"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Недоступно"
+  },
+  "uiLanguage": {
+    "message": "uk"
+  },
+  "uiOn": {
+    "message": "УВІМК."
+  },
+  "uiOff": {
+    "message": "ВИМК."
+  },
+  "uiDisableProcessing": {
+    "message": "Вимкнути обробку звуку"
+  },
+  "uiEnableProcessing": {
+    "message": "Увімкнути обробку звуку"
+  },
+  "uiSettings": {
+    "message": "Налаштування"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Потрібен доступ до сайту"
+  },
+  "uiAllowHost": {
+    "message": "Дозвольте розширенню доступ до $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Дозволити доступ"
+  },
+  "uiConnecting": {
+    "message": "Підключення…"
+  },
+  "uiBack": {
+    "message": "Назад"
+  },
+  "uiTheme": {
+    "message": "Тема"
+  },
+  "uiInterfaceMode": {
+    "message": "Режим інтерфейсу"
+  },
+  "uiPopup": {
+    "message": "Спливне вікно"
+  },
+  "uiSidePanel": {
+    "message": "Бічна панель"
+  },
+  "uiComponents": {
+    "message": "Елементи керування"
+  },
+  "uiPitch": {
+    "message": "Висота звуку"
+  },
+  "uiSpeed": {
+    "message": "Швидкість"
+  },
+  "uiEqualizer": {
+    "message": "Еквалайзер"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM і тональність"
+  },
+  "uiResetPitch": {
+    "message": "Скинути висоту звуку"
+  },
+  "uiResetSpeed": {
+    "message": "Скинути швидкість"
+  },
+  "uiResetEqualizer": {
+    "message": "Скинути еквалайзер"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (збереження тональності)"
+  },
+  "uiMin": {
+    "message": "мін"
+  },
+  "uiMax": {
+    "message": "макс"
+  },
+  "uiSemitones": {
+    "message": "пт"
+  },
+  "uiDetected": {
+    "message": "Визначено"
+  },
+  "uiKey": {
+    "message": "Тональність"
+  },
+  "historyUntitled": {
+    "message": "Без назви"
+  },
+  "historyDelete": {
+    "message": "Видалити"
+  },
+  "historyRenamePlaylist": {
+    "message": "Перейменувати список відтворення"
+  },
+  "historyCancel": {
+    "message": "Скасувати"
+  },
+  "historyRename": {
+    "message": "Перейменувати"
+  },
+  "historyConfirmDelete": {
+    "message": "Видалити «$NAME$»?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Немає елементів"
+  },
+  "historyDate": {
+    "message": "Дата"
+  },
+  "historyName": {
+    "message": "Назва"
+  },
+  "historyRecent": {
+    "message": "Нещодавні"
+  },
+  "historyPlaylists": {
+    "message": "Списки відтворення"
+  },
+  "eqPresetflat": {
+    "message": "Рівний"
+  },
+  "eqPresetbassboost": {
+    "message": "Посилення басів"
+  },
+  "eqPresettrebleboost": {
+    "message": "Посилення високих частот"
+  },
+  "eqPresetvocalboost": {
+    "message": "Посилення вокалу"
+  },
+  "eqPresetelectronic": {
+    "message": "Електроніка / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Рок"
+  },
+  "eqPresethiphop": {
+    "message": "Хіп-хоп"
+  },
+  "eqPresetjazz": {
+    "message": "Джаз"
+  },
+  "eqPresetclassical": {
+    "message": "Класика"
+  },
+  "eqPresetlounge": {
+    "message": "Лаунж / чил"
+  }
+}

@@ -1,0 +1,29 @@
+Ändra tonhöjd, justera uppspelningshastigheten och hitta musikens BPM och tonart i Chrome-fliken. Music Pitch Changer ger dig reglage för ljudet eller videon som redan är öppen. Anpassa en låt till ditt röstomfång, spela upp ett svårt avsnitt långsammare eller kolla tempot och tonarten för en låt som du funderar på att använda i en DJ-mix.
+
+Ändra tonhöjden i halvtonssteg
+
+Höj eller sänk tonhöjden med upp till tolv halvtoner. Om refrängen ligger högt för din röst kan du sänka den några halvtoner och prova att sjunga med igen. När du lär dig spela på ett instrument kan du flytta inspelningen till den tonart där du vill spela. Reglaget visar hur många halvtoner du har ändrat. Ställ tillbaka det på noll när du vill höra den ursprungliga tonhöjden.
+
+Justera uppspelningshastigheten
+
+Sänk hastigheten i en snabb passage så att du hör rytmen och tonerna tydligare. Höj den gradvis när det känns lättare att spela med, så att du kommer tillbaka till det ursprungliga tempot. I uppspelningslägen där funktionen stöds kan Master Tempo bevara tonhöjden medan farten ändras. Då kan du öva långsammare i samma tonart och behålla det läge du har valt för din röst eller ditt instrument.
+
+Hitta BPM och tonart
+
+Music Pitch Changer analyserar ljudet medan det spelas upp. BPM visar en uppskattning av tempot i slag per minut. När en tonart har identifierats visas den med en Camelot-kod. Använd uppgifterna för att jämföra låtar inför ett DJ-set och lyssna sedan på dem för att bedöma vilka som fungerar tillsammans och hur övergångarna låter.
+
+Båda mätvärdena är uppskattningar och kan visas vid olika tidpunkter. Om inspelningen börjar med tal, tystnad eller ett avskalat intro kan du låta ett tydligare musikavsnitt spela innan du kontrollerar resultaten. Titta på statusen vid respektive mätvärde om ett resultat saknas.
+
+Forma ljudet med en sexbands-equalizer
+
+Justera bas, mellanregister och diskant medan du lyssnar. Dra ner basen om den överröstar stämman du försöker följa, eller justera mellanregistret så att melodin framträder bättre. Börja med en förinställning eller ställ in banden var för sig. Öppna popupfönstret för snabba ändringar. Vill du behålla reglagen bredvid sidan väljer du sidopanelen i tilläggets inställningar.
+
+Så kommer du igång
+
+1. Öppna en sida med musik eller video och starta uppspelningen.
+2. Öppna Music Pitch Changer från verktygsfältet i Chrome. Om Chrome ber om behörighet ger du tillägget åtkomst till webbplatsen där du vill använda det.
+3. Justera tonhöjd, hastighet eller equalizer. När du vill kolla tempo och tonart låter du musiken spela och tittar på fälten för BPM och tonart.
+
+Ljudet bearbetas och analyseras i Chrome. Du behöver inte ladda upp en ljudfil. Vilka funktioner som är tillgängliga beror på webbplatsen och uppspelningsläget. För vissa spelare kan Chrome behöva fånga upp ljudet från fliken. Skyddade strömmar eller spelare som saknar stöd kan begränsa bearbetningen eller analysen.
+
+När du övar kan du börja med ett reglage i taget. Sänk först tonhöjden om låten ligger utanför ditt röstomfång. Om det är rytmen som är svår, sänk hastigheten och lyssna igen innan du försöker i originaltempo.

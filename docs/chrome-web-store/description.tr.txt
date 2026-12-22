@@ -1,0 +1,29 @@
+Chrome sekmesinde çalan bir şarkının ses perdesini ve oynatma hızını değiştirin, BPM değerini ve tonunu bulun. Music Pitch Changer, bu kontrolleri tarayıcıda açık olan ses veya videonun yanında sunar. Bir şarkıyı ses aralığınıza uyarlamak, zor bir bölümü yavaş dinlemek ya da bir parçayı miksinizde denemeden önce incelemek için kullanabilirsiniz.
+
+Ses perdesini yarım ses adımlarıyla değiştirin
+
+Bir parçanın ses perdesini 12 yarım sese kadar yükseltin veya alçaltın. Nakarat sesiniz için fazla tizse perdeyi birkaç adım düşürüp eşlik etmeyi yeniden deneyin. Bir enstrüman partisini öğrenirken kaydı çalmak istediğiniz tona getirebilirsiniz. Kontrol, uygulanan aralığı gösterir. Orijinal perdeyi dinlemek istediğinizde ayarı sıfıra döndürün.
+
+Oynatma hızını ayarlayın
+
+Hızlı bir bölümü yavaşlatıp ritmi ve notaları daha belirgin biçimde dinleyin. Bölüme alıştıkça hızı artırarak orijinal tempoya dönün. Uyumlu oynatma modlarında Master Tempo, hız değişirken ses perdesini korur. Böylece bir müzik cümlesini daha yavaş dinlerken onu çalıştığınız tonda tutabilirsiniz.
+
+BPM ve tonu bulun
+
+Music Pitch Changer çalan sesi analiz eder. BPM göstergesi, dakikadaki vuruş sayısına göre tahmini tempoyu gösterir. Parçanın tonu belirlenebildiğinde ilgili kartta Camelot kodu görünür. DJ seti hazırlarken bu iki değeri aday parçaları karşılaştırmak için kullanabilir, ardından parçaları dinleyerek geçişlerin nasıl duyulduğunu değerlendirebilirsiniz.
+
+BPM ve ton sonuçları tahminidir ve farklı zamanlarda görünebilir. Parça sessizlik, konuşma ya da belirgin ritmi olmayan bir girişle başlıyorsa, sonuçlara bakmadan önce müziğin daha net duyulduğu bir bölümün çalmasını bekleyin. Bir değer görünmüyorsa ilgili kartta yer alan analiz durumuna bakın.
+
+Altı bantlı ekolayzerle sesi ayarlayın
+
+Dinlerken bas, orta ve tiz frekansların dengesini değiştirin. Bas sesi duymak istediğiniz enstrümanı bastırıyorsa düşük frekansları azaltın. Melodiyi daha rahat takip etmek için orta frekansları düzenleyin. Bir hazır ayar seçebilir veya bantları tek tek ayarlayabilirsiniz. Hızlı değişiklikler için açılır pencereyi kullanın. Kontrolleri sayfanın yanında tutmak için uzantı ayarlarından yan paneli seçin.
+
+Başlangıç
+
+1. Kullanmak istediğiniz sayfada müziği ya da videoyu oynatın.
+2. Chrome araç çubuğundan Music Pitch Changer’ı açın. Chrome izin isterse uzantının kullanmak istediğiniz siteye erişmesine izin verin.
+3. Dinlerken perde, hız veya ekolayzer ayarlarını değiştirin. Tempo ve tonu öğrenmek için müziği çalmaya devam edin ve BPM ile Ton kartlarını kontrol edin.
+
+Ses işleme ve analiz Chrome’da gerçekleşir. Bu kontrolleri kullanmak için bir ses dosyası yüklemeniz gerekmez. Kullanılabilen işlevler siteye ve oynatma moduna göre değişir. Bazı oynatıcılarda Chrome’un sekme sesini yakalama özelliği gerekebilir. Korumalı yayınlarda veya desteklenmeyen oynatıcılarda analiz ya da ses işleme sınırlı olabilir.
+
+Prova sırasında ihtiyacınıza uygun ayarla başlayın. Şarkı ses aralığınızın dışındaysa perdeyi düşürün. Ritmi takip etmek güçse hızı azaltın ve bölümü öğrendikçe yükseltin. Bir set için parça seçiyorsanız önce BPM tahminini ve Camelot kodunu kontrol edin, sonra oynatmayı kulakla değerlendirirken ayarlayın.

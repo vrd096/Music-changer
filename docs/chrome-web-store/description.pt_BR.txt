@@ -1,0 +1,29 @@
+Mude o tom de uma música, ajuste a velocidade de reprodução e detecte o BPM e a tonalidade na sua aba do Chrome. O Music Pitch Changer reúne esses controles ao lado do áudio ou vídeo que já está aberto no navegador. Você pode adaptar uma canção à sua voz, desacelerar um trecho difícil para praticar ou conferir o tempo e a tonalidade de uma faixa antes de experimentar uma mixagem.
+
+Mude o tom em semitons
+
+Suba ou desça o tom em até doze semitons. Se o refrão estiver agudo demais para sua voz, abaixe alguns semitons e tente cantar junto. Se estiver aprendendo uma parte no instrumento, coloque a gravação na tonalidade em que você quer tocar. O controle mostra quantos semitons foram alterados. Volte a zero quando quiser ouvir o tom original.
+
+Ajuste a velocidade de reprodução
+
+Desacelere um trecho rápido para ouvir melhor o ritmo e as notas. Quando conseguir acompanhar a passagem, aumente a velocidade aos poucos até voltar ao andamento original. Nos modos de reprodução compatíveis, o Master Tempo mantém a altura do som quando você muda a velocidade. Assim, dá para praticar mais devagar na mesma tonalidade.
+
+Detecte o BPM e a tonalidade
+
+O Music Pitch Changer analisa o áudio durante a reprodução. O indicador de BPM mostra uma estimativa do andamento em batidas por minuto. Quando a tonalidade é detectada, o indicador correspondente mostra o código Camelot. Se estiver preparando um set de DJ, use essas informações para comparar faixas e depois ouça as transições para avaliar quais combinam.
+
+Os dois valores são estimativas e podem aparecer em momentos diferentes. Se a gravação começa com silêncio, fala ou uma introdução com pouco ritmo, deixe tocar até um trecho em que a música esteja mais clara. Se um valor ainda estiver indisponível, confira o status abaixo do indicador.
+
+Ajuste o som com o equalizador de seis bandas
+
+Regule graves, médios e agudos enquanto escuta. Reduza os graves se estiverem encobrindo uma parte que você quer ouvir ou ajuste os médios para acompanhar melhor a melodia. Escolha um ajuste predefinido ou mova cada banda separadamente. Use a janela pop-up para uma alteração rápida. Para manter os controles ao lado da página, selecione o painel lateral nas configurações da extensão.
+
+Como começar
+
+1. Abra uma página com música ou vídeo e inicie a reprodução.
+2. Abra o Music Pitch Changer na barra de ferramentas do Chrome. Se o navegador solicitar permissão, conceda acesso ao site que deseja usar.
+3. Ajuste o tom, a velocidade ou o equalizador. Para identificar o andamento e a tonalidade, deixe a música tocar e confira os indicadores de BPM e tonalidade.
+
+O processamento e a análise do áudio acontecem no Chrome. Você pode ajustar a reprodução sem enviar um arquivo de áudio. Os controles disponíveis dependem do site e do modo de reprodução. Alguns players podem exigir a captura do áudio da aba pelo Chrome. Transmissões protegidas e players incompatíveis podem limitar o processamento ou a análise.
+
+Na hora de praticar, comece pelo ajuste que resolve a dificuldade do trecho. Se o problema for a tessitura, adapte o tom à sua voz. Se for o ritmo, reduza a velocidade até conseguir acompanhar a gravação.

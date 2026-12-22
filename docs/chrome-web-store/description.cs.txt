@@ -1,0 +1,31 @@
+Změňte výšku tónu skladby přehrávané na kartě Chromu, upravte rychlost přehrávání a zjistěte BPM a tóninu hudby. Music Pitch Changer přidává ovládání ke zvuku nebo videu, které už máte otevřené. Přizpůsobte skladbu svému hlasovému rozsahu, zpomalte obtížnou pasáž nebo si ověřte tempo a tóninu skladby při přípravě DJ mixu.
+
+Upravte výšku tónu po půltónech
+
+Zvyšte nebo snižte výšku tónu až o dvanáct půltónů. Pokud je refrén pro váš hlas příliš vysoký, posuňte ho o několik půltónů níže a zkuste znovu zpívat s nahrávkou. Když se učíte part na nástroj, převeďte nahrávku do tóniny, ve které chcete hrát. Posuvník zobrazuje velikost posunu a návratem na nulu obnovíte původní výšku tónu.
+
+Upravte rychlost přehrávání
+
+Zpomalte rychlou část, abyste lépe slyšeli rytmus a jednotlivé tóny. Jakmile ji zvládnete, zvyšujte rychlost postupně, dokud se nevrátíte k původnímu tempu. V podporovaných režimech přehrávání funkce Master Tempo zachovává výšku tónu při změně rychlosti. Můžete tak cvičit pomaleji a přitom zůstat ve stejné tónině.
+
+Zjistěte BPM a tóninu
+
+Music Pitch Changer analyzuje zvuk během přehrávání. Údaj BPM ukazuje odhad tempa v dobách za minutu. Jakmile rozšíření určí tóninu, zobrazí ji v zápisu Camelot. Tyto údaje vám mohou pomoci při porovnávání skladeb pro DJ set. Poslechem si potom ověřte, jak na sebe jednotlivé skladby navazují.
+
+Oba výsledky jsou odhady a nemusí se objevit současně. Pokud na začátku nahrávky zazní mluvené slovo, ticho nebo klidný úvod, nechte přehrát část, ve které je dobře slyšet rytmus a melodie. Když některá hodnota chybí, podívejte se na stav analýzy u příslušného údaje.
+
+Upravte zvuk šestipásmovým ekvalizérem
+
+Při poslechu můžete upravovat basy, středy a výšky. Ztlumte basy, pokud překrývají part, který chcete slyšet, nebo upravte středy, aby melodie lépe vynikla. Vyberte si předvolbu nebo nastavte jednotlivá pásma ručně. Pro rychlou úpravu otevřete vyskakovací okno. Pokud chcete mít ovládací prvky stále vedle stránky, vyberte v nastavení rozšíření postranní panel.
+
+Jak začít
+
+1. Otevřete stránku s hudbou nebo videem a spusťte přehrávání.
+2. Otevřete Music Pitch Changer z panelu nástrojů Chromu. Jestliže Chrome požádá o oprávnění, povolte přístup k webu, který chcete použít.
+3. Nastavte výšku tónu, rychlost nebo ekvalizér. Pokud chcete zjistit tempo a tóninu, nechte hudbu hrát a sledujte příslušné ukazatele.
+
+Zpracování a analýza zvuku probíhají v Chromu. Nemusíte nahrávat zvukový soubor. Dostupnost funkcí závisí na webu a režimu přehrávání. Některé přehrávače mohou vyžadovat zachycení zvuku karty v Chromu. U chráněných streamů nebo nepodporovaných přehrávačů mohou být možnosti zpracování a analýzy omezené.
+
+Při cvičení začněte úpravou, kterou právě potřebujete. Snižte výšku tónu, pokud je skladba mimo váš hlasový rozsah. Pokud nestíháte sledovat rytmus, zpomalte nahrávku a poslechněte si ji znovu, než se vrátíte k původnímu tempu.
+
+Když si vybíráte skladby do setu, berte odhad BPM jako výchozí bod. Upravte rychlost přehrávání na tempo, které chcete vyzkoušet, a potom si znovu poslechněte, jak do sebe skladby zapadají.

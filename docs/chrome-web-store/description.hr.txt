@@ -1,0 +1,29 @@
+Promijenite visinu tona pjesme, prilagodite brzinu reprodukcije i otkrijte BPM i tonalitet izravno na kartici u Chromeu. Music Pitch Changer dodaje ove kontrole glazbi ili videozapisu koji već slušate u pregledniku. Prilagodite pjesmu svojem glasovnom rasponu, usporite zahtjevnu dionicu za vježbu ili provjerite tempo i tonalitet prije uvrštavanja skladbe u DJ miks.
+
+Mijenjajte visinu tona u polutonovima
+
+Povisite ili snizite visinu do dvanaest polutonova. Ako je refren previsok za vaš glas, spustite ga za nekoliko polutonova i pokušajte ponovno otpjevati dionicu. Ako učite svirati dio na instrumentu, prebacite snimku u tonalitet u kojem želite svirati. Klizač prikazuje trenutačni pomak. Vratite ga na nulu kad ponovno želite čuti izvornu visinu tona.
+
+Prilagodite brzinu reprodukcije
+
+Usporite brzu dionicu kako biste jasnije čuli ritam i pojedine note. Kad uvježbate taj dio, postupno povećavajte brzinu do izvornog tempa. U kompatibilnim načinima reprodukcije Master Tempo zadržava visinu tona pri promjeni brzine. Tako možete sporije vježbati glazbenu frazu u istom tonalitetu u kojem je želite izvesti.
+
+Otkrijte BPM i tonalitet
+
+Music Pitch Changer analizira zvuk tijekom reprodukcije. Pokazatelj BPM prikazuje procijenjeni tempo u udarcima u minuti. Kada je tonalitet dostupan, njegova se oznaka prikazuje u zapisu Camelot. Prilikom pripreme DJ seta možete usporediti tempo i kod Camelot nekoliko skladbi, a zatim ih poslušati da procijenite kako se uklapaju u ostatak seta.
+
+Obje vrijednosti su procjene i mogu se prikazati u različito vrijeme. Ako snimka počinje govorom, tišinom ili uvodom bez jasnog ritma, pričekajte dio u kojem se glazba dobro čuje. Ako jedna vrijednost nedostaje, provjerite status koji se prikazuje ispod odgovarajućeg pokazatelja.
+
+Oblikujte zvuk ekvilizatorom sa šest pojaseva
+
+Uravnotežite niske, srednje i visoke frekvencije tijekom slušanja. Smanjite bas ako prekriva dio koji želite čuti ili prilagodite srednje frekvencije kako biste lakše pratili melodiju. Odaberite gotovu postavku ili podešavajte svaki pojas zasebno. Koristite skočni prozor za brzu promjenu ili odaberite bočnu ploču u postavkama proširenja kako bi kontrole ostale uz stranicu.
+
+Kako započeti
+
+1. Otvorite stranicu s glazbom ili videozapisom i pokrenite reprodukciju.
+2. Otvorite Music Pitch Changer s alatne trake Chromea. Ako Chrome zatraži dopuštenje, odobrite pristup web-mjestu koje želite koristiti.
+3. Podesite visinu tona, brzinu ili ekvilizator. Za provjeru tempa i tonaliteta ostavite glazbu da svira i pratite pokazatelje BPM-a i tonaliteta.
+
+Obrada i analiza zvuka odvijaju se u Chromeu. Ne morate učitavati audiodatoteku. Dostupne funkcije ovise o web-mjestu i načinu reprodukcije. Neki reproduktori mogu zahtijevati snimanje zvuka kartice u Chromeu. Zaštićeni prijenosi i nepodržani reproduktori mogu ograničiti obradu ili analizu.
+
+Na probi krenite od jedne konkretne prilagodbe. Spustite visinu ako je pjesma izvan vašeg glasovnog raspona ili usporite snimku ako je ritam prebrz za praćenje. Kad pripremate set, prvo provjerite procjenu BPM-a i Camelot kod, a zatim prilagodite reprodukciju prema onome što čujete.

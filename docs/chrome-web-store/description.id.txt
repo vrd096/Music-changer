@@ -1,0 +1,29 @@
+Ubah tinggi nada lagu, atur kecepatan pemutaran, dan temukan BPM serta nada dasarnya langsung di tab Chrome. Music Pitch Changer menambahkan kontrol tersebut ke audio atau video yang sedang Anda putar di browser. Gunakan untuk menyesuaikan lagu dengan jangkauan vokal, memperlambat bagian yang sulit dipelajari, atau memeriksa sebuah lagu sebelum mencobanya dalam set DJ.
+
+Ubah tinggi nada dalam langkah semiton
+
+Naikkan atau turunkan tinggi nada hingga dua belas semiton. Jika bagian refrein terlalu tinggi untuk suara Anda, turunkan beberapa langkah lalu coba bernyanyi lagi mengikuti rekaman. Jika Anda sedang mempelajari bagian tertentu dengan alat musik, geser rekaman ke nada dasar yang ingin Anda mainkan. Penggeser menampilkan perubahan yang sedang diterapkan. Kembalikan nilainya ke nol untuk mendengar tinggi nada aslinya.
+
+Atur kecepatan pemutaran
+
+Perlambat bagian yang cepat agar ritme dan nada lebih mudah terdengar. Setelah terbiasa memainkan bagian itu, naikkan kecepatannya secara bertahap hingga kembali ke tempo awal. Dalam mode pemutaran yang kompatibel, Master Tempo mempertahankan tinggi nada saat kecepatan berubah. Ini berguna jika Anda perlu mendengarkan suatu frasa lebih pelan tetapi ingin tetap mempelajarinya dengan nada dasar yang sama.
+
+Deteksi BPM dan nada dasar
+
+Music Pitch Changer menganalisis audio saat diputar. Indikator BPM menampilkan perkiraan tempo dalam ketukan per menit. Ketika nada dasar terdeteksi, hasilnya ditampilkan dalam notasi Camelot. Jika sedang menyiapkan set DJ, Anda dapat membandingkan tempo dan kode Camelot beberapa lagu, lalu mendengarkannya untuk menilai bagaimana lagu-lagu itu berpadu.
+
+Kedua hasil merupakan perkiraan dan bisa muncul pada waktu berbeda. Jika rekaman dimulai dengan ucapan, jeda hening, atau intro tanpa ritme yang jelas, biarkan bagian musik yang representatif diputar sebelum melihat hasilnya. Jika salah satu nilai belum tersedia, lihat status yang ditampilkan di bawah indikator terkait.
+
+Sesuaikan suara dengan ekualiser enam pita
+
+Atur keseimbangan frekuensi rendah, menengah, dan tinggi sambil mendengarkan. Kurangi bas jika bunyinya menutupi bagian yang ingin Anda dengar atau sesuaikan frekuensi menengah untuk mengikuti melodi dengan lebih mudah. Mulai dari prasetel atau atur setiap pita satu per satu. Buka jendela pop-up untuk penyesuaian cepat, atau pilih panel samping dalam setelan ekstensi agar kontrol tetap terlihat di sebelah halaman.
+
+Cara memulai
+
+1. Buka halaman yang berisi musik atau video, lalu mulai pemutaran.
+2. Buka Music Pitch Changer dari toolbar Chrome. Jika Chrome meminta izin, berikan akses ke situs yang ingin digunakan.
+3. Atur tinggi nada, kecepatan, atau ekualiser sambil mendengarkan. Untuk memeriksa tempo dan nada dasar, biarkan musik terus diputar dan lihat indikator BPM serta nada dasar.
+
+Pemrosesan dan analisis audio berlangsung di Chrome. Anda tidak perlu mengunggah berkas audio. Fitur yang tersedia bergantung pada situs dan mode pemutaran. Beberapa pemutar mungkin memerlukan penangkapan audio tab oleh Chrome. Streaming yang dilindungi dan pemutar yang tidak didukung dapat membatasi pemrosesan atau analisis.
+
+Mulailah dari penyesuaian yang menjawab kebutuhan latihan Anda. Turunkan nada jika lagu terlalu tinggi untuk suara Anda, atau kurangi kecepatan jika ritme terlalu cepat diikuti. Jika sedang memilih lagu untuk sebuah set, periksa dahulu perkiraan BPM dan kode Camelot, lalu atur pemutaran sambil mendengarkan.

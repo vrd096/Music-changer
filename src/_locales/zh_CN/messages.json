@@ -1,0 +1,195 @@
+{
+  "appDesc": {
+    "message": "在 Chrome 标签页中调整歌曲音高和播放速度，并识别每分钟节拍数（BPM）和调性。"
+  },
+  "appName": {
+    "message": "Music Pitch Changer — BPM 与调性识别"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "正在分析"
+  },
+  "bpmReasonNoMedia": {
+    "message": "无音频"
+  },
+  "bpmReasonProtected": {
+    "message": "受保护"
+  },
+  "bpmReasonPressPlay": {
+    "message": "请开始播放"
+  },
+  "bpmReasonNoResult": {
+    "message": "无结果"
+  },
+  "bpmReasonTabCapture": {
+    "message": "需要捕获标签页音频"
+  },
+  "bpmReasonNoSignal": {
+    "message": "无信号"
+  },
+  "bpmReasonUnavailable": {
+    "message": "不可用"
+  },
+  "uiLanguage": {
+    "message": "zh-CN"
+  },
+  "uiOn": {
+    "message": "开启"
+  },
+  "uiOff": {
+    "message": "关闭"
+  },
+  "uiDisableProcessing": {
+    "message": "关闭音频处理"
+  },
+  "uiEnableProcessing": {
+    "message": "开启音频处理"
+  },
+  "uiSettings": {
+    "message": "设置"
+  },
+  "uiSiteAccessRequired": {
+    "message": "需要网站访问权限"
+  },
+  "uiAllowHost": {
+    "message": "允许扩展程序访问 $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "允许访问"
+  },
+  "uiConnecting": {
+    "message": "正在连接…"
+  },
+  "uiBack": {
+    "message": "返回"
+  },
+  "uiTheme": {
+    "message": "主题"
+  },
+  "uiInterfaceMode": {
+    "message": "界面模式"
+  },
+  "uiPopup": {
+    "message": "弹出窗口"
+  },
+  "uiSidePanel": {
+    "message": "侧边栏"
+  },
+  "uiComponents": {
+    "message": "控件"
+  },
+  "uiPitch": {
+    "message": "音高"
+  },
+  "uiSpeed": {
+    "message": "速度"
+  },
+  "uiEqualizer": {
+    "message": "均衡器"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM 与调性"
+  },
+  "uiResetPitch": {
+    "message": "重置音高"
+  },
+  "uiResetSpeed": {
+    "message": "重置速度"
+  },
+  "uiResetEqualizer": {
+    "message": "重置均衡器"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo（保持音高）"
+  },
+  "uiMin": {
+    "message": "最低"
+  },
+  "uiMax": {
+    "message": "最高"
+  },
+  "uiSemitones": {
+    "message": "半音"
+  },
+  "uiDetected": {
+    "message": "已识别"
+  },
+  "uiKey": {
+    "message": "调性"
+  },
+  "historyUntitled": {
+    "message": "无标题"
+  },
+  "historyDelete": {
+    "message": "删除"
+  },
+  "historyRenamePlaylist": {
+    "message": "重命名播放列表"
+  },
+  "historyCancel": {
+    "message": "取消"
+  },
+  "historyRename": {
+    "message": "重命名"
+  },
+  "historyConfirmDelete": {
+    "message": "确定要删除“$NAME$”吗？",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "无内容"
+  },
+  "historyDate": {
+    "message": "日期"
+  },
+  "historyName": {
+    "message": "名称"
+  },
+  "historyRecent": {
+    "message": "最近播放"
+  },
+  "historyPlaylists": {
+    "message": "播放列表"
+  },
+  "eqPresetflat": {
+    "message": "平直"
+  },
+  "eqPresetbassboost": {
+    "message": "低音增强"
+  },
+  "eqPresettrebleboost": {
+    "message": "高音增强"
+  },
+  "eqPresetvocalboost": {
+    "message": "人声增强"
+  },
+  "eqPresetelectronic": {
+    "message": "电子音乐 / EDM"
+  },
+  "eqPresetrock": {
+    "message": "摇滚"
+  },
+  "eqPresethiphop": {
+    "message": "嘻哈"
+  },
+  "eqPresetjazz": {
+    "message": "爵士"
+  },
+  "eqPresetclassical": {
+    "message": "古典"
+  },
+  "eqPresetlounge": {
+    "message": "休闲 / Chill"
+  }
+}

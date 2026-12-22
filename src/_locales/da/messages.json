@@ -1,0 +1,195 @@
+{
+  "appDesc": {
+    "message": "Skift tonehøjde og afspilningshastighed, og find musikkens BPM og toneart direkte i din Chrome-fane."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — Find BPM og toneart"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Analyserer"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Ingen lyd"
+  },
+  "bpmReasonProtected": {
+    "message": "Beskyttet"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Start afspilning"
+  },
+  "bpmReasonNoResult": {
+    "message": "Intet resultat"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Faneoptagelse"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Intet signal"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Ikke tilgængelig"
+  },
+  "uiLanguage": {
+    "message": "da"
+  },
+  "uiOn": {
+    "message": "TIL"
+  },
+  "uiOff": {
+    "message": "FRA"
+  },
+  "uiDisableProcessing": {
+    "message": "Slå lydbehandling fra"
+  },
+  "uiEnableProcessing": {
+    "message": "Slå lydbehandling til"
+  },
+  "uiSettings": {
+    "message": "Indstillinger"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Adgang til webstedet kræves"
+  },
+  "uiAllowHost": {
+    "message": "Giv udvidelsen adgang til $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Tillad adgang"
+  },
+  "uiConnecting": {
+    "message": "Opretter forbindelse…"
+  },
+  "uiBack": {
+    "message": "Tilbage"
+  },
+  "uiTheme": {
+    "message": "Tema"
+  },
+  "uiInterfaceMode": {
+    "message": "Visningstilstand"
+  },
+  "uiPopup": {
+    "message": "Pop op-vindue"
+  },
+  "uiSidePanel": {
+    "message": "Sidepanel"
+  },
+  "uiComponents": {
+    "message": "Komponenter"
+  },
+  "uiPitch": {
+    "message": "Tonehøjde"
+  },
+  "uiSpeed": {
+    "message": "Hastighed"
+  },
+  "uiEqualizer": {
+    "message": "Equalizer"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM og toneart"
+  },
+  "uiResetPitch": {
+    "message": "Nulstil tonehøjde"
+  },
+  "uiResetSpeed": {
+    "message": "Nulstil hastighed"
+  },
+  "uiResetEqualizer": {
+    "message": "Nulstil equalizer"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (lås tonehøjde)"
+  },
+  "uiMin": {
+    "message": "min."
+  },
+  "uiMax": {
+    "message": "maks."
+  },
+  "uiSemitones": {
+    "message": "ht"
+  },
+  "uiDetected": {
+    "message": "Registreret"
+  },
+  "uiKey": {
+    "message": "Toneart"
+  },
+  "historyUntitled": {
+    "message": "Uden titel"
+  },
+  "historyDelete": {
+    "message": "Slet"
+  },
+  "historyRenamePlaylist": {
+    "message": "Omdøb afspilningsliste"
+  },
+  "historyCancel": {
+    "message": "Annuller"
+  },
+  "historyRename": {
+    "message": "Omdøb"
+  },
+  "historyConfirmDelete": {
+    "message": "Vil du slette ”$NAME$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Ingen elementer"
+  },
+  "historyDate": {
+    "message": "Dato"
+  },
+  "historyName": {
+    "message": "Navn"
+  },
+  "historyRecent": {
+    "message": "Seneste"
+  },
+  "historyPlaylists": {
+    "message": "Afspilningslister"
+  },
+  "eqPresetflat": {
+    "message": "Neutral"
+  },
+  "eqPresetbassboost": {
+    "message": "Forstærket bas"
+  },
+  "eqPresettrebleboost": {
+    "message": "Forstærket diskant"
+  },
+  "eqPresetvocalboost": {
+    "message": "Forstærket sang"
+  },
+  "eqPresetelectronic": {
+    "message": "Elektronisk / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Rock"
+  },
+  "eqPresethiphop": {
+    "message": "Hiphop"
+  },
+  "eqPresetjazz": {
+    "message": "Jazz"
+  },
+  "eqPresetclassical": {
+    "message": "Klassisk"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
+  }
+}

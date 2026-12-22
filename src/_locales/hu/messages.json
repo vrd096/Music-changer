@@ -1,0 +1,195 @@
+{
+  "appDesc": {
+    "message": "Állítsd a hangmagasságot és a lejátszás sebességét, és derítsd ki a zene BPM-értékét és hangnemét a Chrome-lapon."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — BPM- és hangnemfelismerés"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Elemzés folyamatban"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Nincs hang"
+  },
+  "bpmReasonProtected": {
+    "message": "Védett tartalom"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Indítsd el a lejátszást"
+  },
+  "bpmReasonNoResult": {
+    "message": "Nincs eredmény"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Lap hangjának rögzítése"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Nincs jel"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Nem érhető el"
+  },
+  "uiLanguage": {
+    "message": "hu"
+  },
+  "uiOn": {
+    "message": "BE"
+  },
+  "uiOff": {
+    "message": "KI"
+  },
+  "uiDisableProcessing": {
+    "message": "Hangfeldolgozás kikapcsolása"
+  },
+  "uiEnableProcessing": {
+    "message": "Hangfeldolgozás bekapcsolása"
+  },
+  "uiSettings": {
+    "message": "Beállítások"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Hozzáférés szükséges a webhelyhez"
+  },
+  "uiAllowHost": {
+    "message": "Engedélyezd a bővítmény hozzáférését ehhez: $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Hozzáférés engedélyezése"
+  },
+  "uiConnecting": {
+    "message": "Csatlakozás…"
+  },
+  "uiBack": {
+    "message": "Vissza"
+  },
+  "uiTheme": {
+    "message": "Téma"
+  },
+  "uiInterfaceMode": {
+    "message": "Megjelenítési mód"
+  },
+  "uiPopup": {
+    "message": "Felugró ablak"
+  },
+  "uiSidePanel": {
+    "message": "Oldalpanel"
+  },
+  "uiComponents": {
+    "message": "Összetevők"
+  },
+  "uiPitch": {
+    "message": "Hangmagasság"
+  },
+  "uiSpeed": {
+    "message": "Sebesség"
+  },
+  "uiEqualizer": {
+    "message": "Hangszínszabályzó"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM és hangnem"
+  },
+  "uiResetPitch": {
+    "message": "Hangmagasság visszaállítása"
+  },
+  "uiResetSpeed": {
+    "message": "Sebesség visszaállítása"
+  },
+  "uiResetEqualizer": {
+    "message": "Hangszínszabályzó visszaállítása"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (hangmagasság megtartása)"
+  },
+  "uiMin": {
+    "message": "min."
+  },
+  "uiMax": {
+    "message": "max."
+  },
+  "uiSemitones": {
+    "message": "félhang"
+  },
+  "uiDetected": {
+    "message": "Felismerve"
+  },
+  "uiKey": {
+    "message": "Hangnem"
+  },
+  "historyUntitled": {
+    "message": "Névtelen"
+  },
+  "historyDelete": {
+    "message": "Törlés"
+  },
+  "historyRenamePlaylist": {
+    "message": "Lejátszási lista átnevezése"
+  },
+  "historyCancel": {
+    "message": "Mégse"
+  },
+  "historyRename": {
+    "message": "Átnevezés"
+  },
+  "historyConfirmDelete": {
+    "message": "Törlöd ezt: „$NAME$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Nincsenek elemek"
+  },
+  "historyDate": {
+    "message": "Dátum"
+  },
+  "historyName": {
+    "message": "Név"
+  },
+  "historyRecent": {
+    "message": "Legutóbbiak"
+  },
+  "historyPlaylists": {
+    "message": "Lejátszási listák"
+  },
+  "eqPresetflat": {
+    "message": "Semleges"
+  },
+  "eqPresetbassboost": {
+    "message": "Basszuskiemelés"
+  },
+  "eqPresettrebleboost": {
+    "message": "Magashang-kiemelés"
+  },
+  "eqPresetvocalboost": {
+    "message": "Énekkiemelés"
+  },
+  "eqPresetelectronic": {
+    "message": "Elektronikus / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Rock"
+  },
+  "eqPresethiphop": {
+    "message": "Hip-hop"
+  },
+  "eqPresetjazz": {
+    "message": "Dzsessz"
+  },
+  "eqPresetclassical": {
+    "message": "Klasszikus"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
+  }
+}

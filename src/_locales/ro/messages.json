@@ -1,0 +1,195 @@
+{
+  "appDesc": {
+    "message": "Schimbă înălțimea și viteza pieselor și află BPM-ul și tonalitatea direct în fila Chrome."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — Detector de BPM și tonalitate"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Se analizează"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Fără sunet"
+  },
+  "bpmReasonProtected": {
+    "message": "Protejat"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Pornește redarea"
+  },
+  "bpmReasonNoResult": {
+    "message": "Niciun rezultat"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Captură filă"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Fără semnal"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Indisponibil"
+  },
+  "uiLanguage": {
+    "message": "ro"
+  },
+  "uiOn": {
+    "message": "PORNIT"
+  },
+  "uiOff": {
+    "message": "OPRIT"
+  },
+  "uiDisableProcessing": {
+    "message": "Dezactivează procesarea audio"
+  },
+  "uiEnableProcessing": {
+    "message": "Activează procesarea audio"
+  },
+  "uiSettings": {
+    "message": "Setări"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Este necesar accesul la site"
+  },
+  "uiAllowHost": {
+    "message": "Permite extensiei să acceseze $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Permite accesul"
+  },
+  "uiConnecting": {
+    "message": "Se conectează…"
+  },
+  "uiBack": {
+    "message": "Înapoi"
+  },
+  "uiTheme": {
+    "message": "Temă"
+  },
+  "uiInterfaceMode": {
+    "message": "Mod de afișare"
+  },
+  "uiPopup": {
+    "message": "Fereastră pop-up"
+  },
+  "uiSidePanel": {
+    "message": "Panou lateral"
+  },
+  "uiComponents": {
+    "message": "Controale"
+  },
+  "uiPitch": {
+    "message": "Înălțime"
+  },
+  "uiSpeed": {
+    "message": "Viteză"
+  },
+  "uiEqualizer": {
+    "message": "Egalizator"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM și tonalitate"
+  },
+  "uiResetPitch": {
+    "message": "Resetează înălțimea"
+  },
+  "uiResetSpeed": {
+    "message": "Resetează viteza"
+  },
+  "uiResetEqualizer": {
+    "message": "Resetează egalizatorul"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (păstrează tonalitatea)"
+  },
+  "uiMin": {
+    "message": "min"
+  },
+  "uiMax": {
+    "message": "max"
+  },
+  "uiSemitones": {
+    "message": "st"
+  },
+  "uiDetected": {
+    "message": "Detectat"
+  },
+  "uiKey": {
+    "message": "Tonalitate"
+  },
+  "historyUntitled": {
+    "message": "Fără titlu"
+  },
+  "historyDelete": {
+    "message": "Șterge"
+  },
+  "historyRenamePlaylist": {
+    "message": "Redenumește lista de redare"
+  },
+  "historyCancel": {
+    "message": "Anulează"
+  },
+  "historyRename": {
+    "message": "Redenumește"
+  },
+  "historyConfirmDelete": {
+    "message": "Sigur vrei să ștergi „$NAME$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Niciun element"
+  },
+  "historyDate": {
+    "message": "Dată"
+  },
+  "historyName": {
+    "message": "Nume"
+  },
+  "historyRecent": {
+    "message": "Recente"
+  },
+  "historyPlaylists": {
+    "message": "Liste de redare"
+  },
+  "eqPresetflat": {
+    "message": "Neutru"
+  },
+  "eqPresetbassboost": {
+    "message": "Accent pe bas"
+  },
+  "eqPresettrebleboost": {
+    "message": "Accent pe frecvențele înalte"
+  },
+  "eqPresetvocalboost": {
+    "message": "Accent pe voce"
+  },
+  "eqPresetelectronic": {
+    "message": "Electronică / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Rock"
+  },
+  "eqPresethiphop": {
+    "message": "Hip-hop"
+  },
+  "eqPresetjazz": {
+    "message": "Jazz"
+  },
+  "eqPresetclassical": {
+    "message": "Clasică"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
+  }
+}

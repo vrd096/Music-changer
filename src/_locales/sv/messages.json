@@ -1,0 +1,195 @@
+{
+  "appDesc": {
+    "message": "Ändra tonhöjd och uppspelningshastighet och hitta musikens BPM och tonart i Chrome-fliken."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — BPM och tonart"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Analyserar"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Inget ljud"
+  },
+  "bpmReasonProtected": {
+    "message": "Skyddat"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Starta uppspelningen"
+  },
+  "bpmReasonNoResult": {
+    "message": "Inget resultat"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Flikinspelning"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Ingen signal"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Inte tillgängligt"
+  },
+  "uiLanguage": {
+    "message": "sv"
+  },
+  "uiOn": {
+    "message": "PÅ"
+  },
+  "uiOff": {
+    "message": "AV"
+  },
+  "uiDisableProcessing": {
+    "message": "Stäng av ljudbearbetning"
+  },
+  "uiEnableProcessing": {
+    "message": "Slå på ljudbearbetning"
+  },
+  "uiSettings": {
+    "message": "Inställningar"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Åtkomst till webbplatsen krävs"
+  },
+  "uiAllowHost": {
+    "message": "Ge tillägget åtkomst till $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Tillåt åtkomst"
+  },
+  "uiConnecting": {
+    "message": "Ansluter…"
+  },
+  "uiBack": {
+    "message": "Tillbaka"
+  },
+  "uiTheme": {
+    "message": "Tema"
+  },
+  "uiInterfaceMode": {
+    "message": "Visningsläge"
+  },
+  "uiPopup": {
+    "message": "Popupfönster"
+  },
+  "uiSidePanel": {
+    "message": "Sidopanel"
+  },
+  "uiComponents": {
+    "message": "Komponenter"
+  },
+  "uiPitch": {
+    "message": "Tonhöjd"
+  },
+  "uiSpeed": {
+    "message": "Hastighet"
+  },
+  "uiEqualizer": {
+    "message": "Equalizer"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM och tonart"
+  },
+  "uiResetPitch": {
+    "message": "Återställ tonhöjd"
+  },
+  "uiResetSpeed": {
+    "message": "Återställ hastighet"
+  },
+  "uiResetEqualizer": {
+    "message": "Återställ equalizern"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (lås tonhöjden)"
+  },
+  "uiMin": {
+    "message": "min"
+  },
+  "uiMax": {
+    "message": "max"
+  },
+  "uiSemitones": {
+    "message": "ht"
+  },
+  "uiDetected": {
+    "message": "Upptäckt"
+  },
+  "uiKey": {
+    "message": "Tonart"
+  },
+  "historyUntitled": {
+    "message": "Namnlös"
+  },
+  "historyDelete": {
+    "message": "Ta bort"
+  },
+  "historyRenamePlaylist": {
+    "message": "Byt namn på spellistan"
+  },
+  "historyCancel": {
+    "message": "Avbryt"
+  },
+  "historyRename": {
+    "message": "Byt namn"
+  },
+  "historyConfirmDelete": {
+    "message": "Vill du ta bort ”$NAME$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Inga objekt"
+  },
+  "historyDate": {
+    "message": "Datum"
+  },
+  "historyName": {
+    "message": "Namn"
+  },
+  "historyRecent": {
+    "message": "Senaste"
+  },
+  "historyPlaylists": {
+    "message": "Spellistor"
+  },
+  "eqPresetflat": {
+    "message": "Neutral"
+  },
+  "eqPresetbassboost": {
+    "message": "Basförstärkning"
+  },
+  "eqPresettrebleboost": {
+    "message": "Diskantförstärkning"
+  },
+  "eqPresetvocalboost": {
+    "message": "Sångförstärkning"
+  },
+  "eqPresetelectronic": {
+    "message": "Elektroniskt / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Rock"
+  },
+  "eqPresethiphop": {
+    "message": "Hiphop"
+  },
+  "eqPresetjazz": {
+    "message": "Jazz"
+  },
+  "eqPresetclassical": {
+    "message": "Klassiskt"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
+  }
+}

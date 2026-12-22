@@ -1,0 +1,195 @@
+{
+  "appDesc": {
+    "message": "Chrome टैब में गाने की स्वर-ऊँचाई और गति बदलें, और उसका BPM व स्केल पता करें।"
+  },
+  "appName": {
+    "message": "Music Pitch Changer — BPM और स्केल खोजें"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "विश्लेषण जारी है"
+  },
+  "bpmReasonNoMedia": {
+    "message": "ऑडियो नहीं है"
+  },
+  "bpmReasonProtected": {
+    "message": "संरक्षित"
+  },
+  "bpmReasonPressPlay": {
+    "message": "चलाना शुरू करें"
+  },
+  "bpmReasonNoResult": {
+    "message": "कोई नतीजा नहीं"
+  },
+  "bpmReasonTabCapture": {
+    "message": "टैब का ऑडियो कैप्चर करें"
+  },
+  "bpmReasonNoSignal": {
+    "message": "सिग्नल नहीं है"
+  },
+  "bpmReasonUnavailable": {
+    "message": "उपलब्ध नहीं"
+  },
+  "uiLanguage": {
+    "message": "hi"
+  },
+  "uiOn": {
+    "message": "चालू"
+  },
+  "uiOff": {
+    "message": "बंद"
+  },
+  "uiDisableProcessing": {
+    "message": "ऑडियो प्रोसेसिंग बंद करें"
+  },
+  "uiEnableProcessing": {
+    "message": "ऑडियो प्रोसेसिंग चालू करें"
+  },
+  "uiSettings": {
+    "message": "सेटिंग"
+  },
+  "uiSiteAccessRequired": {
+    "message": "साइट की अनुमति चाहिए"
+  },
+  "uiAllowHost": {
+    "message": "एक्सटेंशन को $HOST$ का ऐक्सेस दें",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "ऐक्सेस दें"
+  },
+  "uiConnecting": {
+    "message": "कनेक्ट हो रहा है…"
+  },
+  "uiBack": {
+    "message": "वापस"
+  },
+  "uiTheme": {
+    "message": "थीम"
+  },
+  "uiInterfaceMode": {
+    "message": "इंटरफ़ेस मोड"
+  },
+  "uiPopup": {
+    "message": "पॉप-अप"
+  },
+  "uiSidePanel": {
+    "message": "साइड पैनल"
+  },
+  "uiComponents": {
+    "message": "कंट्रोल"
+  },
+  "uiPitch": {
+    "message": "स्वर-ऊँचाई"
+  },
+  "uiSpeed": {
+    "message": "गति"
+  },
+  "uiEqualizer": {
+    "message": "इक्वलाइज़र"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM और स्केल"
+  },
+  "uiResetPitch": {
+    "message": "स्वर-ऊँचाई रीसेट करें"
+  },
+  "uiResetSpeed": {
+    "message": "गति रीसेट करें"
+  },
+  "uiResetEqualizer": {
+    "message": "इक्वलाइज़र रीसेट करें"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (स्वर-ऊँचाई बनाए रखें)"
+  },
+  "uiMin": {
+    "message": "न्यूनतम"
+  },
+  "uiMax": {
+    "message": "अधिकतम"
+  },
+  "uiSemitones": {
+    "message": "अर्धस्वर"
+  },
+  "uiDetected": {
+    "message": "पता चला"
+  },
+  "uiKey": {
+    "message": "स्केल (Key)"
+  },
+  "historyUntitled": {
+    "message": "शीर्षक नहीं"
+  },
+  "historyDelete": {
+    "message": "मिटाएँ"
+  },
+  "historyRenamePlaylist": {
+    "message": "प्लेलिस्ट का नाम बदलें"
+  },
+  "historyCancel": {
+    "message": "रद्द करें"
+  },
+  "historyRename": {
+    "message": "नाम बदलें"
+  },
+  "historyConfirmDelete": {
+    "message": "क्या आप “$NAME$” मिटाना चाहते हैं?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "कोई आइटम नहीं"
+  },
+  "historyDate": {
+    "message": "तारीख"
+  },
+  "historyName": {
+    "message": "नाम"
+  },
+  "historyRecent": {
+    "message": "हाल के"
+  },
+  "historyPlaylists": {
+    "message": "प्लेलिस्ट"
+  },
+  "eqPresetflat": {
+    "message": "समतल"
+  },
+  "eqPresetbassboost": {
+    "message": "बास बढ़ाएँ"
+  },
+  "eqPresettrebleboost": {
+    "message": "ऊँची आवृत्तियाँ बढ़ाएँ"
+  },
+  "eqPresetvocalboost": {
+    "message": "गायन उभारें"
+  },
+  "eqPresetelectronic": {
+    "message": "इलेक्ट्रॉनिक / EDM"
+  },
+  "eqPresetrock": {
+    "message": "रॉक"
+  },
+  "eqPresethiphop": {
+    "message": "हिप-हॉप"
+  },
+  "eqPresetjazz": {
+    "message": "जैज़"
+  },
+  "eqPresetclassical": {
+    "message": "शास्त्रीय"
+  },
+  "eqPresetlounge": {
+    "message": "लाउंज / चिल"
+  }
+}

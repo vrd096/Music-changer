@@ -1,0 +1,195 @@
+{
+  "appDesc": {
+    "message": "Chrome タブで再生中の曲のキーと再生速度を調整し、BPM とキーを検出できます。"
+  },
+  "appName": {
+    "message": "Music Pitch Changer — BPM・キー検出"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "分析中"
+  },
+  "bpmReasonNoMedia": {
+    "message": "音声なし"
+  },
+  "bpmReasonProtected": {
+    "message": "保護された音声"
+  },
+  "bpmReasonPressPlay": {
+    "message": "再生を開始"
+  },
+  "bpmReasonNoResult": {
+    "message": "結果なし"
+  },
+  "bpmReasonTabCapture": {
+    "message": "タブ音声のキャプチャが必要"
+  },
+  "bpmReasonNoSignal": {
+    "message": "信号なし"
+  },
+  "bpmReasonUnavailable": {
+    "message": "利用できません"
+  },
+  "uiLanguage": {
+    "message": "ja"
+  },
+  "uiOn": {
+    "message": "オン"
+  },
+  "uiOff": {
+    "message": "オフ"
+  },
+  "uiDisableProcessing": {
+    "message": "音声処理をオフにする"
+  },
+  "uiEnableProcessing": {
+    "message": "音声処理をオンにする"
+  },
+  "uiSettings": {
+    "message": "設定"
+  },
+  "uiSiteAccessRequired": {
+    "message": "サイトへのアクセスが必要です"
+  },
+  "uiAllowHost": {
+    "message": "拡張機能に $HOST$ へのアクセスを許可",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "アクセスを許可"
+  },
+  "uiConnecting": {
+    "message": "接続中…"
+  },
+  "uiBack": {
+    "message": "戻る"
+  },
+  "uiTheme": {
+    "message": "テーマ"
+  },
+  "uiInterfaceMode": {
+    "message": "表示モード"
+  },
+  "uiPopup": {
+    "message": "ポップアップ"
+  },
+  "uiSidePanel": {
+    "message": "サイドパネル"
+  },
+  "uiComponents": {
+    "message": "コントロール"
+  },
+  "uiPitch": {
+    "message": "ピッチ"
+  },
+  "uiSpeed": {
+    "message": "再生速度"
+  },
+  "uiEqualizer": {
+    "message": "イコライザー"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM とキー"
+  },
+  "uiResetPitch": {
+    "message": "ピッチをリセット"
+  },
+  "uiResetSpeed": {
+    "message": "再生速度をリセット"
+  },
+  "uiResetEqualizer": {
+    "message": "イコライザーをリセット"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo（キーを維持）"
+  },
+  "uiMin": {
+    "message": "最小"
+  },
+  "uiMax": {
+    "message": "最大"
+  },
+  "uiSemitones": {
+    "message": "半音"
+  },
+  "uiDetected": {
+    "message": "検出済み"
+  },
+  "uiKey": {
+    "message": "キー"
+  },
+  "historyUntitled": {
+    "message": "タイトルなし"
+  },
+  "historyDelete": {
+    "message": "削除"
+  },
+  "historyRenamePlaylist": {
+    "message": "プレイリストの名前を変更"
+  },
+  "historyCancel": {
+    "message": "キャンセル"
+  },
+  "historyRename": {
+    "message": "名前を変更"
+  },
+  "historyConfirmDelete": {
+    "message": "「$NAME$」を削除しますか？",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "項目がありません"
+  },
+  "historyDate": {
+    "message": "日付"
+  },
+  "historyName": {
+    "message": "名前"
+  },
+  "historyRecent": {
+    "message": "最近の履歴"
+  },
+  "historyPlaylists": {
+    "message": "プレイリスト"
+  },
+  "eqPresetflat": {
+    "message": "フラット"
+  },
+  "eqPresetbassboost": {
+    "message": "低音を強調"
+  },
+  "eqPresettrebleboost": {
+    "message": "高音を強調"
+  },
+  "eqPresetvocalboost": {
+    "message": "ボーカルを強調"
+  },
+  "eqPresetelectronic": {
+    "message": "エレクトロニック / EDM"
+  },
+  "eqPresetrock": {
+    "message": "ロック"
+  },
+  "eqPresethiphop": {
+    "message": "ヒップホップ"
+  },
+  "eqPresetjazz": {
+    "message": "ジャズ"
+  },
+  "eqPresetclassical": {
+    "message": "クラシック"
+  },
+  "eqPresetlounge": {
+    "message": "ラウンジ / チル"
+  }
+}

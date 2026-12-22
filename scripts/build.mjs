@@ -83,6 +83,8 @@ const requiredFiles = [
   'assets/icons/icon-48x48.png',
   'assets/icons/icon-256x256.png',
   '_locales/en/messages.json',
+  '_locales/nb/messages.json',
+  '_locales/no/messages.json',
   '_locales/ru/messages.json',
   'rb.wasm',
   'bungee-processor.js',

@@ -1,0 +1,195 @@
+{
+  "appDesc": {
+    "message": "Chrome 탭에서 재생 중인 곡의 음높이와 속도를 조절하고 BPM과 조성을 확인하세요."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — BPM·조성 감지"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "분석 중"
+  },
+  "bpmReasonNoMedia": {
+    "message": "오디오 없음"
+  },
+  "bpmReasonProtected": {
+    "message": "보호된 오디오"
+  },
+  "bpmReasonPressPlay": {
+    "message": "재생을 시작하세요"
+  },
+  "bpmReasonNoResult": {
+    "message": "결과 없음"
+  },
+  "bpmReasonTabCapture": {
+    "message": "탭 오디오 캡처 필요"
+  },
+  "bpmReasonNoSignal": {
+    "message": "신호 없음"
+  },
+  "bpmReasonUnavailable": {
+    "message": "사용할 수 없음"
+  },
+  "uiLanguage": {
+    "message": "ko"
+  },
+  "uiOn": {
+    "message": "켬"
+  },
+  "uiOff": {
+    "message": "끔"
+  },
+  "uiDisableProcessing": {
+    "message": "오디오 처리 끄기"
+  },
+  "uiEnableProcessing": {
+    "message": "오디오 처리 켜기"
+  },
+  "uiSettings": {
+    "message": "설정"
+  },
+  "uiSiteAccessRequired": {
+    "message": "사이트 액세스 필요"
+  },
+  "uiAllowHost": {
+    "message": "확장 프로그램의 $HOST$ 액세스 허용",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "액세스 허용"
+  },
+  "uiConnecting": {
+    "message": "연결 중…"
+  },
+  "uiBack": {
+    "message": "뒤로"
+  },
+  "uiTheme": {
+    "message": "테마"
+  },
+  "uiInterfaceMode": {
+    "message": "표시 모드"
+  },
+  "uiPopup": {
+    "message": "팝업"
+  },
+  "uiSidePanel": {
+    "message": "측면 패널"
+  },
+  "uiComponents": {
+    "message": "컨트롤"
+  },
+  "uiPitch": {
+    "message": "음높이"
+  },
+  "uiSpeed": {
+    "message": "재생 속도"
+  },
+  "uiEqualizer": {
+    "message": "이퀄라이저"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM 및 조성"
+  },
+  "uiResetPitch": {
+    "message": "음높이 초기화"
+  },
+  "uiResetSpeed": {
+    "message": "재생 속도 초기화"
+  },
+  "uiResetEqualizer": {
+    "message": "이퀄라이저 초기화"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo(음높이 유지)"
+  },
+  "uiMin": {
+    "message": "최소"
+  },
+  "uiMax": {
+    "message": "최대"
+  },
+  "uiSemitones": {
+    "message": "반음"
+  },
+  "uiDetected": {
+    "message": "감지됨"
+  },
+  "uiKey": {
+    "message": "조성"
+  },
+  "historyUntitled": {
+    "message": "제목 없음"
+  },
+  "historyDelete": {
+    "message": "삭제"
+  },
+  "historyRenamePlaylist": {
+    "message": "재생목록 이름 변경"
+  },
+  "historyCancel": {
+    "message": "취소"
+  },
+  "historyRename": {
+    "message": "이름 변경"
+  },
+  "historyConfirmDelete": {
+    "message": "‘$NAME$’을(를) 삭제할까요?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "항목 없음"
+  },
+  "historyDate": {
+    "message": "날짜"
+  },
+  "historyName": {
+    "message": "이름"
+  },
+  "historyRecent": {
+    "message": "최근 항목"
+  },
+  "historyPlaylists": {
+    "message": "재생목록"
+  },
+  "eqPresetflat": {
+    "message": "플랫"
+  },
+  "eqPresetbassboost": {
+    "message": "저음 강조"
+  },
+  "eqPresettrebleboost": {
+    "message": "고음 강조"
+  },
+  "eqPresetvocalboost": {
+    "message": "보컬 강조"
+  },
+  "eqPresetelectronic": {
+    "message": "일렉트로닉 / EDM"
+  },
+  "eqPresetrock": {
+    "message": "록"
+  },
+  "eqPresethiphop": {
+    "message": "힙합"
+  },
+  "eqPresetjazz": {
+    "message": "재즈"
+  },
+  "eqPresetclassical": {
+    "message": "클래식"
+  },
+  "eqPresetlounge": {
+    "message": "라운지 / 칠"
+  }
+}

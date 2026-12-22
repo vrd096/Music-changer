@@ -1,0 +1,195 @@
+{
+  "appDesc": {
+    "message": "Mijenjajte visinu tona i brzinu te otkrijte BPM i tonalitet pjesme izravno na kartici u Chromeu."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — Otkrivanje BPM-a i tonaliteta"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Analiza u tijeku"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Nema zvuka"
+  },
+  "bpmReasonProtected": {
+    "message": "Zaštićeno"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Pokrenite reprodukciju"
+  },
+  "bpmReasonNoResult": {
+    "message": "Nema rezultata"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Snimanje kartice"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Nema signala"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Nedostupno"
+  },
+  "uiLanguage": {
+    "message": "hr"
+  },
+  "uiOn": {
+    "message": "UKLJ."
+  },
+  "uiOff": {
+    "message": "ISKLJ."
+  },
+  "uiDisableProcessing": {
+    "message": "Isključi obradu zvuka"
+  },
+  "uiEnableProcessing": {
+    "message": "Uključi obradu zvuka"
+  },
+  "uiSettings": {
+    "message": "Postavke"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Potreban je pristup web-mjestu"
+  },
+  "uiAllowHost": {
+    "message": "Dopustite proširenju pristup web-mjestu $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Dopusti pristup"
+  },
+  "uiConnecting": {
+    "message": "Povezivanje…"
+  },
+  "uiBack": {
+    "message": "Natrag"
+  },
+  "uiTheme": {
+    "message": "Tema"
+  },
+  "uiInterfaceMode": {
+    "message": "Način prikaza"
+  },
+  "uiPopup": {
+    "message": "Skočni prozor"
+  },
+  "uiSidePanel": {
+    "message": "Bočna ploča"
+  },
+  "uiComponents": {
+    "message": "Kontrole"
+  },
+  "uiPitch": {
+    "message": "Visina tona"
+  },
+  "uiSpeed": {
+    "message": "Brzina"
+  },
+  "uiEqualizer": {
+    "message": "Ekvilizator"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM i tonalitet"
+  },
+  "uiResetPitch": {
+    "message": "Vrati visinu tona"
+  },
+  "uiResetSpeed": {
+    "message": "Vrati brzinu"
+  },
+  "uiResetEqualizer": {
+    "message": "Vrati postavke ekvilizatora"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (zadržavanje tonaliteta)"
+  },
+  "uiMin": {
+    "message": "min"
+  },
+  "uiMax": {
+    "message": "maks"
+  },
+  "uiSemitones": {
+    "message": "polut."
+  },
+  "uiDetected": {
+    "message": "Otkriveno"
+  },
+  "uiKey": {
+    "message": "Tonalitet"
+  },
+  "historyUntitled": {
+    "message": "Bez naslova"
+  },
+  "historyDelete": {
+    "message": "Izbriši"
+  },
+  "historyRenamePlaylist": {
+    "message": "Preimenuj popis za reprodukciju"
+  },
+  "historyCancel": {
+    "message": "Odustani"
+  },
+  "historyRename": {
+    "message": "Preimenuj"
+  },
+  "historyConfirmDelete": {
+    "message": "Želite li izbrisati „$NAME$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Nema stavki"
+  },
+  "historyDate": {
+    "message": "Datum"
+  },
+  "historyName": {
+    "message": "Naziv"
+  },
+  "historyRecent": {
+    "message": "Nedavno"
+  },
+  "historyPlaylists": {
+    "message": "Popisi za reprodukciju"
+  },
+  "eqPresetflat": {
+    "message": "Ravno"
+  },
+  "eqPresetbassboost": {
+    "message": "Pojačanje basa"
+  },
+  "eqPresettrebleboost": {
+    "message": "Pojačanje visokih tonova"
+  },
+  "eqPresetvocalboost": {
+    "message": "Pojačanje vokala"
+  },
+  "eqPresetelectronic": {
+    "message": "Elektronička / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Rock"
+  },
+  "eqPresethiphop": {
+    "message": "Hip-hop"
+  },
+  "eqPresetjazz": {
+    "message": "Jazz"
+  },
+  "eqPresetclassical": {
+    "message": "Klasična"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
+  }
+}
