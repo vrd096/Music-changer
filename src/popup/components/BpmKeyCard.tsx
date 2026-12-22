@@ -10,25 +10,18 @@ interface BpmKeyCardProps {
   reason?: MetricsUnavailableReason | null;
 }
 
-/** Ключ есть только в en/ru, поэтому для остальных локалей подставляем английский текст */
-function t(key: string, fallback: string): string {
-  const message = translate(key);
-  return message === key ? fallback : message;
-}
-
-const REASON_TEXT: Record<MetricsUnavailableReason, [string, string]> = {
-  'no-media': ['bpmReasonNoMedia', 'No audio'],
-  'cross-origin-no-cors': ['bpmReasonProtected', 'Protected'],
-  'needs-gesture': ['bpmReasonPressPlay', 'Press play'],
-  'analysis-timeout': ['bpmReasonNoResult', 'No result'],
-  'tabcapture-needed': ['bpmReasonTabCapture', 'Tab capture'],
-  'no-signal': ['bpmReasonNoSignal', 'No signal'],
-  unknown: ['bpmReasonUnavailable', 'Unavailable'],
+const REASON_TEXT: Record<MetricsUnavailableReason, string> = {
+  'no-media': 'bpmReasonNoMedia',
+  'cross-origin-no-cors': 'bpmReasonProtected',
+  'needs-gesture': 'bpmReasonPressPlay',
+  'analysis-timeout': 'bpmReasonNoResult',
+  'tabcapture-needed': 'bpmReasonTabCapture',
+  'no-signal': 'bpmReasonNoSignal',
+  unknown: 'bpmReasonUnavailable',
 };
 
 function reasonText(reason: MetricsUnavailableReason | null | undefined): string {
-  const [key, fallback] = REASON_TEXT[reason ?? 'unknown'];
-  return t(key, fallback);
+  return translate(REASON_TEXT[reason ?? 'unknown']);
 }
 
 interface MetricCellProps {
@@ -62,7 +55,7 @@ const MetricCell: React.FC<MetricCellProps> = ({ label, value, status, caption, 
             }}
           />
           <div className="text-[6px] mt-1" style={{ color: 'var(--text-muted)' }}>
-            {t('bpmAnalyzing', 'analyzing')}
+            {translate('bpmAnalyzing')}
           </div>
         </>
       ) : (
@@ -89,9 +82,9 @@ export const BpmKeyCard: React.FC<BpmKeyCardProps> = ({
   reason,
 }) => (
   <div className="flex gap-2">
-    <MetricCell label="BPM" value={bpm} status={bpmStatus} caption="Detected" reason={reason} />
+    <MetricCell label="BPM" value={bpm} status={bpmStatus} caption={translate('uiDetected')} reason={reason} />
     <MetricCell
-      label="KEY"
+      label={translate('uiKey')}
       value={keyCamelot}
       status={keyStatus}
       caption="Camelot"

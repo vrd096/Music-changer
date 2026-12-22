@@ -3,6 +3,7 @@
 // ============================================================
 
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import { translate } from '../shared/i18n';
 import type { ServiceWorkerMessage, EqBand, MetricsReport, MetricsState } from '../shared/types';
 import { DEFAULT_EQ_BANDS } from '../shared/types';
 import {
@@ -487,14 +488,14 @@ export const SidePanelApp: React.FC = () => {
           className={tbBtn + ' text-[11px] font-semibold'}
           style={{ color: powerOn ? 'var(--accent-secondary)' : 'var(--text-muted)' }}
           onClick={togglePower}
-          title={powerOn ? 'Выключить обработку' : 'Включить обработку'}>
-          {powerOn ? 'ON' : 'OFF'}
+          title={powerOn ? translate('uiDisableProcessing') : translate('uiEnableProcessing')}>
+          {translate(powerOn ? 'uiOn' : 'uiOff')}
         </button>
         <button
           className={tbBtn + ' text-[15px]'}
           style={{ color: 'var(--text-secondary)' }}
           onClick={() => setCurrentPage((page) => (page === 'settings' ? 'main' : 'settings'))}
-          title="Настройки">
+          title={translate('uiSettings')}>
           ⚙
         </button>
         <span style={{ fontSize: '11px' }}>{isDark ? '🌙' : '☀️'}</span>
@@ -526,12 +527,12 @@ export const SidePanelApp: React.FC = () => {
         <div
           className="flex flex-col items-center justify-center gap-3 py-10 text-center"
           style={{ color: 'var(--text-secondary)' }}>
-          <p>Требуется доступ к сайту</p>
+          <p>{translate('uiSiteAccessRequired')}</p>
           <button
             onClick={() => requestHostPermission(pendingHostUrl)}
             className="px-4 py-2 rounded-lg border-0 cursor-pointer font-medium text-white text-[12px]"
             style={{ background: 'var(--accent-primary)' }}>
-            Разрешить доступ
+            {translate('uiAllowAccess')}
           </button>
         </div>
       )}
@@ -542,7 +543,7 @@ export const SidePanelApp: React.FC = () => {
             style={{ borderColor: 'var(--border)', borderTopColor: 'var(--accent-secondary)' }}
           />
           <div className="text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-            Подключение...
+            {translate('uiConnecting')}
           </div>
         </div>
       )}
@@ -600,16 +601,16 @@ export const SidePanelApp: React.FC = () => {
         onClick={() => setCurrentPage('main')}
         className="flex items-center gap-1 mb-3 border-0 bg-transparent cursor-pointer"
         style={{ color: 'var(--accent-secondary)', fontSize: '11px' }}>
-        ← Назад
+        ← {translate('uiBack')}
       </button>
       <h3
         className="font-semibold tracking-wider mb-3"
         style={{ fontSize: '11px', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
-        Настройки
+        {translate('uiSettings')}
       </h3>
       <div className="flex justify-between items-center py-2">
         <span className="text-[12px]" style={{ color: 'var(--text-primary)' }}>
-          Тема
+          {translate('uiTheme')}
         </span>
         <div className="flex items-center gap-2">
           <span>{isDark ? '🌙' : '☀️'}</span>
@@ -637,7 +638,7 @@ export const SidePanelApp: React.FC = () => {
         className="flex justify-between items-center py-2 border-t"
         style={{ borderColor: 'var(--border)' }}>
         <span className="text-[12px]" style={{ color: 'var(--text-primary)' }}>
-          Режим интерфейса
+          {translate('uiInterfaceMode')}
         </span>
         <select
           className="rounded px-2 py-1 text-[11px] border"
@@ -651,19 +652,19 @@ export const SidePanelApp: React.FC = () => {
             setUiMode(e.target.value);
             chrome.storage.sync.set({ uiMode: e.target.value });
           }}>
-          <option value="popup">Popup</option>
-          <option value="sidepanel">Side Panel</option>
+          <option value="popup">{translate('uiPopup')}</option>
+          <option value="sidepanel">{translate('uiSidePanel')}</option>
         </select>
       </div>
       <div className="border-t py-2" style={{ borderColor: 'var(--border)' }}>
         <span className="text-[12px]" style={{ color: 'var(--text-primary)' }}>
-          Компоненты
+          {translate('uiComponents')}
         </span>
         {[
-          { key: 'tonality', label: 'Тональность' },
-          { key: 'speed', label: 'Скорость' },
-          { key: 'eq', label: 'Эквалайзер' },
-          { key: 'bpmkey', label: 'BPM & Key' },
+          { key: 'tonality', label: translate('uiPitch') },
+          { key: 'speed', label: translate('uiSpeed') },
+          { key: 'eq', label: translate('uiEqualizer') },
+          { key: 'bpmkey', label: translate('uiBpmAndKey') },
         ].map(({ key, label }) => (
           <div key={key} className="flex justify-between items-center py-1.5">
             <span className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
@@ -703,7 +704,7 @@ export const SidePanelApp: React.FC = () => {
             onClick={() => setCurrentPage('main')}
             className="flex items-center gap-1 mx-4 mt-3 mb-1 border-0 bg-transparent cursor-pointer flex-shrink-0"
             style={{ color: 'var(--accent-secondary)', fontSize: '11px' }}>
-            ← Назад
+            ← {translate('uiBack')}
           </button>
           <div className="flex-1" style={{ overflowY: 'auto' }}>
             <HistoryPage isSidePanel={true} />

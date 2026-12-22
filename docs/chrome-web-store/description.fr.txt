@@ -1,0 +1,27 @@
+Modifiez la hauteur d’un morceau, réglez sa vitesse de lecture et détectez son BPM et sa tonalité dans votre onglet Chrome. Music Pitch Changer place ces commandes à côté de la musique ou de la vidéo que vous écoutez déjà. Adaptez une chanson à votre tessiture, ralentissez un passage difficile ou vérifiez le tempo et la tonalité d’un titre avant de le mixer.
+
+Modifiez la hauteur par demi-tons
+
+Montez ou baissez la hauteur du son jusqu’à douze demi-tons. Si le refrain est trop aigu pour votre voix, baissez-le de quelques demi-tons et essayez de le chanter à nouveau. Pour travailler un morceau sur un instrument, placez l’enregistrement dans la tonalité dans laquelle vous souhaitez jouer. Le curseur indique le décalage appliqué. Ramenez-le à zéro pour retrouver la hauteur d’origine.
+
+Réglez la vitesse de lecture
+
+Ralentissez un passage rapide pour mieux distinguer le rythme et les notes. Quand vous maîtrisez le passage, augmentez progressivement la vitesse jusqu’au tempo d’origine. Dans les modes de lecture compatibles, Master Tempo conserve la hauteur lorsque la vitesse change. Vous pouvez ainsi travailler plus lentement tout en gardant la tonalité du morceau.
+
+Détectez le BPM et la tonalité
+
+Music Pitch Changer analyse le son pendant la lecture. Le BPM correspond à une estimation du tempo en battements par minute. Quand la tonalité est détectée, le résultat s’affiche en notation Camelot. Pour préparer un set DJ, vous pouvez comparer le tempo et le code Camelot de plusieurs titres, puis les écouter pour juger de leur enchaînement.
+
+Les deux valeurs sont des estimations. Elles peuvent apparaître à des moments différents. Si l’enregistrement commence par du silence, de la parole ou une introduction peu rythmée, laissez jouer un passage où la musique est bien audible. Si une valeur manque, consultez l’état affiché sous l’indicateur correspondant.
+
+Ajustez le son avec l’égaliseur à six bandes
+
+Réglez les graves, les médiums et les aigus pendant l’écoute. Atténuez les basses si elles couvrent un instrument ou ajustez les médiums pour mieux suivre une mélodie. Choisissez un préréglage ou modifiez les bandes une par une. Ouvrez la fenêtre de l’extension pour un réglage rapide. Pour conserver les commandes à côté de la page, choisissez le panneau latéral dans les paramètres.
+
+Pour commencer
+
+1. Ouvrez une page contenant de la musique ou une vidéo et lancez la lecture.
+2. Ouvrez Music Pitch Changer depuis la barre d’outils de Chrome. Si Chrome demande une autorisation, accordez l’accès au site que vous souhaitez utiliser.
+3. Ajustez la hauteur, la vitesse ou l’égaliseur. Pour estimer le tempo et la tonalité, laissez jouer le morceau et consultez les indicateurs.
+
+Le traitement et l’analyse du son s’effectuent dans Chrome. Vous n’avez pas besoin d’importer un fichier audio. Les fonctions disponibles dépendent du site et du mode de lecture. Certains lecteurs peuvent nécessiter la capture du son de l’onglet dans Chrome. Les flux protégés ou les lecteurs non pris en charge peuvent limiter le traitement ou l’analyse.

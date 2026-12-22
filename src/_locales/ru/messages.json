@@ -31,5 +31,165 @@
   },
   "bpmReasonUnavailable": {
     "message": "Недоступно"
+  },
+  "uiLanguage": {
+    "message": "ru"
+  },
+  "uiOn": {
+    "message": "ВКЛ"
+  },
+  "uiOff": {
+    "message": "ВЫКЛ"
+  },
+  "uiDisableProcessing": {
+    "message": "Выключить обработку звука"
+  },
+  "uiEnableProcessing": {
+    "message": "Включить обработку звука"
+  },
+  "uiSettings": {
+    "message": "Настройки"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Требуется доступ к сайту"
+  },
+  "uiAllowHost": {
+    "message": "Разрешите расширению доступ к $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Разрешить доступ"
+  },
+  "uiConnecting": {
+    "message": "Подключение…"
+  },
+  "uiBack": {
+    "message": "Назад"
+  },
+  "uiTheme": {
+    "message": "Тема"
+  },
+  "uiInterfaceMode": {
+    "message": "Режим интерфейса"
+  },
+  "uiPopup": {
+    "message": "Всплывающее окно"
+  },
+  "uiSidePanel": {
+    "message": "Боковая панель"
+  },
+  "uiComponents": {
+    "message": "Компоненты"
+  },
+  "uiPitch": {
+    "message": "Тональность"
+  },
+  "uiSpeed": {
+    "message": "Скорость"
+  },
+  "uiEqualizer": {
+    "message": "Эквалайзер"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM и тональность"
+  },
+  "uiResetPitch": {
+    "message": "Сбросить тональность"
+  },
+  "uiResetSpeed": {
+    "message": "Сбросить скорость"
+  },
+  "uiResetEqualizer": {
+    "message": "Сбросить эквалайзер"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (сохранение тональности)"
+  },
+  "uiMin": {
+    "message": "мин"
+  },
+  "uiMax": {
+    "message": "макс"
+  },
+  "uiSemitones": {
+    "message": "пт"
+  },
+  "uiDetected": {
+    "message": "Определён"
+  },
+  "uiKey": {
+    "message": "Тональность"
+  },
+  "historyUntitled": {
+    "message": "Без названия"
+  },
+  "historyDelete": {
+    "message": "Удалить"
+  },
+  "historyRenamePlaylist": {
+    "message": "Переименовать плейлист"
+  },
+  "historyCancel": {
+    "message": "Отмена"
+  },
+  "historyRename": {
+    "message": "Переименовать"
+  },
+  "historyConfirmDelete": {
+    "message": "Удалить «$NAME$»?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Нет записей"
+  },
+  "historyDate": {
+    "message": "Дата"
+  },
+  "historyName": {
+    "message": "Название"
+  },
+  "historyRecent": {
+    "message": "Недавние"
+  },
+  "historyPlaylists": {
+    "message": "Плейлисты"
+  },
+  "eqPresetflat": {
+    "message": "Без усиления"
+  },
+  "eqPresetbassboost": {
+    "message": "Усиление баса"
+  },
+  "eqPresettrebleboost": {
+    "message": "Усиление высоких"
+  },
+  "eqPresetvocalboost": {
+    "message": "Усиление вокала"
+  },
+  "eqPresetelectronic": {
+    "message": "Электроника / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Рок"
+  },
+  "eqPresethiphop": {
+    "message": "Хип-хоп"
+  },
+  "eqPresetjazz": {
+    "message": "Джаз"
+  },
+  "eqPresetclassical": {
+    "message": "Классика"
+  },
+  "eqPresetlounge": {
+    "message": "Лаунж / чилл"
   }
 }

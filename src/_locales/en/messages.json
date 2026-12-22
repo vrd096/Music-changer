@@ -31,5 +31,165 @@
   },
   "bpmReasonUnavailable": {
     "message": "Unavailable"
+  },
+  "uiLanguage": {
+    "message": "en"
+  },
+  "uiOn": {
+    "message": "ON"
+  },
+  "uiOff": {
+    "message": "OFF"
+  },
+  "uiDisableProcessing": {
+    "message": "Turn off audio processing"
+  },
+  "uiEnableProcessing": {
+    "message": "Turn on audio processing"
+  },
+  "uiSettings": {
+    "message": "Settings"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Site access required"
+  },
+  "uiAllowHost": {
+    "message": "Allow the extension to access $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Allow access"
+  },
+  "uiConnecting": {
+    "message": "Connecting…"
+  },
+  "uiBack": {
+    "message": "Back"
+  },
+  "uiTheme": {
+    "message": "Theme"
+  },
+  "uiInterfaceMode": {
+    "message": "Interface mode"
+  },
+  "uiPopup": {
+    "message": "Popup"
+  },
+  "uiSidePanel": {
+    "message": "Side panel"
+  },
+  "uiComponents": {
+    "message": "Components"
+  },
+  "uiPitch": {
+    "message": "Pitch"
+  },
+  "uiSpeed": {
+    "message": "Speed"
+  },
+  "uiEqualizer": {
+    "message": "Equalizer"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM & Key"
+  },
+  "uiResetPitch": {
+    "message": "Reset pitch"
+  },
+  "uiResetSpeed": {
+    "message": "Reset speed"
+  },
+  "uiResetEqualizer": {
+    "message": "Reset equalizer"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (Key Lock)"
+  },
+  "uiMin": {
+    "message": "min"
+  },
+  "uiMax": {
+    "message": "max"
+  },
+  "uiSemitones": {
+    "message": "st"
+  },
+  "uiDetected": {
+    "message": "Detected"
+  },
+  "uiKey": {
+    "message": "Key"
+  },
+  "historyUntitled": {
+    "message": "Untitled"
+  },
+  "historyDelete": {
+    "message": "Delete"
+  },
+  "historyRenamePlaylist": {
+    "message": "Rename playlist"
+  },
+  "historyCancel": {
+    "message": "Cancel"
+  },
+  "historyRename": {
+    "message": "Rename"
+  },
+  "historyConfirmDelete": {
+    "message": "Are you sure you want to delete “$NAME$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "No items"
+  },
+  "historyDate": {
+    "message": "Date"
+  },
+  "historyName": {
+    "message": "Name"
+  },
+  "historyRecent": {
+    "message": "Recent"
+  },
+  "historyPlaylists": {
+    "message": "Playlists"
+  },
+  "eqPresetflat": {
+    "message": "Flat"
+  },
+  "eqPresetbassboost": {
+    "message": "Bass Boost"
+  },
+  "eqPresettrebleboost": {
+    "message": "Treble Boost"
+  },
+  "eqPresetvocalboost": {
+    "message": "Vocal Boost"
+  },
+  "eqPresetelectronic": {
+    "message": "Electronic / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Rock"
+  },
+  "eqPresethiphop": {
+    "message": "Hip-Hop"
+  },
+  "eqPresetjazz": {
+    "message": "Jazz"
+  },
+  "eqPresetclassical": {
+    "message": "Classical"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
   }
 }

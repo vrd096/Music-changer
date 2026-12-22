@@ -3,9 +3,12 @@
 // ============================================================
 
 import React from 'react';
+import { translate } from '../shared/i18n';
 import { createRoot } from 'react-dom/client';
 import { PopupApp } from './App';
 import './styles.css';
+
+document.documentElement.lang = translate('uiLanguage');
 
 const container = document.getElementById('root');
 if (container) {

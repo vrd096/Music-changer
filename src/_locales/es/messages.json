@@ -1,0 +1,195 @@
+{
+  "appDesc": {
+    "message": "Cambia el tono y la velocidad de una canción y detecta sus BPM y su tonalidad en tu pestaña de Chrome."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — Detector de BPM y tonalidad"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Analizando"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Sin audio"
+  },
+  "bpmReasonProtected": {
+    "message": "Protegido"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Inicia la reproducción"
+  },
+  "bpmReasonNoResult": {
+    "message": "Sin resultado"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Capturar audio de la pestaña"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Sin señal"
+  },
+  "bpmReasonUnavailable": {
+    "message": "No disponible"
+  },
+  "uiLanguage": {
+    "message": "es"
+  },
+  "uiOn": {
+    "message": "SÍ"
+  },
+  "uiOff": {
+    "message": "NO"
+  },
+  "uiDisableProcessing": {
+    "message": "Desactivar el procesamiento de audio"
+  },
+  "uiEnableProcessing": {
+    "message": "Activar el procesamiento de audio"
+  },
+  "uiSettings": {
+    "message": "Ajustes"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Se requiere acceso al sitio"
+  },
+  "uiAllowHost": {
+    "message": "Permite que la extensión acceda a $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Permitir acceso"
+  },
+  "uiConnecting": {
+    "message": "Conectando…"
+  },
+  "uiBack": {
+    "message": "Volver"
+  },
+  "uiTheme": {
+    "message": "Tema"
+  },
+  "uiInterfaceMode": {
+    "message": "Modo de interfaz"
+  },
+  "uiPopup": {
+    "message": "Ventana emergente"
+  },
+  "uiSidePanel": {
+    "message": "Panel lateral"
+  },
+  "uiComponents": {
+    "message": "Controles"
+  },
+  "uiPitch": {
+    "message": "Tono"
+  },
+  "uiSpeed": {
+    "message": "Velocidad"
+  },
+  "uiEqualizer": {
+    "message": "Ecualizador"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM y tonalidad"
+  },
+  "uiResetPitch": {
+    "message": "Restablecer el tono"
+  },
+  "uiResetSpeed": {
+    "message": "Restablecer la velocidad"
+  },
+  "uiResetEqualizer": {
+    "message": "Restablecer el ecualizador"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (mantener el tono)"
+  },
+  "uiMin": {
+    "message": "mín"
+  },
+  "uiMax": {
+    "message": "máx"
+  },
+  "uiSemitones": {
+    "message": "st"
+  },
+  "uiDetected": {
+    "message": "Detectado"
+  },
+  "uiKey": {
+    "message": "Tonalidad"
+  },
+  "historyUntitled": {
+    "message": "Sin título"
+  },
+  "historyDelete": {
+    "message": "Eliminar"
+  },
+  "historyRenamePlaylist": {
+    "message": "Cambiar el nombre de la lista"
+  },
+  "historyCancel": {
+    "message": "Cancelar"
+  },
+  "historyRename": {
+    "message": "Cambiar nombre"
+  },
+  "historyConfirmDelete": {
+    "message": "¿Quieres eliminar «$NAME$»?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Sin elementos"
+  },
+  "historyDate": {
+    "message": "Fecha"
+  },
+  "historyName": {
+    "message": "Nombre"
+  },
+  "historyRecent": {
+    "message": "Recientes"
+  },
+  "historyPlaylists": {
+    "message": "Listas de reproducción"
+  },
+  "eqPresetflat": {
+    "message": "Plano"
+  },
+  "eqPresetbassboost": {
+    "message": "Refuerzo de graves"
+  },
+  "eqPresettrebleboost": {
+    "message": "Refuerzo de agudos"
+  },
+  "eqPresetvocalboost": {
+    "message": "Realce de voz"
+  },
+  "eqPresetelectronic": {
+    "message": "Electrónica / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Rock"
+  },
+  "eqPresethiphop": {
+    "message": "Hip hop"
+  },
+  "eqPresetjazz": {
+    "message": "Jazz"
+  },
+  "eqPresetclassical": {
+    "message": "Clásica"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
+  }
+}

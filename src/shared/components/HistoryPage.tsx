@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { translate } from '../i18n';
 import { loadFromStorage, saveToStorage } from '../storage';
 
 // ============================================================
@@ -45,7 +46,7 @@ const MediaItemComponent: React.FC<{
   return (
     <div className="media-item" onClick={() => onClick(media)}>
       <div className="media-item-info">
-        <div className="media-item-title">{media.title || 'Untitled'}</div>
+        <div className="media-item-title">{media.title || translate('historyUntitled')}</div>
         <div className="media-item-meta">
           <span className="media-item-date">{formattedDate}</span>
           {media.semitone !== 0 && <span className="media-item-badge">±{media.semitone}</span>}
@@ -59,7 +60,7 @@ const MediaItemComponent: React.FC<{
             e.stopPropagation();
             onDelete(media.id);
           }}
-          title="Delete">
+          title={translate('historyDelete')}>
           <span className="material-icons">close</span>
         </button>
       )}
@@ -92,7 +93,7 @@ const RenamePlaylistDialog: React.FC<{
   return (
     <div className="dialog-overlay" onClick={onCancel}>
       <div className="dialog" onClick={(e) => e.stopPropagation()}>
-        <h3>Rename Playlist</h3>
+        <h3>{translate('historyRenamePlaylist')}</h3>
         <form onSubmit={handleSubmit}>
           <input
             ref={inputRef}
@@ -102,9 +103,9 @@ const RenamePlaylistDialog: React.FC<{
           />
           <div className="dialog-actions">
             <button type="button" onClick={onCancel}>
-              Cancel
+              {translate('historyCancel')}
             </button>
-            <button type="submit">Rename</button>
+            <button type="submit">{translate('historyRename')}</button>
           </div>
         </form>
       </div>
@@ -123,12 +124,12 @@ const DeleteConfirmDialog: React.FC<{
 }> = ({ itemName, onConfirm, onCancel }) => (
   <div className="dialog-overlay" onClick={onCancel}>
     <div className="dialog" onClick={(e) => e.stopPropagation()}>
-      <h3>Delete</h3>
-      <p>Are you sure you want to delete "{itemName}"?</p>
+      <h3>{translate('historyDelete')}</h3>
+      <p>{translate('historyConfirmDelete', itemName)}</p>
       <div className="dialog-actions">
-        <button onClick={onCancel}>Cancel</button>
+        <button onClick={onCancel}>{translate('historyCancel')}</button>
         <button className="danger" onClick={onConfirm}>
-          Delete
+          {translate('historyDelete')}
         </button>
       </div>
     </div>
@@ -183,7 +184,7 @@ const PlaylistRow: React.FC<{
                   setShowMenu(false);
                   setShowRenameDialog(true);
                 }}>
-                Rename
+                {translate('historyRename')}
               </button>
               <button
                 className="danger"
@@ -192,7 +193,7 @@ const PlaylistRow: React.FC<{
                   setShowMenu(false);
                   setShowDeleteDialog(true);
                 }}>
-                Delete
+                {translate('historyDelete')}
               </button>
             </div>
           )}
@@ -201,7 +202,7 @@ const PlaylistRow: React.FC<{
       {expanded && (
         <div className="playlist-items">
           {sortedItems.length === 0 ? (
-            <div className="empty-message">No items</div>
+            <div className="empty-message">{translate('historyNoItems')}</div>
           ) : (
             sortedItems.map((item) => (
               <MediaItemComponent
@@ -272,12 +273,12 @@ const PlaylistTab: React.FC<{
         <button
           className={sortOrder === 'date' ? 'active' : ''}
           onClick={() => handleSortChange('date')}>
-          Date
+          {translate('historyDate')}
         </button>
         <button
           className={sortOrder === 'name' ? 'active' : ''}
           onClick={() => handleSortChange('name')}>
-          Name
+          {translate('historyName')}
         </button>
       </div>
       {sortedPlaylists.map((playlist) => (
@@ -362,10 +363,10 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ isSidePanel = false })
     <div className="history-page">
       <div className="history-tabs">
         <button className={activeTab === 0 ? 'active' : ''} onClick={() => setActiveTab(0)}>
-          Recent
+          {translate('historyRecent')}
         </button>
         <button className={activeTab === 1 ? 'active' : ''} onClick={() => setActiveTab(1)}>
-          Playlists
+          {translate('historyPlaylists')}
         </button>
       </div>
       {activeTab === 0 && (

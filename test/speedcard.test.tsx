@@ -64,7 +64,7 @@ describe('SpeedCard', () => {
   describe('Slider', () => {
     it('рендерит range input', () => {
       render(<SpeedCard {...baseProps} />);
-      expect(screen.getByLabelText('Скорость')).toBeTruthy();
+      expect(screen.getByLabelText('Speed')).toBeTruthy();
     });
   });
 });

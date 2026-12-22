@@ -1,0 +1,27 @@
+Cambia el tono de una canción, ajusta la velocidad de reproducción y detecta sus BPM y su tonalidad en tu pestaña de Chrome. Music Pitch Changer reúne estos controles junto al audio o vídeo que ya tienes abierto. Puedes adaptar una canción a tu voz, escuchar más despacio un pasaje difícil o comprobar el tempo y la tonalidad de un tema antes de mezclarlo.
+
+Cambia la altura del sonido por semitonos
+
+Sube o baja el tono hasta doce semitonos. Si el estribillo queda demasiado alto para tu voz, bájalo unos pasos y vuelve a cantarlo. Para practicar con un instrumento, lleva la grabación a la tonalidad en la que quieres tocar. El control indica cuánto has desplazado el tono. Puedes volver a cero cuando quieras escuchar la altura original.
+
+Ajusta la velocidad de reproducción
+
+Reduce la velocidad de un fragmento rápido para distinguir mejor el ritmo y las notas. Cuando te resulte más fácil tocarlo, aumenta la velocidad poco a poco hasta recuperar el tempo original. En los modos de reproducción compatibles, Master Tempo conserva la altura del sonido al cambiar la velocidad. Así puedes practicar el pasaje más despacio en la misma tonalidad.
+
+Detecta los BPM y la tonalidad
+
+Music Pitch Changer analiza el audio durante la reproducción. El indicador de BPM muestra una estimación del tempo en pulsaciones por minuto. Cuando se obtiene un resultado para la tonalidad, aparece su código Camelot. Si estás preparando una sesión de DJ, puedes usar esos datos para comparar varios temas y escucharlos después para decidir cuáles encajan.
+
+Los dos resultados son estimaciones y pueden aparecer en momentos distintos. Si la grabación empieza con silencio, una voz hablada o una introducción con poco ritmo, deja que avance hasta un fragmento con música clara. Si falta un resultado, consulta el estado que aparece debajo del indicador correspondiente.
+
+Da forma al sonido con el ecualizador de seis bandas
+
+Ajusta los graves, los medios y los agudos mientras escuchas. Baja los graves si tapan una parte que quieres distinguir o refuerza los medios para seguir una melodía. Puedes elegir un preajuste o mover cada banda por separado. Abre la ventana emergente para hacer un cambio rápido. Si quieres tener los controles junto a la página, selecciona el panel lateral en los ajustes de la extensión.
+
+Cómo empezar
+
+1. Abre una página con música o vídeo e inicia la reproducción.
+2. Abre Music Pitch Changer desde la barra de herramientas de Chrome. Si Chrome pide permiso, concede acceso al sitio que quieres utilizar.
+3. Ajusta el tono, la velocidad o el ecualizador. Para comprobar los BPM y la tonalidad, deja que la música siga sonando y consulta los dos indicadores.
+
+El procesamiento y el análisis del audio se realizan en Chrome. Para usar estos controles no hace falta subir un archivo. Las funciones disponibles dependen del sitio y del modo de reproducción. Algunos reproductores pueden requerir la captura del audio de la pestaña en Chrome. Las emisiones protegidas y los reproductores incompatibles pueden limitar el procesamiento o el análisis.
