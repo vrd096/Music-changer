@@ -149,7 +149,7 @@ describe('Strategy Cascade — Behavioral Tests', () => {
   });
 
   describe('Level 4: Buffer Fetch', () => {
-    it('должен успешно загрузить аудио по http URL', async () => {
+    it('должен успешно загрузить аудио по HTTPS', async () => {
       (globalThis as any).fetch = vi.fn().mockResolvedValue({
         ok: true,
         arrayBuffer: vi.fn().mockResolvedValue(new ArrayBuffer(1024)),
@@ -161,6 +161,20 @@ describe('Strategy Cascade — Behavioral Tests', () => {
       expect(result.success).toBe(true);
       expect(result.strategy).toBe(4);
       expect(result.sourceNode).toBeDefined();
+    });
+
+    it('должен пропустить HTTP-источник без сетевого запроса', async () => {
+      const fetcher = vi.fn<typeof fetch>();
+      vi.stubGlobal('fetch', fetcher);
+
+      try {
+        const el = createMockMediaElement({ src: 'http://example.com/track.mp3' });
+        const result = await createBufferStrategy().detect(el);
+        expect(result).toMatchObject({ success: false, strategy: 4, nextLevel: 5 });
+        expect(fetcher).not.toHaveBeenCalled();
+      } finally {
+        vi.unstubAllGlobals();
+      }
     });
 
     it('должен пропустить blob URL и уйти на Level 5', async () => {

@@ -1,5 +1,6 @@
 import { runtimeLog } from '../shared/runtime-logger';
 import { isBlockedUrl, isVivExt, isYaBrowser, hasSidePanel } from '../shared/helpers';
+import { parseHttpsMediaUrl } from '../shared/media-url';
 import type { ServiceWorkerMessage, ContentMessage, MetricsReport } from '../shared/types';
 import { EMPTY_METRICS, isMetricsState, reportToMetricsState } from '../shared/metrics';
 import { hasHostPermissions, registerContentScripts } from './content-scripts';
@@ -185,13 +186,24 @@ function arrayBufferToBase64(buffer: ArrayBuffer): string {
  */
 async function handleFetchAudio(
   msg: FetchAudioMessage,
+  sender: chrome.runtime.MessageSender,
 ): Promise<{ ok: boolean; base64?: string; error?: string }> {
-  const url = typeof msg.url === 'string' ? msg.url : '';
-  if (!url.startsWith('http://') && !url.startsWith('https://')) {
+  const url = parseHttpsMediaUrl(msg.url);
+  if (!url) {
     return { ok: false, error: 'unsupported-url' };
   }
+  if (
+    sender.id !== chrome.runtime.id ||
+    sender.tab?.id === undefined ||
+    !sender.url?.startsWith('https://') ||
+    isBlockedUrl(sender.url)
+  ) {
+    return { ok: false, error: 'unsupported-sender' };
+  }
 
-  const granted = await chrome.permissions.contains({ origins: ['*://*/*'] }).catch(() => false);
+  const granted = await chrome.permissions
+    .contains({ origins: [`https://${url.hostname}/*`] })
+    .catch(() => false);
   if (!granted) {
     return { ok: false, error: 'no-host-permission' };
   }
@@ -199,7 +211,11 @@ async function handleFetchAudio(
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_AUDIO_TIMEOUT_MS);
   try {
-    const response = await fetch(url, { signal: controller.signal, credentials: 'omit' });
+    const response = await fetch(url, {
+      signal: controller.signal,
+      credentials: 'omit',
+      redirect: 'error',
+    });
     if (!response.ok) {
       return { ok: false, error: `HTTP ${response.status}` };
     }
@@ -210,7 +226,6 @@ async function handleFetchAudio(
       return { ok: false, error: 'too-large' };
     }
     if (
-      contentType &&
       !contentType.startsWith('audio/') &&
       !contentType.startsWith('video/') &&
       !contentType.includes('octet-stream')
@@ -222,7 +237,7 @@ async function handleFetchAudio(
     if (buffer.byteLength > FETCH_AUDIO_MAX_BYTES) {
       return { ok: false, error: 'too-large' };
     }
-    console.log('[SW] FETCH_AUDIO ok:', url.substring(0, 120), buffer.byteLength);
+    console.log('[SW] FETCH_AUDIO ok:', url.origin, buffer.byteLength);
     return { ok: true, base64: arrayBufferToBase64(buffer) };
   } catch (error) {
     return { ok: false, error: error instanceof Error ? error.message : 'fetch-failed' };
@@ -638,7 +653,7 @@ chrome.runtime.onMessage.addListener((msg: any, sender, sendResponse) => {
       return;
     }
     if (msg.type === 'FETCH_AUDIO') {
-      handleFetchAudio(msg as FetchAudioMessage).then(sendResponse, (err) =>
+      handleFetchAudio(msg as FetchAudioMessage, sender).then(sendResponse, (err) =>
         sendResponse({ ok: false, error: err instanceof Error ? err.message : 'fetch-failed' }),
       );
       return true;
@@ -761,25 +776,4 @@ chrome.runtime.onMessage.addListener((msg: any, sender, sendResponse) => {
 
     sendResponse(true);
   } catch {}
-});
-
-chrome.runtime.onMessageExternal.addListener((msg: any, _sender, sendResponse) => {
-  if (msg.type === 'ping') {
-    sendResponse({ status: 'success', message: 'pong' });
-    return true;
-  }
-
-  if (msg.type === 'store-share-payload') {
-    (async () => {
-      const { createSharePayload } = await import('../shared/helpers');
-      const payload = createSharePayload(msg.share);
-      if (payload) {
-        await chrome.storage.local.set({ pendingShare: payload });
-        sendResponse({ status: 'success' });
-      } else {
-        sendResponse({ status: 'error', message: 'Invalid share payload.' });
-      }
-    })();
-    return true;
-  }
 });
