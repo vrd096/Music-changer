@@ -63,7 +63,7 @@
     "message": "Se requiere acceso al sitio"
   },
   "uiAllowHost": {
-    "message": "Permite que la extensión acceda a $HOST$",
+    "message": "Estás en $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "Permitir acceso"
+    "message": "Permitir acceso a todos los sitios"
+  },
+  "uiHttpUnsupported": {
+    "message": "El procesamiento de audio no está disponible en esta página"
+  },
+  "uiOpenHttps": {
+    "message": "Abre la versión HTTPS del sitio si está disponible."
   },
   "uiConnecting": {
     "message": "Conectando…"

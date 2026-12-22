@@ -63,7 +63,7 @@
     "message": "Требуется доступ к сайту"
   },
   "uiAllowHost": {
-    "message": "Разрешите расширению доступ к $HOST$",
+    "message": "Сейчас открыт сайт $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "Разрешить доступ"
+    "message": "Разрешить доступ ко всем сайтам"
+  },
+  "uiHttpUnsupported": {
+    "message": "На этой странице обработка звука недоступна"
+  },
+  "uiOpenHttps": {
+    "message": "Откройте HTTPS-версию сайта, если она есть."
   },
   "uiConnecting": {
     "message": "Подключение…"

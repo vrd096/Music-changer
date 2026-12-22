@@ -63,7 +63,7 @@
     "message": "Adgang til webstedet kræves"
   },
   "uiAllowHost": {
-    "message": "Giv udvidelsen adgang til $HOST$",
+    "message": "Du er på $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "Tillad adgang"
+    "message": "Tillad adgang til alle websteder"
+  },
+  "uiHttpUnsupported": {
+    "message": "Lydbehandling er ikke tilgængelig på denne side"
+  },
+  "uiOpenHttps": {
+    "message": "Åbn webstedets HTTPS-version, hvis den findes."
   },
   "uiConnecting": {
     "message": "Opretter forbindelse…"

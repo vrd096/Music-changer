@@ -63,7 +63,7 @@
     "message": "Потрібен доступ до сайту"
   },
   "uiAllowHost": {
-    "message": "Дозвольте розширенню доступ до $HOST$",
+    "message": "Зараз відкрито сайт $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "Дозволити доступ"
+    "message": "Дозволити доступ до всіх сайтів"
+  },
+  "uiHttpUnsupported": {
+    "message": "На цій сторінці обробка звуку недоступна"
+  },
+  "uiOpenHttps": {
+    "message": "Відкрийте HTTPS-версію сайту, якщо вона є."
   },
   "uiConnecting": {
     "message": "Підключення…"

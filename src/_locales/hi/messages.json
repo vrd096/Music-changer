@@ -63,7 +63,7 @@
     "message": "साइट की अनुमति चाहिए"
   },
   "uiAllowHost": {
-    "message": "एक्सटेंशन को $HOST$ का ऐक्सेस दें",
+    "message": "आप $HOST$ पर हैं",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "ऐक्सेस दें"
+    "message": "सभी साइटों की ऐक्सेस दें"
+  },
+  "uiHttpUnsupported": {
+    "message": "इस पेज पर ऑडियो प्रोसेसिंग उपलब्ध नहीं है"
+  },
+  "uiOpenHttps": {
+    "message": "अगर उपलब्ध हो, तो साइट का HTTPS वर्शन खोलें।"
   },
   "uiConnecting": {
     "message": "कनेक्ट हो रहा है…"

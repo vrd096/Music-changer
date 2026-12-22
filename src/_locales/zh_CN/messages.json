@@ -63,7 +63,7 @@
     "message": "需要网站访问权限"
   },
   "uiAllowHost": {
-    "message": "允许扩展程序访问 $HOST$",
+    "message": "当前打开的网站是 $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "允许访问"
+    "message": "允许访问所有网站"
+  },
+  "uiHttpUnsupported": {
+    "message": "此页面无法处理音频"
+  },
+  "uiOpenHttps": {
+    "message": "如果网站提供 HTTPS 版本，请打开该版本。"
   },
   "uiConnecting": {
     "message": "正在连接…"

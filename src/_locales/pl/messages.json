@@ -63,7 +63,7 @@
     "message": "Wymagany dostęp do witryny"
   },
   "uiAllowHost": {
-    "message": "Zezwól rozszerzeniu na dostęp do witryny $HOST$",
+    "message": "Jesteś w witrynie $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "Zezwól na dostęp"
+    "message": "Zezwól na dostęp do wszystkich witryn"
+  },
+  "uiHttpUnsupported": {
+    "message": "Przetwarzanie dźwięku jest niedostępne na tej stronie"
+  },
+  "uiOpenHttps": {
+    "message": "Otwórz wersję witryny z HTTPS, jeśli jest dostępna."
   },
   "uiConnecting": {
     "message": "Łączenie…"

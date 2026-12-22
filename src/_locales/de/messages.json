@@ -63,7 +63,7 @@
     "message": "Websitezugriff erforderlich"
   },
   "uiAllowHost": {
-    "message": "Erlaube der Erweiterung den Zugriff auf $HOST$",
+    "message": "Du bist auf $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "Zugriff erlauben"
+    "message": "Zugriff auf alle Websites erlauben"
+  },
+  "uiHttpUnsupported": {
+    "message": "Auf dieser Seite ist keine Audioverarbeitung verfügbar"
+  },
+  "uiOpenHttps": {
+    "message": "Öffne die HTTPS-Version der Website, falls es eine gibt."
   },
   "uiConnecting": {
     "message": "Verbindung wird hergestellt…"

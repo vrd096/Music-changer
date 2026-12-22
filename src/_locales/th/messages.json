@@ -63,7 +63,7 @@
     "message": "ต้องอนุญาตให้เข้าถึงเว็บไซต์"
   },
   "uiAllowHost": {
-    "message": "อนุญาตให้ส่วนขยายเข้าถึง $HOST$",
+    "message": "คุณกำลังเปิด $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "อนุญาตให้เข้าถึง"
+    "message": "อนุญาตให้เข้าถึงทุกเว็บไซต์"
+  },
+  "uiHttpUnsupported": {
+    "message": "ไม่สามารถประมวลผลเสียงบนหน้านี้ได้"
+  },
+  "uiOpenHttps": {
+    "message": "เปิดเว็บไซต์เวอร์ชัน HTTPS หากมี"
   },
   "uiConnecting": {
     "message": "กำลังเชื่อมต่อ…"

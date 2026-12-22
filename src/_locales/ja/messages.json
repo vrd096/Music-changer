@@ -63,7 +63,7 @@
     "message": "サイトへのアクセスが必要です"
   },
   "uiAllowHost": {
-    "message": "拡張機能に $HOST$ へのアクセスを許可",
+    "message": "表示中のサイトは $HOST$ です",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "アクセスを許可"
+    "message": "すべてのサイトへのアクセスを許可"
+  },
+  "uiHttpUnsupported": {
+    "message": "このページでは音声処理を利用できません"
+  },
+  "uiOpenHttps": {
+    "message": "サイトの HTTPS 版があれば、そちらを開いてください。"
   },
   "uiConnecting": {
     "message": "接続中…"

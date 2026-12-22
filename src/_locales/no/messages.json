@@ -63,7 +63,7 @@
     "message": "Tilgang til nettstedet kreves"
   },
   "uiAllowHost": {
-    "message": "Gi utvidelsen tilgang til $HOST$",
+    "message": "Du er på $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "Tillat tilgang"
+    "message": "Tillat tilgang til alle nettsteder"
+  },
+  "uiHttpUnsupported": {
+    "message": "Lydbehandling er ikke tilgjengelig på denne siden"
+  },
+  "uiOpenHttps": {
+    "message": "Åpne HTTPS-versjonen av nettstedet hvis den finnes."
   },
   "uiConnecting": {
     "message": "Kobler til…"

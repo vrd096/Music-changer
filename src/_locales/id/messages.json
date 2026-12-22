@@ -63,7 +63,7 @@
     "message": "Akses situs diperlukan"
   },
   "uiAllowHost": {
-    "message": "Izinkan ekstensi mengakses $HOST$",
+    "message": "Anda sedang membuka $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "Izinkan akses"
+    "message": "Izinkan akses ke semua situs"
+  },
+  "uiHttpUnsupported": {
+    "message": "Pemrosesan audio tidak tersedia di halaman ini"
+  },
+  "uiOpenHttps": {
+    "message": "Buka versi HTTPS situs jika tersedia."
   },
   "uiConnecting": {
     "message": "Menghubungkan…"

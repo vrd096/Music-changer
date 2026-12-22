@@ -63,7 +63,7 @@
     "message": "Je vyžadován přístup k webu"
   },
   "uiAllowHost": {
-    "message": "Povolte rozšíření přístup k webu $HOST$",
+    "message": "Otevřený web $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "Povolit přístup"
+    "message": "Povolit přístup ke všem webům"
+  },
+  "uiHttpUnsupported": {
+    "message": "Zpracování zvuku na této stránce není dostupné"
+  },
+  "uiOpenHttps": {
+    "message": "Otevřete verzi webu s HTTPS, pokud je k dispozici."
   },
   "uiConnecting": {
     "message": "Připojování…"

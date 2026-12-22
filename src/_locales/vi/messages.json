@@ -63,7 +63,7 @@
     "message": "Cần quyền truy cập trang web"
   },
   "uiAllowHost": {
-    "message": "Cho phép tiện ích truy cập $HOST$",
+    "message": "Bạn đang mở $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "Cho phép truy cập"
+    "message": "Cho phép truy cập tất cả trang web"
+  },
+  "uiHttpUnsupported": {
+    "message": "Không thể xử lý âm thanh trên trang này"
+  },
+  "uiOpenHttps": {
+    "message": "Hãy mở phiên bản HTTPS của trang web nếu có."
   },
   "uiConnecting": {
     "message": "Đang kết nối…"

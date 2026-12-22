@@ -63,7 +63,7 @@
     "message": "Este necesar accesul la site"
   },
   "uiAllowHost": {
-    "message": "Permite extensiei să acceseze $HOST$",
+    "message": "Ești pe $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "Permite accesul"
+    "message": "Permite accesul la toate site-urile"
+  },
+  "uiHttpUnsupported": {
+    "message": "Procesarea audio nu este disponibilă pe această pagină"
+  },
+  "uiOpenHttps": {
+    "message": "Deschide versiunea HTTPS a site-ului, dacă este disponibilă."
   },
   "uiConnecting": {
     "message": "Se conectează…"

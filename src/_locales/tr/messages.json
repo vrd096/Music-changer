@@ -63,7 +63,7 @@
     "message": "Site erişimi gerekli"
   },
   "uiAllowHost": {
-    "message": "Uzantının $HOST$ sitesine erişmesine izin verin",
+    "message": "Şu anda $HOST$ sitesindesiniz",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "Erişime izin ver"
+    "message": "Tüm sitelere erişime izin ver"
+  },
+  "uiHttpUnsupported": {
+    "message": "Bu sayfada ses işleme kullanılamıyor"
+  },
+  "uiOpenHttps": {
+    "message": "Varsa sitenin HTTPS sürümünü açın."
   },
   "uiConnecting": {
     "message": "Bağlanıyor…"

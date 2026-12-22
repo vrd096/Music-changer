@@ -63,7 +63,7 @@
     "message": "Sivuston käyttöoikeus tarvitaan"
   },
   "uiAllowHost": {
-    "message": "Anna laajennukselle pääsy sivustolle $HOST$",
+    "message": "Olet sivustolla $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "Salli pääsy"
+    "message": "Salli pääsy kaikille sivustoille"
+  },
+  "uiHttpUnsupported": {
+    "message": "Äänenkäsittely ei ole käytettävissä tällä sivulla"
+  },
+  "uiOpenHttps": {
+    "message": "Avaa sivuston HTTPS-versio, jos sellainen on saatavilla."
   },
   "uiConnecting": {
     "message": "Yhdistetään…"

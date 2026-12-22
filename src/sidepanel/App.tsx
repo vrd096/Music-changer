@@ -20,6 +20,7 @@ import { useTheme } from '../shared/hooks/useTheme';
 import { HistoryPage } from '../shared/components/HistoryPage';
 import { LanguageSetting } from '../shared/components/LanguageSetting';
 import { Onboarding } from '../shared/components/Onboarding';
+import { UnsupportedHttpNotice } from '../shared/components/UnsupportedHttpNotice';
 import { TonalityCard } from '../popup/components/TonalityCard';
 import { SpeedCard } from '../popup/components/SpeedCard';
 import { EqCard } from '../popup/components/EqCard';
@@ -45,7 +46,7 @@ export const SidePanelApp: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<Page>('main');
   const [replayTour, setReplayTour] = useState(0);
   const [connectionStatus, setConnectionStatus] = useState<
-    'connecting' | 'connected' | 'disconnected' | 'no-permission'
+    'connecting' | 'connected' | 'disconnected' | 'no-permission' | 'unsupported-http'
   >('connecting');
   const [pendingHostUrl, setPendingHostUrl] = useState<string | null>(null);
   const [powerOn, setPowerOn] = useState(true);
@@ -250,6 +251,11 @@ export const SidePanelApp: React.FC = () => {
       }
       if (msg.sender === 'service-worker' && msg.command === 'connect') {
         const check = ++permissionCheck;
+        if (typeof msg.altUrl === 'string' && msg.altUrl.startsWith('http:')) {
+          setPendingHostUrl(null);
+          setConnectionStatus('unsupported-http');
+          return;
+        }
         if (msg.noPermissionContext) {
           setPendingHostUrl(null);
           setConnectionStatus('no-permission');
@@ -538,6 +544,7 @@ export const SidePanelApp: React.FC = () => {
 
   const renderMain = () => (
     <div className="flex-1 p-3" style={{ overflowY: 'auto' }}>
+      {connectionStatus === 'unsupported-http' && <UnsupportedHttpNotice />}
       {pendingHostUrl && (
         <div
           className="flex flex-col items-center justify-center gap-3 py-10 text-center"
@@ -709,7 +716,8 @@ export const SidePanelApp: React.FC = () => {
       </div>
       <button
         type="button"
-        className="w-full cursor-pointer rounded-lg border px-3 py-2 text-start text-[12px]"
+        className="w-full cursor-pointer rounded-lg border px-3 py-2 text-start text-[12px] disabled:cursor-default disabled:opacity-50"
+        disabled={connectionStatus === 'unsupported-http'}
         style={{
           background: 'var(--bg-card)',
           borderColor: 'var(--border)',
@@ -743,7 +751,7 @@ export const SidePanelApp: React.FC = () => {
       )}
       {currentPage === 'settings' && renderSettings()}
       <Onboarding
-        mainVisible={currentPage === 'main'}
+        mainVisible={currentPage === 'main' && connectionStatus !== 'unsupported-http'}
         controlsReady={!pendingHostUrl && connectionStatus === 'connected'}
         replayRequest={replayTour}
       />

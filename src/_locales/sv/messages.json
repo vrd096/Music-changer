@@ -63,7 +63,7 @@
     "message": "Åtkomst till webbplatsen krävs"
   },
   "uiAllowHost": {
-    "message": "Ge tillägget åtkomst till $HOST$",
+    "message": "Du är på $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "Tillåt åtkomst"
+    "message": "Tillåt åtkomst till alla webbplatser"
+  },
+  "uiHttpUnsupported": {
+    "message": "Ljudbearbetning är inte tillgänglig på den här sidan"
+  },
+  "uiOpenHttps": {
+    "message": "Öppna webbplatsens HTTPS-version om den finns."
   },
   "uiConnecting": {
     "message": "Ansluter…"

@@ -63,7 +63,7 @@
     "message": "사이트 액세스 필요"
   },
   "uiAllowHost": {
-    "message": "확장 프로그램의 $HOST$ 액세스 허용",
+    "message": "현재 $HOST$에 접속 중입니다",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "액세스 허용"
+    "message": "모든 사이트에 대한 액세스 허용"
+  },
+  "uiHttpUnsupported": {
+    "message": "이 페이지에서는 오디오 처리를 사용할 수 없습니다"
+  },
+  "uiOpenHttps": {
+    "message": "HTTPS 버전이 있으면 해당 페이지를 열어 주세요."
   },
   "uiConnecting": {
     "message": "연결 중…"

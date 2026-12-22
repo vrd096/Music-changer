@@ -63,7 +63,7 @@
     "message": "Accesso al sito richiesto"
   },
   "uiAllowHost": {
-    "message": "Consenti all’estensione di accedere a $HOST$",
+    "message": "Stai visitando $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "Consenti accesso"
+    "message": "Consenti l’accesso a tutti i siti"
+  },
+  "uiHttpUnsupported": {
+    "message": "L’elaborazione audio non è disponibile su questa pagina"
+  },
+  "uiOpenHttps": {
+    "message": "Apri la versione HTTPS del sito, se disponibile."
   },
   "uiConnecting": {
     "message": "Connessione in corso…"

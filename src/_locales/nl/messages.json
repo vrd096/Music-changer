@@ -63,7 +63,7 @@
     "message": "Toegang tot site vereist"
   },
   "uiAllowHost": {
-    "message": "Geef de extensie toegang tot $HOST$",
+    "message": "Je bent op $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "Toegang toestaan"
+    "message": "Toegang tot alle sites toestaan"
+  },
+  "uiHttpUnsupported": {
+    "message": "Audioverwerking is niet beschikbaar op deze pagina"
+  },
+  "uiOpenHttps": {
+    "message": "Open de HTTPS-versie van de site als die beschikbaar is."
   },
   "uiConnecting": {
     "message": "Verbinden…"

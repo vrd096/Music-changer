@@ -63,7 +63,7 @@
     "message": "需要網站存取權限"
   },
   "uiAllowHost": {
-    "message": "允許擴充功能存取 $HOST$",
+    "message": "目前開啟的網站是 $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "允許存取"
+    "message": "允許存取所有網站"
+  },
+  "uiHttpUnsupported": {
+    "message": "此頁面無法處理音訊"
+  },
+  "uiOpenHttps": {
+    "message": "如果網站提供 HTTPS 版本，請開啟該版本。"
   },
   "uiConnecting": {
     "message": "連線中…"

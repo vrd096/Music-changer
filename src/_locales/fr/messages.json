@@ -63,7 +63,7 @@
     "message": "Accès au site requis"
   },
   "uiAllowHost": {
-    "message": "Autorisez l’extension à accéder à $HOST$",
+    "message": "Vous êtes sur $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "Autoriser l’accès"
+    "message": "Autoriser l’accès à tous les sites"
+  },
+  "uiHttpUnsupported": {
+    "message": "Le traitement audio est indisponible sur cette page"
+  },
+  "uiOpenHttps": {
+    "message": "Ouvrez la version HTTPS du site si elle existe."
   },
   "uiConnecting": {
     "message": "Connexion en cours…"

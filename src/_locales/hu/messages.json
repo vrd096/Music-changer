@@ -63,7 +63,7 @@
     "message": "Hozzáférés szükséges a webhelyhez"
   },
   "uiAllowHost": {
-    "message": "Engedélyezd a bővítmény hozzáférését ehhez: $HOST$",
+    "message": "Ezen a webhelyen vagy $HOST$",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -71,7 +71,13 @@
     }
   },
   "uiAllowAccess": {
-    "message": "Hozzáférés engedélyezése"
+    "message": "Hozzáférés engedélyezése minden webhelyhez"
+  },
+  "uiHttpUnsupported": {
+    "message": "A hangfeldolgozás ezen az oldalon nem érhető el"
+  },
+  "uiOpenHttps": {
+    "message": "Nyisd meg a webhely HTTPS-verzióját, ha van ilyen."
   },
   "uiConnecting": {
     "message": "Csatlakozás…"
