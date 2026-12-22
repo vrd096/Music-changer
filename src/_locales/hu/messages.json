@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "hu"
   },
+  "uiLanguageLabel": {
+    "message": "Nyelv"
+  },
+  "uiLanguageAuto": {
+    "message": "A böngésző nyelve"
+  },
+  "uiLanguageSaveError": {
+    "message": "Nem sikerült menteni a kiválasztott nyelvet."
+  },
   "uiOn": {
     "message": "BE"
   },

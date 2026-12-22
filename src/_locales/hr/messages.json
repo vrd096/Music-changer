@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "hr"
   },
+  "uiLanguageLabel": {
+    "message": "Jezik"
+  },
+  "uiLanguageAuto": {
+    "message": "Jezik preglednika"
+  },
+  "uiLanguageSaveError": {
+    "message": "Odabrani jezik nije spremljen."
+  },
   "uiOn": {
     "message": "UKLJ."
   },

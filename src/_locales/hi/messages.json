@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "hi"
   },
+  "uiLanguageLabel": {
+    "message": "भाषा"
+  },
+  "uiLanguageAuto": {
+    "message": "ब्राउज़र की भाषा"
+  },
+  "uiLanguageSaveError": {
+    "message": "भाषा की सेटिंग सहेजी नहीं जा सकी।"
+  },
   "uiOn": {
     "message": "चालू"
   },

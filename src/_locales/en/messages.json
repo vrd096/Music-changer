@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "en"
   },
+  "uiLanguageLabel": {
+    "message": "Language"
+  },
+  "uiLanguageAuto": {
+    "message": "Browser language"
+  },
+  "uiLanguageSaveError": {
+    "message": "Could not save the language preference."
+  },
   "uiOn": {
     "message": "ON"
   },

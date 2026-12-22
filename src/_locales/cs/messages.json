@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "cs"
   },
+  "uiLanguageLabel": {
+    "message": "Jazyk"
+  },
+  "uiLanguageAuto": {
+    "message": "Jazyk prohlížeče"
+  },
+  "uiLanguageSaveError": {
+    "message": "Jazyk se nepodařilo uložit."
+  },
   "uiOn": {
     "message": "ZAP"
   },

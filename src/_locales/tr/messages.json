@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "tr"
   },
+  "uiLanguageLabel": {
+    "message": "Dil"
+  },
+  "uiLanguageAuto": {
+    "message": "Tarayıcı dili"
+  },
+  "uiLanguageSaveError": {
+    "message": "Dil tercihi kaydedilemedi."
+  },
   "uiOn": {
     "message": "AÇIK"
   },

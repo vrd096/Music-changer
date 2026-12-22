@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "es"
   },
+  "uiLanguageLabel": {
+    "message": "Idioma"
+  },
+  "uiLanguageAuto": {
+    "message": "Idioma del navegador"
+  },
+  "uiLanguageSaveError": {
+    "message": "No se pudo guardar el idioma."
+  },
   "uiOn": {
     "message": "SÍ"
   },

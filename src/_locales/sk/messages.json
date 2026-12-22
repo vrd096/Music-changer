@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "sk"
   },
+  "uiLanguageLabel": {
+    "message": "Jazyk"
+  },
+  "uiLanguageAuto": {
+    "message": "Jazyk prehliadača"
+  },
+  "uiLanguageSaveError": {
+    "message": "Výber jazyka sa nepodarilo uložiť."
+  },
   "uiOn": {
     "message": "ZAP"
   },

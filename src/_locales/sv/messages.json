@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "sv"
   },
+  "uiLanguageLabel": {
+    "message": "Språk"
+  },
+  "uiLanguageAuto": {
+    "message": "Webbläsarens språk"
+  },
+  "uiLanguageSaveError": {
+    "message": "Språkvalet kunde inte sparas."
+  },
   "uiOn": {
     "message": "PÅ"
   },

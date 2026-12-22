@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "de"
   },
+  "uiLanguageLabel": {
+    "message": "Sprache"
+  },
+  "uiLanguageAuto": {
+    "message": "Sprache des Browsers"
+  },
+  "uiLanguageSaveError": {
+    "message": "Die Spracheinstellung konnte nicht gespeichert werden."
+  },
   "uiOn": {
     "message": "AN"
   },

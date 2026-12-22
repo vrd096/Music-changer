@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "ru"
   },
+  "uiLanguageLabel": {
+    "message": "Язык"
+  },
+  "uiLanguageAuto": {
+    "message": "Язык браузера"
+  },
+  "uiLanguageSaveError": {
+    "message": "Не удалось сохранить выбранный язык."
+  },
   "uiOn": {
     "message": "ВКЛ"
   },

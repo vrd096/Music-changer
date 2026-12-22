@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "nl"
   },
+  "uiLanguageLabel": {
+    "message": "Taal"
+  },
+  "uiLanguageAuto": {
+    "message": "Taal van de browser"
+  },
+  "uiLanguageSaveError": {
+    "message": "De taalvoorkeur kon niet worden opgeslagen."
+  },
   "uiOn": {
     "message": "AAN"
   },

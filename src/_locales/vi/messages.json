@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "vi"
   },
+  "uiLanguageLabel": {
+    "message": "Ngôn ngữ"
+  },
+  "uiLanguageAuto": {
+    "message": "Ngôn ngữ của trình duyệt"
+  },
+  "uiLanguageSaveError": {
+    "message": "Không lưu được ngôn ngữ đã chọn."
+  },
   "uiOn": {
     "message": "Bật"
   },

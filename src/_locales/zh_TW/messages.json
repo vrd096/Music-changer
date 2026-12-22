@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "zh-TW"
   },
+  "uiLanguageLabel": {
+    "message": "語言"
+  },
+  "uiLanguageAuto": {
+    "message": "瀏覽器語言"
+  },
+  "uiLanguageSaveError": {
+    "message": "無法儲存語言設定。"
+  },
   "uiOn": {
     "message": "開啟"
   },

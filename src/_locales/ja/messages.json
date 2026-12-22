@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "ja"
   },
+  "uiLanguageLabel": {
+    "message": "言語"
+  },
+  "uiLanguageAuto": {
+    "message": "ブラウザーの言語"
+  },
+  "uiLanguageSaveError": {
+    "message": "言語設定を保存できませんでした。"
+  },
   "uiOn": {
     "message": "オン"
   },

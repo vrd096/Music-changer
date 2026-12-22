@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "el"
   },
+  "uiLanguageLabel": {
+    "message": "Γλώσσα"
+  },
+  "uiLanguageAuto": {
+    "message": "Γλώσσα του προγράμματος περιήγησης"
+  },
+  "uiLanguageSaveError": {
+    "message": "Δεν ήταν δυνατή η αποθήκευση της γλώσσας."
+  },
   "uiOn": {
     "message": "ΕΝΕΡΓΟ"
   },

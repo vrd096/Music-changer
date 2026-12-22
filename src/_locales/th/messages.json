@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "th"
   },
+  "uiLanguageLabel": {
+    "message": "ภาษา"
+  },
+  "uiLanguageAuto": {
+    "message": "ภาษาของเบราว์เซอร์"
+  },
+  "uiLanguageSaveError": {
+    "message": "บันทึกภาษาที่เลือกไม่ได้"
+  },
   "uiOn": {
     "message": "เปิด"
   },

@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "uk"
   },
+  "uiLanguageLabel": {
+    "message": "Мова"
+  },
+  "uiLanguageAuto": {
+    "message": "Мова браузера"
+  },
+  "uiLanguageSaveError": {
+    "message": "Не вдалося зберегти вибрану мову."
+  },
   "uiOn": {
     "message": "УВІМК."
   },

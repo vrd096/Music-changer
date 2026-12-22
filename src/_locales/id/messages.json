@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "id"
   },
+  "uiLanguageLabel": {
+    "message": "Bahasa"
+  },
+  "uiLanguageAuto": {
+    "message": "Bahasa browser"
+  },
+  "uiLanguageSaveError": {
+    "message": "Pilihan bahasa tidak dapat disimpan."
+  },
   "uiOn": {
     "message": "AKTIF"
   },

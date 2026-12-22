@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "pl"
   },
+  "uiLanguageLabel": {
+    "message": "Język"
+  },
+  "uiLanguageAuto": {
+    "message": "Język przeglądarki"
+  },
+  "uiLanguageSaveError": {
+    "message": "Nie udało się zapisać ustawienia języka."
+  },
   "uiOn": {
     "message": "WŁ."
   },

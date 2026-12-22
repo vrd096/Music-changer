@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "it"
   },
+  "uiLanguageLabel": {
+    "message": "Lingua"
+  },
+  "uiLanguageAuto": {
+    "message": "Lingua del browser"
+  },
+  "uiLanguageSaveError": {
+    "message": "Impossibile salvare la lingua scelta."
+  },
   "uiOn": {
     "message": "ATT."
   },

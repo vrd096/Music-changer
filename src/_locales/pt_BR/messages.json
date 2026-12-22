@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "pt-BR"
   },
+  "uiLanguageLabel": {
+    "message": "Idioma"
+  },
+  "uiLanguageAuto": {
+    "message": "Idioma do navegador"
+  },
+  "uiLanguageSaveError": {
+    "message": "Não foi possível salvar o idioma escolhido."
+  },
   "uiOn": {
     "message": "LIG."
   },

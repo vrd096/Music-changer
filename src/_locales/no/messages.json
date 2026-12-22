@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "nb"
   },
+  "uiLanguageLabel": {
+    "message": "Språk"
+  },
+  "uiLanguageAuto": {
+    "message": "Nettleserens språk"
+  },
+  "uiLanguageSaveError": {
+    "message": "Språkvalget kunne ikke lagres."
+  },
   "uiOn": {
     "message": "PÅ"
   },

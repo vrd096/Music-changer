@@ -2,8 +2,8 @@
 // Popup App — Music Pitch Changer
 // ============================================================
 
-import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
-import { translate } from '../shared/i18n';
+import React, { useState, useEffect, useCallback, useRef, useMemo, useSyncExternalStore } from 'react';
+import { getUiLanguage, subscribeUiLanguage, translate } from '../shared/i18n';
 import type {
   MediaState,
   ServiceWorkerMessage,
@@ -24,6 +24,7 @@ import {
 import { hasSidePanel } from '../shared/helpers';
 import { useTheme } from '../shared/hooks/useTheme';
 import { HistoryPage } from '../shared/components/HistoryPage';
+import { LanguageSetting } from '../shared/components/LanguageSetting';
 import { TonalityCard } from './components/TonalityCard';
 import { SpeedCard } from './components/SpeedCard';
 import { EqCard } from './components/EqCard';
@@ -44,6 +45,7 @@ const Logo: React.FC = () => (
 type Page = 'main' | 'history' | 'settings';
 
 export const PopupApp: React.FC = () => {
+  const uiLanguage = useSyncExternalStore(subscribeUiLanguage, getUiLanguage);
   const { theme, toggleTheme, isDark } = useTheme();
   const [currentPage, setCurrentPage] = useState<Page>('main');
   const [connectionStatus, setConnectionStatus] = useState<
@@ -678,6 +680,7 @@ export const PopupApp: React.FC = () => {
           <option value="sidepanel">{translate('uiSidePanel')}</option>
         </select>
       </div>
+      <LanguageSetting language={uiLanguage} />
       <div className="border-t py-2" style={{ borderColor: 'var(--border)' }}>
         <span className="text-[12px]" style={{ color: 'var(--text-primary)' }}>
           {translate('uiComponents')}

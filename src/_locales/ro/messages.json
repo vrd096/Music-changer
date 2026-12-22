@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "ro"
   },
+  "uiLanguageLabel": {
+    "message": "Limbă"
+  },
+  "uiLanguageAuto": {
+    "message": "Limba browserului"
+  },
+  "uiLanguageSaveError": {
+    "message": "Limba aleasă nu a putut fi salvată."
+  },
   "uiOn": {
     "message": "PORNIT"
   },

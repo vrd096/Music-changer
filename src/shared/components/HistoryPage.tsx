@@ -36,7 +36,7 @@ const MediaItemComponent: React.FC<{
   onDelete: (id: string) => void;
   onClick: (media: MediaItem) => void;
 }> = ({ media, allowEdit, onDelete, onClick }) => {
-  const formattedDate = new Date(media.timestamp).toLocaleDateString(undefined, {
+  const formattedDate = new Date(media.timestamp).toLocaleDateString(translate('uiLanguage'), {
     month: 'short',
     day: 'numeric',
     hour: '2-digit',
@@ -261,7 +261,7 @@ const PlaylistTab: React.FC<{
   }, []);
 
   const sortedPlaylists = [...playlists].sort((a, b) => {
-    if (sortOrder === 'name') return a.name.localeCompare(b.name);
+    if (sortOrder === 'name') return a.name.localeCompare(b.name, translate('uiLanguage'));
     const aMax = Math.max(...a.items.map((i) => i.timestamp), 0);
     const bMax = Math.max(...b.items.map((i) => i.timestamp), 0);
     return bMax - aMax;

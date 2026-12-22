@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "da"
   },
+  "uiLanguageLabel": {
+    "message": "Sprog"
+  },
+  "uiLanguageAuto": {
+    "message": "Browserens sprog"
+  },
+  "uiLanguageSaveError": {
+    "message": "Sprogvalget kunne ikke gemmes."
+  },
   "uiOn": {
     "message": "TIL"
   },

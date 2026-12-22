@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "bg"
   },
+  "uiLanguageLabel": {
+    "message": "Език"
+  },
+  "uiLanguageAuto": {
+    "message": "Език на браузъра"
+  },
+  "uiLanguageSaveError": {
+    "message": "Езикът не можа да бъде запазен."
+  },
   "uiOn": {
     "message": "ВКЛ."
   },

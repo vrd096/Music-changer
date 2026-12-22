@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "fi"
   },
+  "uiLanguageLabel": {
+    "message": "Kieli"
+  },
+  "uiLanguageAuto": {
+    "message": "Selaimen kieli"
+  },
+  "uiLanguageSaveError": {
+    "message": "Kielivalintaa ei voitu tallentaa."
+  },
   "uiOn": {
     "message": "PÄÄLLÄ"
   },

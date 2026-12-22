@@ -35,6 +35,15 @@
   "uiLanguage": {
     "message": "fr"
   },
+  "uiLanguageLabel": {
+    "message": "Langue"
+  },
+  "uiLanguageAuto": {
+    "message": "Langue du navigateur"
+  },
+  "uiLanguageSaveError": {
+    "message": "Impossible d’enregistrer la langue choisie."
+  },
   "uiOn": {
     "message": "ACT."
   },
