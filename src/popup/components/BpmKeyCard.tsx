@@ -25,6 +25,7 @@ function reasonText(reason: MetricsUnavailableReason | null | undefined): string
 }
 
 interface MetricCellProps {
+  tourTarget: 'bpm' | 'key';
   label: string;
   value: string | number | null;
   status: AnalysisStatus;
@@ -32,12 +33,13 @@ interface MetricCellProps {
   reason: MetricsUnavailableReason | null | undefined;
 }
 
-const MetricCell: React.FC<MetricCellProps> = ({ label, value, status, caption, reason }) => {
+const MetricCell: React.FC<MetricCellProps> = ({ tourTarget, label, value, status, caption, reason }) => {
   const showSpinner = status === 'analyzing' && value === null;
   const showValue = value !== null && status !== 'unavailable';
 
   return (
     <div
+      data-onboarding={tourTarget}
       className="flex-1 rounded-lg p-2 text-center"
       style={{ background: 'var(--bg-card)', border: '1px solid var(--border)' }}>
       <div
@@ -82,8 +84,16 @@ export const BpmKeyCard: React.FC<BpmKeyCardProps> = ({
   reason,
 }) => (
   <div className="flex gap-2">
-    <MetricCell label="BPM" value={bpm} status={bpmStatus} caption={translate('uiDetected')} reason={reason} />
     <MetricCell
+      tourTarget="bpm"
+      label="BPM"
+      value={bpm}
+      status={bpmStatus}
+      caption={translate('uiDetected')}
+      reason={reason}
+    />
+    <MetricCell
+      tourTarget="key"
       label={translate('uiKey')}
       value={keyCamelot}
       status={keyStatus}

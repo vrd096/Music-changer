@@ -25,6 +25,7 @@ import { hasSidePanel } from '../shared/helpers';
 import { useTheme } from '../shared/hooks/useTheme';
 import { HistoryPage } from '../shared/components/HistoryPage';
 import { LanguageSetting } from '../shared/components/LanguageSetting';
+import { Onboarding } from '../shared/components/Onboarding';
 import { TonalityCard } from './components/TonalityCard';
 import { SpeedCard } from './components/SpeedCard';
 import { EqCard } from './components/EqCard';
@@ -48,6 +49,7 @@ export const PopupApp: React.FC = () => {
   const uiLanguage = useSyncExternalStore(subscribeUiLanguage, getUiLanguage);
   const { theme, toggleTheme, isDark } = useTheme();
   const [currentPage, setCurrentPage] = useState<Page>('main');
+  const [replayTour, setReplayTour] = useState(0);
   const [connectionStatus, setConnectionStatus] = useState<
     'connecting' | 'connected' | 'disconnected' | 'no-permission'
   >('connecting');
@@ -248,6 +250,7 @@ export const PopupApp: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    let permissionCheck = 0;
     const handleMessage = (msg: ServiceWorkerMessage | any) => {
       console.log(
         '[Popup] onMessage:',
@@ -269,12 +272,16 @@ export const PopupApp: React.FC = () => {
         return;
       }
       if (msg.sender === 'service-worker' && msg.command === 'connect') {
-        if (msg.noPermissionContext) setConnectionStatus('no-permission');
-        else {
+        const check = ++permissionCheck;
+        if (msg.noPermissionContext) {
+          setPendingHostUrl(null);
+          setConnectionStatus('no-permission');
+        } else {
           const isNewTab = msg.tabId && activeTabIdRef.current !== msg.tabId;
-          setConnectionStatus('connected');
           if (msg.tabId) activeTabIdRef.current = msg.tabId;
           if (isNewTab) {
+            setPendingHostUrl(null);
+            setConnectionStatus('connecting');
             console.log('[Popup] New tab — reset tonality to 0, tabId=', msg.tabId);
             setMetrics({ ...EMPTY_METRICS, tabId: msg.tabId ?? null });
             setSpeed(1);
@@ -306,15 +313,17 @@ export const PopupApp: React.FC = () => {
                 !url.includes('vk.com') &&
                 !url.includes('vkvideo.ru'),
             );
-            (async () => {
+            void (async () => {
               const urlObj = new URL(url);
               const pattern = `${urlObj.protocol}//${urlObj.hostname}/*`;
-              const hasPerms = await chrome.permissions.contains({ origins: [pattern] });
-              if (!hasPerms) {
-                setPendingHostUrl(url);
-                setConnectionStatus('no-permission');
-              }
-            })();
+              const hasPerms = await chrome.permissions.contains({ origins: [pattern] }).catch(() => false);
+              if (check !== permissionCheck) return;
+              setPendingHostUrl(hasPerms ? null : url);
+              setConnectionStatus(hasPerms ? 'connected' : 'no-permission');
+            })().catch(console.error);
+          } else {
+            setPendingHostUrl(null);
+            setConnectionStatus('connected');
           }
           chrome.storage.local.get(
             [
@@ -357,6 +366,7 @@ export const PopupApp: React.FC = () => {
       chrome.runtime.sendMessage({ sender: 'popup', command: 'ping' }).catch(() => {});
     }, 20000);
     return () => {
+      permissionCheck++;
       chrome.runtime.onMessage.removeListener(handleMessage);
       clearInterval(keepalive);
     };
@@ -501,6 +511,7 @@ export const PopupApp: React.FC = () => {
       </div>
       <div className="flex items-center gap-1">
         <button
+          data-onboarding="power"
           onClick={togglePower}
           className="w-7 h-7 rounded-full border-0 bg-transparent cursor-pointer flex items-center justify-center font-semibold"
           style={{
@@ -514,11 +525,13 @@ export const PopupApp: React.FC = () => {
           onClick={() => setCurrentPage((page) => (page === 'settings' ? 'main' : 'settings'))}
           className="w-7 h-7 rounded-full border-0 bg-transparent cursor-pointer flex items-center justify-center"
           style={{ color: 'var(--text-secondary)', fontSize: '15px' }}
+          data-onboarding="settings"
           title={translate('uiSettings')}>
           ⚙
         </button>
         <span style={{ fontSize: '12px' }}>{isDark ? '🌙' : '☀️'}</span>
         <div
+          data-onboarding="theme"
           onClick={toggleTheme}
           className="relative cursor-pointer rounded-full"
           style={{
@@ -716,6 +729,20 @@ export const PopupApp: React.FC = () => {
           </div>
         ))}
       </div>
+      <button
+        type="button"
+        className="w-full cursor-pointer rounded-lg border px-3 py-2 text-start text-[12px]"
+        style={{
+          background: 'var(--bg-card)',
+          borderColor: 'var(--border)',
+          color: 'var(--text-primary)',
+        }}
+        onClick={() => {
+          setCurrentPage('main');
+          setReplayTour((count) => count + 1);
+        }}>
+        {translate('onboardingShow')}
+      </button>
     </div>
   );
 
@@ -737,6 +764,11 @@ export const PopupApp: React.FC = () => {
         </div>
       )}
       {currentPage === 'settings' && renderSettings()}
+      <Onboarding
+        mainVisible={currentPage === 'main'}
+        controlsReady={!pendingHostUrl && connectionStatus === 'connected'}
+        replayRequest={replayTour}
+      />
     </div>
   );
 };

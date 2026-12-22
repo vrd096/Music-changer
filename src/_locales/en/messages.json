@@ -200,5 +200,44 @@
   },
   "eqPresetlounge": {
     "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Show guided tour"
+  },
+  "onboardingSkip": {
+    "message": "Skip"
+  },
+  "onboardingNext": {
+    "message": "Next"
+  },
+  "onboardingDone": {
+    "message": "Done"
+  },
+  "onboardingDialog": {
+    "message": "Quick tour"
+  },
+  "onboardingPower": {
+    "message": "Pause audio processing for this tab, or turn it back on when you need the controls again."
+  },
+  "onboardingSettings": {
+    "message": "Choose a language, switch between the popup and side panel, or decide which controls to show."
+  },
+  "onboardingTheme": {
+    "message": "Switch between light and dark whenever you like."
+  },
+  "onboardingPitch": {
+    "message": "Raise or lower the pitch in semitones to match your voice or instrument."
+  },
+  "onboardingSpeed": {
+    "message": "Slow down or speed up track playback to suit your needs."
+  },
+  "onboardingEq": {
+    "message": "Shape the sound by adjusting lows, mids, and highs. Try a preset or fine-tune each band."
+  },
+  "onboardingBpm": {
+    "message": "Estimated tempo in beats per minute."
+  },
+  "onboardingKey": {
+    "message": "KEY shows the estimated musical key as a Camelot code. Use it to compare tracks before mixing."
   }
 }

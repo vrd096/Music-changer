@@ -200,5 +200,44 @@
   },
   "eqPresetlounge": {
     "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Zobrazit průvodce"
+  },
+  "onboardingSkip": {
+    "message": "Přeskočit"
+  },
+  "onboardingNext": {
+    "message": "Další"
+  },
+  "onboardingDone": {
+    "message": "Hotovo"
+  },
+  "onboardingDialog": {
+    "message": "Rychlý průvodce"
+  },
+  "onboardingPower": {
+    "message": "Pozastavte zpracování zvuku na této kartě a znovu ho zapněte, až budete potřebovat ovládací prvky."
+  },
+  "onboardingSettings": {
+    "message": "Vyberte jazyk, přepněte mezi vyskakovacím oknem a postranním panelem nebo zvolte zobrazené ovládací prvky."
+  },
+  "onboardingTheme": {
+    "message": "Přepínejte mezi světlým a tmavým motivem."
+  },
+  "onboardingPitch": {
+    "message": "Měňte výšku tónu po půltónech, aby hudba ladila s vaším hlasem nebo nástrojem."
+  },
+  "onboardingSpeed": {
+    "message": "Zpomalte nebo zrychlete přehrávání skladby podle potřeby."
+  },
+  "onboardingEq": {
+    "message": "Upravte basy, středy a výšky. Vyzkoušejte předvolbu nebo dolaďte každé pásmo zvlášť."
+  },
+  "onboardingBpm": {
+    "message": "Přibližné tempo v úderech za minutu."
+  },
+  "onboardingKey": {
+    "message": "KEY ukazuje odhadovanou tóninu pomocí kódu Camelot. Před mixováním tak můžete skladby porovnat."
   }
 }

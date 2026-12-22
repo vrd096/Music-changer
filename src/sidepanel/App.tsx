@@ -19,6 +19,7 @@ import { hasSidePanel } from '../shared/helpers';
 import { useTheme } from '../shared/hooks/useTheme';
 import { HistoryPage } from '../shared/components/HistoryPage';
 import { LanguageSetting } from '../shared/components/LanguageSetting';
+import { Onboarding } from '../shared/components/Onboarding';
 import { TonalityCard } from '../popup/components/TonalityCard';
 import { SpeedCard } from '../popup/components/SpeedCard';
 import { EqCard } from '../popup/components/EqCard';
@@ -42,6 +43,7 @@ export const SidePanelApp: React.FC = () => {
   const uiLanguage = useSyncExternalStore(subscribeUiLanguage, getUiLanguage);
   const { theme, toggleTheme, isDark } = useTheme();
   const [currentPage, setCurrentPage] = useState<Page>('main');
+  const [replayTour, setReplayTour] = useState(0);
   const [connectionStatus, setConnectionStatus] = useState<
     'connecting' | 'connected' | 'disconnected' | 'no-permission'
   >('connecting');
@@ -232,6 +234,7 @@ export const SidePanelApp: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    let permissionCheck = 0;
     const handleMessage = (msg: ServiceWorkerMessage | any) => {
       if (msg.type === 'METRICS_UPDATE') {
         if (
@@ -246,12 +249,16 @@ export const SidePanelApp: React.FC = () => {
         return;
       }
       if (msg.sender === 'service-worker' && msg.command === 'connect') {
-        if (msg.noPermissionContext) setConnectionStatus('no-permission');
-        else {
+        const check = ++permissionCheck;
+        if (msg.noPermissionContext) {
+          setPendingHostUrl(null);
+          setConnectionStatus('no-permission');
+        } else {
           const isNewTab = msg.tabId && activeTabIdRef.current !== msg.tabId;
-          setConnectionStatus('connected');
           if (msg.tabId) activeTabIdRef.current = msg.tabId;
           if (isNewTab) {
+            setPendingHostUrl(null);
+            setConnectionStatus('connecting');
             console.log('[SidePanel] New tab — reset tonality to 0, tabId=', msg.tabId);
             setMetrics({ ...EMPTY_METRICS, tabId: msg.tabId ?? null });
             setSpeed(1);
@@ -283,15 +290,17 @@ export const SidePanelApp: React.FC = () => {
                 !url.includes('vk.com') &&
                 !url.includes('vkvideo.ru'),
             );
-            (async () => {
+            void (async () => {
               const urlObj = new URL(url);
               const pattern = `${urlObj.protocol}//${urlObj.hostname}/*`;
-              const hasPerms = await chrome.permissions.contains({ origins: [pattern] });
-              if (!hasPerms) {
-                setPendingHostUrl(url);
-                setConnectionStatus('no-permission');
-              }
-            })();
+              const hasPerms = await chrome.permissions.contains({ origins: [pattern] }).catch(() => false);
+              if (check !== permissionCheck) return;
+              setPendingHostUrl(hasPerms ? null : url);
+              setConnectionStatus(hasPerms ? 'connected' : 'no-permission');
+            })().catch(console.error);
+          } else {
+            setPendingHostUrl(null);
+            setConnectionStatus('connected');
           }
           chrome.storage.local.get(
             [
@@ -334,6 +343,7 @@ export const SidePanelApp: React.FC = () => {
       chrome.runtime.sendMessage({ sender: 'sidepanel', command: 'ping' }).catch(() => {});
     }, 20000);
     return () => {
+      permissionCheck++;
       chrome.runtime.onMessage.removeListener(handleMessage);
       clearInterval(keepalive);
     };
@@ -489,6 +499,7 @@ export const SidePanelApp: React.FC = () => {
         <button
           className={tbBtn + ' text-[11px] font-semibold'}
           style={{ color: powerOn ? 'var(--accent-secondary)' : 'var(--text-muted)' }}
+          data-onboarding="power"
           onClick={togglePower}
           title={powerOn ? translate('uiDisableProcessing') : translate('uiEnableProcessing')}>
           {translate(powerOn ? 'uiOn' : 'uiOff')}
@@ -497,11 +508,13 @@ export const SidePanelApp: React.FC = () => {
           className={tbBtn + ' text-[15px]'}
           style={{ color: 'var(--text-secondary)' }}
           onClick={() => setCurrentPage((page) => (page === 'settings' ? 'main' : 'settings'))}
+          data-onboarding="settings"
           title={translate('uiSettings')}>
           ⚙
         </button>
         <span style={{ fontSize: '11px' }}>{isDark ? '🌙' : '☀️'}</span>
         <div
+          data-onboarding="theme"
           onClick={toggleTheme}
           className="relative cursor-pointer rounded-full flex-shrink-0"
           style={{
@@ -694,6 +707,20 @@ export const SidePanelApp: React.FC = () => {
           </div>
         ))}
       </div>
+      <button
+        type="button"
+        className="w-full cursor-pointer rounded-lg border px-3 py-2 text-start text-[12px]"
+        style={{
+          background: 'var(--bg-card)',
+          borderColor: 'var(--border)',
+          color: 'var(--text-primary)',
+        }}
+        onClick={() => {
+          setCurrentPage('main');
+          setReplayTour((count) => count + 1);
+        }}>
+        {translate('onboardingShow')}
+      </button>
     </div>
   );
 
@@ -715,6 +742,11 @@ export const SidePanelApp: React.FC = () => {
         </div>
       )}
       {currentPage === 'settings' && renderSettings()}
+      <Onboarding
+        mainVisible={currentPage === 'main'}
+        controlsReady={!pendingHostUrl && connectionStatus === 'connected'}
+        replayRequest={replayTour}
+      />
     </div>
   );
 };

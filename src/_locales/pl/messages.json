@@ -200,5 +200,44 @@
   },
   "eqPresetlounge": {
     "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Pokaż przewodnik"
+  },
+  "onboardingSkip": {
+    "message": "Pomiń"
+  },
+  "onboardingNext": {
+    "message": "Dalej"
+  },
+  "onboardingDone": {
+    "message": "Gotowe"
+  },
+  "onboardingDialog": {
+    "message": "Krótki przewodnik"
+  },
+  "onboardingPower": {
+    "message": "Wstrzymaj przetwarzanie dźwięku na tej karcie lub włącz je ponownie, gdy potrzebujesz regulatorów."
+  },
+  "onboardingSettings": {
+    "message": "Wybierz język, przełącz widok między oknem wyskakującym a panelem bocznym lub zdecyduj, które regulatory wyświetlać."
+  },
+  "onboardingTheme": {
+    "message": "Przełączaj się między jasnym i ciemnym motywem."
+  },
+  "onboardingPitch": {
+    "message": "Zmieniaj wysokość dźwięku o półtony, by dopasować ją do swojego głosu lub instrumentu."
+  },
+  "onboardingSpeed": {
+    "message": "Zwolnij lub przyspiesz odtwarzanie utworu według potrzeb."
+  },
+  "onboardingEq": {
+    "message": "Reguluj niskie, średnie i wysokie tony. Wypróbuj gotowe ustawienie lub dostrój każde pasmo osobno."
+  },
+  "onboardingBpm": {
+    "message": "Szacunkowe tempo w uderzeniach na minutę."
+  },
+  "onboardingKey": {
+    "message": "KEY pokazuje szacowaną tonację w zapisie Camelot. Użyj jej, aby porównać utwory przed miksowaniem."
   }
 }

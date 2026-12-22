@@ -200,5 +200,44 @@
   },
   "eqPresetlounge": {
     "message": "休闲 / Chill"
+  },
+  "onboardingShow": {
+    "message": "显示功能导览"
+  },
+  "onboardingSkip": {
+    "message": "跳过"
+  },
+  "onboardingNext": {
+    "message": "下一步"
+  },
+  "onboardingDone": {
+    "message": "完成"
+  },
+  "onboardingDialog": {
+    "message": "快速导览"
+  },
+  "onboardingPower": {
+    "message": "暂停处理此标签页的音频。需要调整声音时，可以随时重新开启。"
+  },
+  "onboardingSettings": {
+    "message": "选择语言、切换弹出窗口和侧边栏，或设置要显示的控件。"
+  },
+  "onboardingTheme": {
+    "message": "随时切换浅色和深色主题。"
+  },
+  "onboardingPitch": {
+    "message": "按半音升高或降低音高，使音乐适合你的嗓音或乐器。"
+  },
+  "onboardingSpeed": {
+    "message": "按需要降低或提高曲目的播放速度。"
+  },
+  "onboardingEq": {
+    "message": "调节低频、中频和高频。可以先试用预设，也可以逐段微调。"
+  },
+  "onboardingBpm": {
+    "message": "以每分钟节拍数表示的估算速度。"
+  },
+  "onboardingKey": {
+    "message": "KEY 以 Camelot 编号显示估算的调性。可以在混音前用它比较曲目。"
   }
 }

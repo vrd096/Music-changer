@@ -200,5 +200,44 @@
   },
   "eqPresetlounge": {
     "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Einführung anzeigen"
+  },
+  "onboardingSkip": {
+    "message": "Überspringen"
+  },
+  "onboardingNext": {
+    "message": "Weiter"
+  },
+  "onboardingDone": {
+    "message": "Fertig"
+  },
+  "onboardingDialog": {
+    "message": "Kurze Einführung"
+  },
+  "onboardingPower": {
+    "message": "Pausiere die Klangbearbeitung in diesem Tab oder schalte sie bei Bedarf wieder ein."
+  },
+  "onboardingSettings": {
+    "message": "Wähle die Sprache, wechsle zwischen Pop-up und Seitenleiste oder blende einzelne Regler ein und aus."
+  },
+  "onboardingTheme": {
+    "message": "Wechsle jederzeit zwischen hellem und dunklem Design."
+  },
+  "onboardingPitch": {
+    "message": "Heb oder senk die Tonhöhe in Halbtonschritten passend zu deiner Stimme oder deinem Instrument."
+  },
+  "onboardingSpeed": {
+    "message": "Spiele den Track je nach Bedarf langsamer oder schneller ab."
+  },
+  "onboardingEq": {
+    "message": "Passe Tiefen, Mitten und Höhen an. Probiere eine Voreinstellung aus oder ändere jedes Band einzeln."
+  },
+  "onboardingBpm": {
+    "message": "Geschätztes Tempo in Schlägen pro Minute."
+  },
+  "onboardingKey": {
+    "message": "KEY zeigt die geschätzte Tonart als Camelot-Code. Vergleiche damit Tracks vor dem Mixen."
   }
 }

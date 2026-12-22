@@ -200,5 +200,44 @@
   },
   "eqPresetlounge": {
     "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Vis omvisning"
+  },
+  "onboardingSkip": {
+    "message": "Hopp over"
+  },
+  "onboardingNext": {
+    "message": "Neste"
+  },
+  "onboardingDone": {
+    "message": "Ferdig"
+  },
+  "onboardingDialog": {
+    "message": "Kort omvisning"
+  },
+  "onboardingPower": {
+    "message": "Sett lydbehandlingen på pause for denne fanen, og slå den på igjen når du trenger kontrollene."
+  },
+  "onboardingSettings": {
+    "message": "Velg språk, bytt mellom popupvinduet og sidepanelet, eller velg hvilke kontroller som skal vises."
+  },
+  "onboardingTheme": {
+    "message": "Bytt mellom lyst og mørkt tema når du vil."
+  },
+  "onboardingPitch": {
+    "message": "Hev eller senk tonehøyden i halvtoner for å tilpasse den til stemmen din eller instrumentet ditt."
+  },
+  "onboardingSpeed": {
+    "message": "Senk eller øk avspillingshastigheten etter behov."
+  },
+  "onboardingEq": {
+    "message": "Juster bass, mellomtone og diskant. Prøv en forhåndsinnstilling eller finjuster hvert bånd."
+  },
+  "onboardingBpm": {
+    "message": "Anslått tempo i slag per minutt."
+  },
+  "onboardingKey": {
+    "message": "KEY viser anslått toneart som en Camelot-kode. Bruk den til å sammenligne spor før miksing."
   }
 }

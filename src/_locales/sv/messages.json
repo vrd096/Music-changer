@@ -200,5 +200,44 @@
   },
   "eqPresetlounge": {
     "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Visa rundtur"
+  },
+  "onboardingSkip": {
+    "message": "Hoppa över"
+  },
+  "onboardingNext": {
+    "message": "Nästa"
+  },
+  "onboardingDone": {
+    "message": "Klar"
+  },
+  "onboardingDialog": {
+    "message": "Snabb rundtur"
+  },
+  "onboardingPower": {
+    "message": "Pausa ljudbehandlingen för fliken och slå på den igen när du behöver reglagen."
+  },
+  "onboardingSettings": {
+    "message": "Välj språk, växla mellan popupfönstret och sidopanelen eller bestäm vilka reglage som ska visas."
+  },
+  "onboardingTheme": {
+    "message": "Växla mellan ljust och mörkt tema när du vill."
+  },
+  "onboardingPitch": {
+    "message": "Höj eller sänk tonhöjden i halvtoner så att den passar din röst eller ditt instrument."
+  },
+  "onboardingSpeed": {
+    "message": "Sänk eller höj låtens uppspelningshastighet efter behov."
+  },
+  "onboardingEq": {
+    "message": "Justera bas, mellanregister och diskant. Prova en förinställning eller finjustera varje band."
+  },
+  "onboardingBpm": {
+    "message": "Uppskattat tempo i slag per minut."
+  },
+  "onboardingKey": {
+    "message": "KEY visar den uppskattade tonarten som en Camelot-kod. Använd den för att jämföra låtar inför en mix."
   }
 }

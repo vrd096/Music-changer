@@ -200,5 +200,44 @@
   },
   "eqPresetlounge": {
     "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Näytä opastus"
+  },
+  "onboardingSkip": {
+    "message": "Ohita"
+  },
+  "onboardingNext": {
+    "message": "Seuraava"
+  },
+  "onboardingDone": {
+    "message": "Valmis"
+  },
+  "onboardingDialog": {
+    "message": "Pikaopastus"
+  },
+  "onboardingPower": {
+    "message": "Keskeytä välilehden äänenkäsittely ja ota se taas käyttöön, kun tarvitset säätimiä."
+  },
+  "onboardingSettings": {
+    "message": "Valitse kieli ja näkyvät säätimet tai vaihda ponnahdusikkunan ja sivupaneelin välillä."
+  },
+  "onboardingTheme": {
+    "message": "Vaihda vaalean ja tumman teeman välillä."
+  },
+  "onboardingPitch": {
+    "message": "Nosta tai laske sävelkorkeutta puolisävelaskelittain äänellesi tai soittimellesi sopivaksi."
+  },
+  "onboardingSpeed": {
+    "message": "Hidasta tai nopeuta kappaleen toistoa tarpeen mukaan."
+  },
+  "onboardingEq": {
+    "message": "Säädä matalia, keski- ja korkeita taajuuksia. Kokeile esiasetusta tai säädä jokaista kaistaa erikseen."
+  },
+  "onboardingBpm": {
+    "message": "Arvioitu tempo iskuina minuutissa."
+  },
+  "onboardingKey": {
+    "message": "KEY näyttää arvioidun sävellajin Camelot-koodina. Sen avulla voit verrata kappaleita ennen miksausta."
   }
 }

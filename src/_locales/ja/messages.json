@@ -200,5 +200,44 @@
   },
   "eqPresetlounge": {
     "message": "ラウンジ / チル"
+  },
+  "onboardingShow": {
+    "message": "使い方ガイドを表示"
+  },
+  "onboardingSkip": {
+    "message": "スキップ"
+  },
+  "onboardingNext": {
+    "message": "次へ"
+  },
+  "onboardingDone": {
+    "message": "完了"
+  },
+  "onboardingDialog": {
+    "message": "クイックガイド"
+  },
+  "onboardingPower": {
+    "message": "このタブの音声処理を一時停止できます。調整したくなったら、もう一度オンにしてください。"
+  },
+  "onboardingSettings": {
+    "message": "言語を選んだり、ポップアップとサイドパネルを切り替えたり、表示する項目を選んだりできます。"
+  },
+  "onboardingTheme": {
+    "message": "ライトテーマとダークテーマをいつでも切り替えられます。"
+  },
+  "onboardingPitch": {
+    "message": "ピッチを半音単位で上げ下げし、声域や楽器に合わせられます。"
+  },
+  "onboardingSpeed": {
+    "message": "用途に合わせて曲の再生速度を遅くしたり速くしたりできます。"
+  },
+  "onboardingEq": {
+    "message": "低音・中音・高音のバランスを調整します。プリセットを試したり、帯域ごとに細かく調整したりできます。"
+  },
+  "onboardingBpm": {
+    "message": "1 分あたりの拍数で示した推定テンポです。"
+  },
+  "onboardingKey": {
+    "message": "KEY には推定された調が Camelot コードで表示されます。ミックス前に曲を比較する際の目安にできます。"
   }
 }

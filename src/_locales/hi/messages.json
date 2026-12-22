@@ -200,5 +200,44 @@
   },
   "eqPresetlounge": {
     "message": "लाउंज / चिल"
+  },
+  "onboardingShow": {
+    "message": "परिचय दिखाएँ"
+  },
+  "onboardingSkip": {
+    "message": "छोड़ें"
+  },
+  "onboardingNext": {
+    "message": "आगे"
+  },
+  "onboardingDone": {
+    "message": "हो गया"
+  },
+  "onboardingDialog": {
+    "message": "संक्षिप्त परिचय"
+  },
+  "onboardingPower": {
+    "message": "इस टैब में ऑडियो प्रोसेसिंग रोकें। कंट्रोल की ज़रूरत होने पर इसे फिर चालू करें।"
+  },
+  "onboardingSettings": {
+    "message": "भाषा चुनें, पॉपअप और साइड पैनल के बीच बदलें या तय करें कि कौन से कंट्रोल दिखें।"
+  },
+  "onboardingTheme": {
+    "message": "जब चाहें, हल्की और गहरी थीम के बीच बदलें।"
+  },
+  "onboardingPitch": {
+    "message": "स्वर की ऊँचाई आधे सुर के चरणों में बढ़ाएँ या घटाएँ, ताकि वह आपकी आवाज़ या वाद्ययंत्र से मेल खाए।"
+  },
+  "onboardingSpeed": {
+    "message": "अपनी ज़रूरत के अनुसार ट्रैक की प्लेबैक गति घटाएँ या बढ़ाएँ।"
+  },
+  "onboardingEq": {
+    "message": "कम, मध्यम और ऊँची आवृत्तियाँ समायोजित करें। कोई प्रीसेट आज़माएँ या हर बैंड को अलग से सेट करें।"
+  },
+  "onboardingBpm": {
+    "message": "प्रति मिनट बीट में अनुमानित गति।"
+  },
+  "onboardingKey": {
+    "message": "KEY अनुमानित संगीत स्केल को Camelot कोड में दिखाता है। मिक्स करने से पहले इससे ट्रैक की तुलना करें।"
   }
 }

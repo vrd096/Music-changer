@@ -200,5 +200,44 @@
   },
   "eqPresetlounge": {
     "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Mostrar tutorial"
+  },
+  "onboardingSkip": {
+    "message": "Pular"
+  },
+  "onboardingNext": {
+    "message": "Avançar"
+  },
+  "onboardingDone": {
+    "message": "Concluir"
+  },
+  "onboardingDialog": {
+    "message": "Tutorial rápido"
+  },
+  "onboardingPower": {
+    "message": "Pause o processamento de áudio nesta aba e reative quando precisar dos controles."
+  },
+  "onboardingSettings": {
+    "message": "Escolha o idioma, alterne entre a janela pop-up e o painel lateral ou selecione os controles que deseja exibir."
+  },
+  "onboardingTheme": {
+    "message": "Alterne entre os temas claro e escuro quando quiser."
+  },
+  "onboardingPitch": {
+    "message": "Suba ou desça o tom em semitons para combinar com sua voz ou instrumento."
+  },
+  "onboardingSpeed": {
+    "message": "Desacelere ou acelere a reprodução da faixa conforme precisar."
+  },
+  "onboardingEq": {
+    "message": "Ajuste os graves, médios e agudos. Experimente um ajuste predefinido ou regule cada banda."
+  },
+  "onboardingBpm": {
+    "message": "Tempo estimado em batidas por minuto."
+  },
+  "onboardingKey": {
+    "message": "KEY mostra a tonalidade estimada em código Camelot. Use o código para comparar faixas antes de mixar."
   }
 }

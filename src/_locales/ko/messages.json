@@ -200,5 +200,44 @@
   },
   "eqPresetlounge": {
     "message": "라운지 / 칠"
+  },
+  "onboardingShow": {
+    "message": "사용 안내 보기"
+  },
+  "onboardingSkip": {
+    "message": "건너뛰기"
+  },
+  "onboardingNext": {
+    "message": "다음"
+  },
+  "onboardingDone": {
+    "message": "완료"
+  },
+  "onboardingDialog": {
+    "message": "빠른 안내"
+  },
+  "onboardingPower": {
+    "message": "이 탭의 오디오 처리를 잠시 멈춥니다. 조절 기능이 필요할 때 다시 켤 수 있습니다."
+  },
+  "onboardingSettings": {
+    "message": "언어를 선택하거나 팝업과 사이드 패널을 전환하고, 표시할 조절 항목을 고를 수 있습니다."
+  },
+  "onboardingTheme": {
+    "message": "원할 때 언제든 밝은 테마와 어두운 테마를 전환할 수 있습니다."
+  },
+  "onboardingPitch": {
+    "message": "음높이를 반음 단위로 올리거나 내려 목소리나 악기에 맞출 수 있습니다."
+  },
+  "onboardingSpeed": {
+    "message": "필요에 따라 곡의 재생 속도를 늦추거나 높이세요."
+  },
+  "onboardingEq": {
+    "message": "저음, 중음, 고음을 조절합니다. 프리셋을 사용하거나 각 대역을 세밀하게 조절해 보세요."
+  },
+  "onboardingBpm": {
+    "message": "분당 박자 수로 표시한 추정 템포입니다."
+  },
+  "onboardingKey": {
+    "message": "KEY는 추정 조성을 Camelot 코드로 보여 줍니다. 믹싱할 곡을 비교할 때 참고하세요."
   }
 }

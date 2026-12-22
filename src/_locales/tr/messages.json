@@ -200,5 +200,44 @@
   },
   "eqPresetlounge": {
     "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Tanıtımı göster"
+  },
+  "onboardingSkip": {
+    "message": "Atla"
+  },
+  "onboardingNext": {
+    "message": "İleri"
+  },
+  "onboardingDone": {
+    "message": "Bitti"
+  },
+  "onboardingDialog": {
+    "message": "Kısa tanıtım"
+  },
+  "onboardingPower": {
+    "message": "Bu sekmede ses işlemeyi duraklatın. Denetimlere yeniden ihtiyaç duyduğunuzda işlemeyi açabilirsiniz."
+  },
+  "onboardingSettings": {
+    "message": "Dil seçin, açılır pencere ile yan panel arasında geçiş yapın veya gösterilecek denetimleri belirleyin."
+  },
+  "onboardingTheme": {
+    "message": "Dilediğiniz zaman açık ve koyu tema arasında geçiş yapın."
+  },
+  "onboardingPitch": {
+    "message": "Ses perdesini yarım tonlarla yükseltin veya alçaltın ve sesinize ya da çalgınıza uyarlayın."
+  },
+  "onboardingSpeed": {
+    "message": "Parçanın oynatma hızını ihtiyacınıza göre azaltın veya artırın."
+  },
+  "onboardingEq": {
+    "message": "Pes, orta ve tiz frekansları ayarlayın. Bir hazır ayar seçin veya her bandı ayrı ayrı ayarlayın."
+  },
+  "onboardingBpm": {
+    "message": "Dakikadaki vuruş sayısı cinsinden tahmini tempo."
+  },
+  "onboardingKey": {
+    "message": "KEY, tahmini tonaliteyi Camelot koduyla gösterir. Miks yapmadan önce parçaları karşılaştırmak için kullanın."
   }
 }

@@ -95,6 +95,7 @@ export const SpeedCard: React.FC<SpeedCardProps> = ({
 
   return (
     <div
+      data-onboarding="speed"
       className="rounded-lg p-3 mb-2.5"
       style={{ background: 'var(--bg-card)', border: '1px solid var(--border)' }}>
       <div className="flex justify-between items-center mb-2">

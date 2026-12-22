@@ -200,5 +200,44 @@
   },
   "eqPresetlounge": {
     "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Afișează ghidul"
+  },
+  "onboardingSkip": {
+    "message": "Omite"
+  },
+  "onboardingNext": {
+    "message": "Înainte"
+  },
+  "onboardingDone": {
+    "message": "Gata"
+  },
+  "onboardingDialog": {
+    "message": "Ghid rapid"
+  },
+  "onboardingPower": {
+    "message": "Pune pe pauză procesarea audio pentru această filă și pornește-o din nou când ai nevoie de comenzi."
+  },
+  "onboardingSettings": {
+    "message": "Alege limba și comenzile afișate sau comută între fereastra pop-up și panoul lateral."
+  },
+  "onboardingTheme": {
+    "message": "Comută între tema luminoasă și cea întunecată."
+  },
+  "onboardingPitch": {
+    "message": "Ridică sau coboară înălțimea sunetului în semitonuri pentru a-l potrivi cu vocea sau instrumentul tău."
+  },
+  "onboardingSpeed": {
+    "message": "Încetinește sau accelerează redarea piesei după nevoie."
+  },
+  "onboardingEq": {
+    "message": "Ajustează frecvențele joase, medii și înalte. Încearcă o presetare sau reglează fiecare bandă separat."
+  },
+  "onboardingBpm": {
+    "message": "Tempo estimat în bătăi pe minut."
+  },
+  "onboardingKey": {
+    "message": "KEY arată tonalitatea estimată sub formă de cod Camelot. Folosește-l pentru a compara piesele înainte de mixare."
   }
 }

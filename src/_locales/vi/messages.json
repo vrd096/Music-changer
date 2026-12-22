@@ -200,5 +200,44 @@
   },
   "eqPresetlounge": {
     "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Xem hướng dẫn"
+  },
+  "onboardingSkip": {
+    "message": "Bỏ qua"
+  },
+  "onboardingNext": {
+    "message": "Tiếp theo"
+  },
+  "onboardingDone": {
+    "message": "Xong"
+  },
+  "onboardingDialog": {
+    "message": "Hướng dẫn nhanh"
+  },
+  "onboardingPower": {
+    "message": "Tạm dừng xử lý âm thanh cho thẻ này. Bật lại khi bạn cần dùng các công cụ điều chỉnh."
+  },
+  "onboardingSettings": {
+    "message": "Chọn ngôn ngữ, chuyển giữa cửa sổ bật lên và bảng bên, hoặc chọn công cụ muốn hiển thị."
+  },
+  "onboardingTheme": {
+    "message": "Chuyển giữa giao diện sáng và tối bất cứ lúc nào."
+  },
+  "onboardingPitch": {
+    "message": "Tăng hoặc giảm cao độ theo từng bán cung để phù hợp với giọng hát hoặc nhạc cụ."
+  },
+  "onboardingSpeed": {
+    "message": "Giảm hoặc tăng tốc độ phát bản nhạc theo nhu cầu."
+  },
+  "onboardingEq": {
+    "message": "Điều chỉnh dải trầm, trung và cao. Thử một thiết lập có sẵn hoặc chỉnh từng dải."
+  },
+  "onboardingBpm": {
+    "message": "Nhịp độ ước tính tính bằng số phách mỗi phút."
+  },
+  "onboardingKey": {
+    "message": "KEY cho biết giọng ước tính theo mã Camelot. Dùng mã này để so sánh các bản nhạc trước khi phối."
   }
 }

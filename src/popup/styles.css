@@ -12,3 +12,7 @@ body {
   flex-direction: column;
   height: 100%;
 }
+
+body:has(.onboarding[open]) {
+  min-height: 340px;
+}

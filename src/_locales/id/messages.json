@@ -200,5 +200,44 @@
   },
   "eqPresetlounge": {
     "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Tampilkan panduan"
+  },
+  "onboardingSkip": {
+    "message": "Lewati"
+  },
+  "onboardingNext": {
+    "message": "Berikutnya"
+  },
+  "onboardingDone": {
+    "message": "Selesai"
+  },
+  "onboardingDialog": {
+    "message": "Panduan singkat"
+  },
+  "onboardingPower": {
+    "message": "Jeda pemrosesan audio di tab ini. Aktifkan kembali saat Anda membutuhkan kontrolnya."
+  },
+  "onboardingSettings": {
+    "message": "Pilih bahasa, beralih antara jendela pop-up dan panel samping, atau tentukan kontrol yang ingin ditampilkan."
+  },
+  "onboardingTheme": {
+    "message": "Beralih antara tema terang dan gelap kapan saja."
+  },
+  "onboardingPitch": {
+    "message": "Naikkan atau turunkan tinggi nada dalam langkah seminada agar sesuai dengan suara atau alat musik Anda."
+  },
+  "onboardingSpeed": {
+    "message": "Perlambat atau percepat pemutaran lagu sesuai kebutuhan."
+  },
+  "onboardingEq": {
+    "message": "Atur frekuensi rendah, menengah, dan tinggi. Coba preset atau sesuaikan tiap pita frekuensi."
+  },
+  "onboardingBpm": {
+    "message": "Perkiraan tempo dalam ketukan per menit."
+  },
+  "onboardingKey": {
+    "message": "KEY menampilkan perkiraan nada dasar dalam kode Camelot. Gunakan untuk membandingkan lagu sebelum mencampurnya."
   }
 }

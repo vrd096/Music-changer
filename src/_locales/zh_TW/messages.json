@@ -200,5 +200,44 @@
   },
   "eqPresetlounge": {
     "message": "休閒 / Chill"
+  },
+  "onboardingShow": {
+    "message": "顯示功能導覽"
+  },
+  "onboardingSkip": {
+    "message": "略過"
+  },
+  "onboardingNext": {
+    "message": "下一步"
+  },
+  "onboardingDone": {
+    "message": "完成"
+  },
+  "onboardingDialog": {
+    "message": "快速導覽"
+  },
+  "onboardingPower": {
+    "message": "暫停處理這個分頁的音訊。需要調整聲音時，可以隨時重新開啟。"
+  },
+  "onboardingSettings": {
+    "message": "選擇語言、切換彈出視窗和側邊面板，或設定要顯示的控制項。"
+  },
+  "onboardingTheme": {
+    "message": "隨時切換淺色或深色主題。"
+  },
+  "onboardingPitch": {
+    "message": "以半音為單位升高或降低音高，讓音樂配合你的嗓音或樂器。"
+  },
+  "onboardingSpeed": {
+    "message": "依需求放慢或加快曲目的播放速度。"
+  },
+  "onboardingEq": {
+    "message": "調整低頻、中頻和高頻。可以先試用預設，也可以個別微調各頻段。"
+  },
+  "onboardingBpm": {
+    "message": "以每分鐘節拍數表示的估計速度。"
+  },
+  "onboardingKey": {
+    "message": "KEY 以 Camelot 代碼顯示估算的調性。混音前可以用這個代碼比較曲目。"
   }
 }

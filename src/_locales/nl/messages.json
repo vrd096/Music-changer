@@ -200,5 +200,44 @@
   },
   "eqPresetlounge": {
     "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Rondleiding tonen"
+  },
+  "onboardingSkip": {
+    "message": "Overslaan"
+  },
+  "onboardingNext": {
+    "message": "Volgende"
+  },
+  "onboardingDone": {
+    "message": "Klaar"
+  },
+  "onboardingDialog": {
+    "message": "Korte rondleiding"
+  },
+  "onboardingPower": {
+    "message": "Pauzeer de audiobewerking voor dit tabblad en schakel die weer in als je de regelaars nodig hebt."
+  },
+  "onboardingSettings": {
+    "message": "Kies een taal, wissel tussen de pop-up en het zijpaneel of bepaal welke regelaars je ziet."
+  },
+  "onboardingTheme": {
+    "message": "Wissel wanneer je wilt tussen het lichte en donkere thema."
+  },
+  "onboardingPitch": {
+    "message": "Verhoog of verlaag de toonhoogte in halve tonen om die bij je stem of instrument te laten passen."
+  },
+  "onboardingSpeed": {
+    "message": "Vertraag of versnel het afspelen van het nummer naar wens."
+  },
+  "onboardingEq": {
+    "message": "Pas de lage, midden- en hoge tonen aan. Probeer een voorinstelling of regel elke band afzonderlijk af."
+  },
+  "onboardingBpm": {
+    "message": "Geschat tempo in slagen per minuut."
+  },
+  "onboardingKey": {
+    "message": "KEY toont de geschatte toonsoort als Camelot-code. Gebruik die om nummers te vergelijken voordat je ze mixt."
   }
 }

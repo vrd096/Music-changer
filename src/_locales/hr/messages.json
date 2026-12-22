@@ -200,5 +200,44 @@
   },
   "eqPresetlounge": {
     "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Prikaži vodič"
+  },
+  "onboardingSkip": {
+    "message": "Preskoči"
+  },
+  "onboardingNext": {
+    "message": "Dalje"
+  },
+  "onboardingDone": {
+    "message": "Gotovo"
+  },
+  "onboardingDialog": {
+    "message": "Brzi vodič"
+  },
+  "onboardingPower": {
+    "message": "Pauziraj obradu zvuka na ovoj kartici. Ponovno je uključi kad ti zatrebaju kontrole."
+  },
+  "onboardingSettings": {
+    "message": "Odaberi jezik, prebaci se između skočnog prozora i bočne ploče ili odaberi koje će se kontrole prikazivati."
+  },
+  "onboardingTheme": {
+    "message": "Prebacuj se između svijetle i tamne teme."
+  },
+  "onboardingPitch": {
+    "message": "Povisi ili snizi visinu tona po polutonovima kako bi je prilagodio glasu ili instrumentu."
+  },
+  "onboardingSpeed": {
+    "message": "Usporite ili ubrzajte reprodukciju pjesme prema potrebi."
+  },
+  "onboardingEq": {
+    "message": "Prilagodi niske, srednje i visoke frekvencije. Isprobaj gotovu postavku ili zasebno podesi svaki pojas."
+  },
+  "onboardingBpm": {
+    "message": "Približan tempo u otkucajima u minuti."
+  },
+  "onboardingKey": {
+    "message": "KEY prikazuje procijenjeni tonalitet Camelot kodom. Služi za usporedbu pjesama prije miksanja."
   }
 }
