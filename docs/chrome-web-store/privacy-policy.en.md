@@ -16,6 +16,8 @@ The extension can keep up to 200 warning and error entries in local extension st
 
 The extension does not send its diagnostic log to the publisher automatically. Chrome’s own synchronization service and the original media provider handle the requests described above. The publisher does not sell personal data or use it for advertising.
 
+The use of information received from Chrome APIs complies with the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/limited-use), including its Limited Use requirements.
+
 ## Your choices
 
 You can change extension permissions in Chrome. Chrome clears the extension’s stored local data when you uninstall it. If Chrome sync is enabled, manage synced browser data through your Chrome settings.

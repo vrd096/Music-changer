@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Music Pitch Changer handles audio, site access, and settings in Chrome.">
+  <title>Privacy Policy | Music Pitch Changer</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f0f3f9;
+      --surface: #fff;
+      --foreground: #172137;
+      --body: #38455d;
+      --line: #dce3ef;
+      --link: #274c9b;
+      --accent: linear-gradient(90deg, #6e40c9, #2975c9);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0d1117;
+        --surface: #161b26;
+        --foreground: #eef3ff;
+        --body: #c1ccdf;
+        --line: #303b50;
+        --link: #91beff;
+        --accent: linear-gradient(90deg, #ab83ff, #58a6ff);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font: 16px/1.65 "Segoe UI", system-ui, sans-serif;
+    }
+
+    .policy {
+      position: relative;
+      max-width: 760px;
+      margin: clamp(20px, 6vw, 64px) auto;
+      width: calc(100% - 32px);
+      padding: clamp(24px, 6vw, 60px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .policy::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: var(--accent);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 24px;
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .brand img { width: 30px; height: 30px; }
+
+    h1, h2 { line-height: 1.16; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(36px, 7vw, 60px);
+      letter-spacing: -.05em;
+    }
+
+    h2 {
+      margin: 0 0 11px;
+      font-size: clamp(21px, 4vw, 25px);
+      letter-spacing: -.025em;
+    }
+
+    p { margin: 0 0 14px; color: var(--body); }
+    p:last-child { margin-bottom: 0; }
+
+    section {
+      border-top: 1px solid var(--line);
+      margin-top: 28px;
+      padding-top: 24px;
+    }
+
+    a { color: var(--link); text-underline-offset: .15em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main class="policy">
+    <header>
+      <div class="brand">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAABiElEQVR4nO3SsUkEURhG0S3NFswMBEEDwcDEFmzBFuzF1NTU1NT0GcuMsyCs7r57DnzhDzOPu9sBAAAAAAAAwOm6eXgfW/vv7+PABBAngDgBxAkgTgBxAogTQJwA4gQQJ4A4AcQJIE4Ak7i9fhtb++lOAJMQQJwA4gQQJ4A4AcQJIE4AcQKIE0CcAOIEECeAOAHE/WUAV48fY2sH/VHWCSBOAHECiBNAnADiBBAngDgBxAkgTgBxAogTQJwAJnF3/jr2be1OAJMQQJwA4gQQJ4A4AcQJIE4AcQKIE0CcAOIEECeAOAHEzRzA5dPn2Novn2wuAogTQJwA4gQQJ4A4AcQJIE4AcQKIE0CcAOIEECeAOAEsXTyPsbX9r3pCBLAkAAEIQAACEIAABCAAAQhg7U4AkxDAkgAEIAABCEAAAhCAAARwOgHcn72Mra3dCGBJAAIQgAAEIAABCEAAAhDA2p0AjpAAvhOAAAQgAAEIQAACEIAABLB2I4AlAQjgNAMAAAAAAAAAjtAXWeCF46x416kAAAAASUVORK5CYII=" alt="" width="30" height="30">
+        <span>Music Pitch Changer</span>
+      </div>
+      <h1>Privacy policy</h1>
+      <p>Music Pitch Changer helps you change and analyse the sound playing in a Chrome tab. It changes pitch and playback speed, provides an equalizer, and estimates tempo and musical key. The extension works without a separate Music Pitch Changer account.</p>
+    </header>
+
+    <section>
+      <h2>Audio and website access</h2>
+      <p>The extension uses the address and title of the relevant tab, media addresses, and audio from supported web players to connect the controls and analyse playback. If a player needs tab capture, Chrome provides the selected tab’s audio stream to the extension. Audio is processed in Chrome. The extension does not save audio recordings or upload the stream to the publisher or to a remote analysis service.</p>
+      <p>Some players serve audio from a separate media server. When necessary to process playback, the extension downloads the media over HTTPS from the original site or its media provider. The provider handles these requests under its own privacy policy. Chrome asks for site access before the extension can connect to supported players. You can manage or revoke that access in Chrome’s extension settings.</p>
+    </section>
+
+    <section>
+      <h2>Settings and information stored in Chrome</h2>
+      <p>The extension stores audio preferences, display preferences, the selected language, onboarding completion, and recent analysis values in Chrome. The theme, window mode, and choice of visible controls use Chrome’s synchronization storage. Chrome may sync these settings across your signed-in browsers if extension data sync is enabled. Audio and diagnostics are kept outside the synchronization storage.</p>
+      <p>The extension can keep up to 200 warning and error entries in local extension storage. These entries may include a page address, tab identifier, and technical details relevant to an error. When a profile contains saved recent media or playlists, the extension can display and manage those entries. Profiles updated from earlier versions may retain a previously saved shared media configuration locally.</p>
+      <p>The extension does not send its diagnostic log to the publisher automatically. Chrome’s own synchronization service and the original media provider handle the requests described above. The publisher does not sell personal data or use it for advertising.</p>
+      <p>The use of information received from Chrome APIs complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy</a>, including its Limited Use requirements.</p>
+    </section>
+
+    <section>
+      <h2>Your choices</h2>
+      <p>You can change extension permissions in Chrome. Chrome clears the extension’s stored local data when you uninstall it. If Chrome sync is enabled, manage synced browser data through your Chrome settings.</p>
+      <p>For privacy questions, use the support contact listed on the Music Pitch Changer page in the Chrome Web Store.</p>
+    </section>
+  </main>
+</body>
+</html>

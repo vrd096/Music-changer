@@ -40,4 +40,4 @@
 
 ## Перед загрузкой ZIP
 
-Опубликовать [английский текст политики](privacy-policy.en.md) по публичному HTTPS-адресу, указать рабочий канал поддержки и внести ссылки в карточку. После сверки с итоговой сборкой добавить подтверждение соблюдения правил Limited Use для данных, полученных через API Chrome. [Правила Limited Use](https://developer.chrome.com/docs/webstore/program-policies/limited-use)
+Опубликовать [готовую страницу политики](../privacy/index.html) по публичному HTTPS-адресу, указать рабочий канал поддержки и внести ссылки в карточку. Страница автономна. Для публикации на GitHub Pages использовать источник, содержащий только публичную страницу. [Правила Limited Use](https://developer.chrome.com/docs/webstore/program-policies/limited-use) · [Настройка GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
