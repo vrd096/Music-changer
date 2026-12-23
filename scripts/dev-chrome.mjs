@@ -87,6 +87,8 @@ function prepareDevDist() {
   cpSync(DIST, DEV_DIST, { recursive: true });
   const manifestPath = join(DEV_DIST, 'manifest.json');
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  const sourceManifest = JSON.parse(readFileSync(join(ROOT, 'src', 'manifest.json'), 'utf8'));
+  manifest.key = sourceManifest.key;
   manifest.host_permissions = ['*://*/*'];
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
   return DEV_DIST;

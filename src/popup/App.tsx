@@ -2,7 +2,8 @@
 // Popup App — Music Pitch Changer
 // ============================================================
 
-import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useRef, useMemo, useSyncExternalStore } from 'react';
+import { getUiLanguage, subscribeUiLanguage, translate } from '../shared/i18n';
 import type {
   MediaState,
   ServiceWorkerMessage,
@@ -23,6 +24,9 @@ import {
 import { hasSidePanel } from '../shared/helpers';
 import { useTheme } from '../shared/hooks/useTheme';
 import { HistoryPage } from '../shared/components/HistoryPage';
+import { LanguageSetting } from '../shared/components/LanguageSetting';
+import { Onboarding } from '../shared/components/Onboarding';
+import { UnsupportedHttpNotice } from '../shared/components/UnsupportedHttpNotice';
 import { TonalityCard } from './components/TonalityCard';
 import { SpeedCard } from './components/SpeedCard';
 import { EqCard } from './components/EqCard';
@@ -43,10 +47,12 @@ const Logo: React.FC = () => (
 type Page = 'main' | 'history' | 'settings';
 
 export const PopupApp: React.FC = () => {
+  const uiLanguage = useSyncExternalStore(subscribeUiLanguage, getUiLanguage);
   const { theme, toggleTheme, isDark } = useTheme();
   const [currentPage, setCurrentPage] = useState<Page>('main');
+  const [replayTour, setReplayTour] = useState(0);
   const [connectionStatus, setConnectionStatus] = useState<
-    'connecting' | 'connected' | 'disconnected' | 'no-permission'
+    'connecting' | 'connected' | 'disconnected' | 'no-permission' | 'unsupported-http'
   >('connecting');
   const [pendingHostUrl, setPendingHostUrl] = useState<string | null>(null);
   const [powerOn, setPowerOn] = useState(true);
@@ -245,6 +251,7 @@ export const PopupApp: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    let permissionCheck = 0;
     const handleMessage = (msg: ServiceWorkerMessage | any) => {
       console.log(
         '[Popup] onMessage:',
@@ -266,12 +273,21 @@ export const PopupApp: React.FC = () => {
         return;
       }
       if (msg.sender === 'service-worker' && msg.command === 'connect') {
-        if (msg.noPermissionContext) setConnectionStatus('no-permission');
-        else {
+        const check = ++permissionCheck;
+        if (typeof msg.altUrl === 'string' && msg.altUrl.startsWith('http:')) {
+          setPendingHostUrl(null);
+          setConnectionStatus('unsupported-http');
+          return;
+        }
+        if (msg.noPermissionContext) {
+          setPendingHostUrl(null);
+          setConnectionStatus('no-permission');
+        } else {
           const isNewTab = msg.tabId && activeTabIdRef.current !== msg.tabId;
-          setConnectionStatus('connected');
           if (msg.tabId) activeTabIdRef.current = msg.tabId;
           if (isNewTab) {
+            setPendingHostUrl(null);
+            setConnectionStatus('connecting');
             console.log('[Popup] New tab — reset tonality to 0, tabId=', msg.tabId);
             setMetrics({ ...EMPTY_METRICS, tabId: msg.tabId ?? null });
             setSpeed(1);
@@ -303,15 +319,17 @@ export const PopupApp: React.FC = () => {
                 !url.includes('vk.com') &&
                 !url.includes('vkvideo.ru'),
             );
-            (async () => {
+            void (async () => {
               const urlObj = new URL(url);
               const pattern = `${urlObj.protocol}//${urlObj.hostname}/*`;
-              const hasPerms = await chrome.permissions.contains({ origins: [pattern] });
-              if (!hasPerms) {
-                setPendingHostUrl(url);
-                setConnectionStatus('no-permission');
-              }
-            })();
+              const hasPerms = await chrome.permissions.contains({ origins: [pattern] }).catch(() => false);
+              if (check !== permissionCheck) return;
+              setPendingHostUrl(hasPerms ? null : url);
+              setConnectionStatus(hasPerms ? 'connected' : 'no-permission');
+            })().catch(console.error);
+          } else {
+            setPendingHostUrl(null);
+            setConnectionStatus('connected');
           }
           chrome.storage.local.get(
             [
@@ -354,6 +372,7 @@ export const PopupApp: React.FC = () => {
       chrome.runtime.sendMessage({ sender: 'popup', command: 'ping' }).catch(() => {});
     }, 20000);
     return () => {
+      permissionCheck++;
       chrome.runtime.onMessage.removeListener(handleMessage);
       clearInterval(keepalive);
     };
@@ -498,24 +517,27 @@ export const PopupApp: React.FC = () => {
       </div>
       <div className="flex items-center gap-1">
         <button
+          data-onboarding="power"
           onClick={togglePower}
           className="w-7 h-7 rounded-full border-0 bg-transparent cursor-pointer flex items-center justify-center font-semibold"
           style={{
             color: powerOn ? 'var(--accent-secondary)' : 'var(--text-muted)',
             fontSize: '11px',
           }}
-          title={powerOn ? 'Выключить обработку' : 'Включить обработку'}>
-          {powerOn ? 'ON' : 'OFF'}
+          title={powerOn ? translate('uiDisableProcessing') : translate('uiEnableProcessing')}>
+          {translate(powerOn ? 'uiOn' : 'uiOff')}
         </button>
         <button
           onClick={() => setCurrentPage((page) => (page === 'settings' ? 'main' : 'settings'))}
           className="w-7 h-7 rounded-full border-0 bg-transparent cursor-pointer flex items-center justify-center"
           style={{ color: 'var(--text-secondary)', fontSize: '15px' }}
-          title="Настройки">
+          data-onboarding="settings"
+          title={translate('uiSettings')}>
           ⚙
         </button>
         <span style={{ fontSize: '12px' }}>{isDark ? '🌙' : '☀️'}</span>
         <div
+          data-onboarding="theme"
           onClick={toggleTheme}
           className="relative cursor-pointer rounded-full"
           style={{
@@ -539,19 +561,20 @@ export const PopupApp: React.FC = () => {
 
   const renderMain = () => (
     <div className="flex-1 px-3 py-2.5" style={{ overflowY: 'auto' }}>
+      {connectionStatus === 'unsupported-http' && <UnsupportedHttpNotice />}
       {pendingHostUrl && (
         <div
           className="flex flex-col items-center justify-center gap-3 py-10 text-center"
           style={{ color: 'var(--text-secondary)' }}>
-          <p style={{ fontSize: '14px' }}>Требуется доступ к сайту</p>
+          <p style={{ fontSize: '14px' }}>{translate('uiSiteAccessRequired')}</p>
           <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-            Разрешите расширению доступ к {new URL(pendingHostUrl).hostname}
+            {translate('uiAllowHost', new URL(pendingHostUrl).hostname)}
           </p>
           <button
             onClick={() => requestHostPermission(pendingHostUrl)}
             className="px-4 py-2 rounded-lg border-0 cursor-pointer font-medium text-white text-[12px]"
             style={{ background: 'var(--accent-primary)' }}>
-            Разрешить доступ
+            {translate('uiAllowAccess')}
           </button>
         </div>
       )}
@@ -562,7 +585,7 @@ export const PopupApp: React.FC = () => {
             style={{ borderColor: 'var(--border)', borderTopColor: 'var(--accent-secondary)' }}
           />
           <div className="text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-            Подключение...
+            {translate('uiConnecting')}
           </div>
         </div>
       )}
@@ -620,16 +643,16 @@ export const PopupApp: React.FC = () => {
         onClick={() => setCurrentPage('main')}
         className="flex items-center gap-1 mb-3 border-0 bg-transparent cursor-pointer"
         style={{ color: 'var(--accent-secondary)', fontSize: '11px' }}>
-        ← Назад
+        ← {translate('uiBack')}
       </button>
       <h3
         className="font-semibold tracking-wider mb-3"
         style={{ fontSize: '11px', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
-        Настройки
+        {translate('uiSettings')}
       </h3>
       <div className="flex justify-between items-center py-2">
         <span className="text-[12px]" style={{ color: 'var(--text-primary)' }}>
-          Тема
+          {translate('uiTheme')}
         </span>
         <div className="flex items-center gap-2">
           <span style={{ fontSize: '12px' }}>{isDark ? '🌙' : '☀️'}</span>
@@ -657,7 +680,7 @@ export const PopupApp: React.FC = () => {
         className="flex justify-between items-center py-2 border-t"
         style={{ borderColor: 'var(--border)' }}>
         <span className="text-[12px]" style={{ color: 'var(--text-primary)' }}>
-          Режим интерфейса
+          {translate('uiInterfaceMode')}
         </span>
         <select
           className="rounded px-2 py-1 text-[11px] border"
@@ -673,19 +696,20 @@ export const PopupApp: React.FC = () => {
             chrome.storage.sync.set({ uiMode: mode });
             if (mode === 'sidepanel') window.close();
           }}>
-          <option value="popup">Popup</option>
-          <option value="sidepanel">Side Panel</option>
+          <option value="popup">{translate('uiPopup')}</option>
+          <option value="sidepanel">{translate('uiSidePanel')}</option>
         </select>
       </div>
+      <LanguageSetting language={uiLanguage} />
       <div className="border-t py-2" style={{ borderColor: 'var(--border)' }}>
         <span className="text-[12px]" style={{ color: 'var(--text-primary)' }}>
-          Компоненты
+          {translate('uiComponents')}
         </span>
         {[
-          { key: 'tonality', label: 'Тональность' },
-          { key: 'speed', label: 'Скорость' },
-          { key: 'eq', label: 'Эквалайзер' },
-          { key: 'bpmkey', label: 'BPM & Key' },
+          { key: 'tonality', label: translate('uiPitch') },
+          { key: 'speed', label: translate('uiSpeed') },
+          { key: 'eq', label: translate('uiEqualizer') },
+          { key: 'bpmkey', label: translate('uiBpmAndKey') },
         ].map(({ key, label }) => (
           <div key={key} className="flex justify-between items-center py-1.5">
             <span className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
@@ -712,6 +736,21 @@ export const PopupApp: React.FC = () => {
           </div>
         ))}
       </div>
+      <button
+        type="button"
+        className="w-full cursor-pointer rounded-lg border px-3 py-2 text-start text-[12px] disabled:cursor-default disabled:opacity-50"
+        disabled={connectionStatus === 'unsupported-http'}
+        style={{
+          background: 'var(--bg-card)',
+          borderColor: 'var(--border)',
+          color: 'var(--text-primary)',
+        }}
+        onClick={() => {
+          setCurrentPage('main');
+          setReplayTour((count) => count + 1);
+        }}>
+        {translate('onboardingShow')}
+      </button>
     </div>
   );
 
@@ -725,7 +764,7 @@ export const PopupApp: React.FC = () => {
             onClick={() => setCurrentPage('main')}
             className="flex items-center gap-1 mx-3 mt-2 mb-1 border-0 bg-transparent cursor-pointer flex-shrink-0"
             style={{ color: 'var(--accent-secondary)', fontSize: '11px' }}>
-            ← Назад
+            ← {translate('uiBack')}
           </button>
           <div className="flex-1" style={{ overflowY: 'auto' }}>
             <HistoryPage isSidePanel={false} />
@@ -733,6 +772,11 @@ export const PopupApp: React.FC = () => {
         </div>
       )}
       {currentPage === 'settings' && renderSettings()}
+      <Onboarding
+        mainVisible={currentPage === 'main' && connectionStatus !== 'unsupported-http'}
+        controlsReady={!pendingHostUrl && connectionStatus === 'connected'}
+        replayRequest={replayTour}
+      />
     </div>
   );
 };

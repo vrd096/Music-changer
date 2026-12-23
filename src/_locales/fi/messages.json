@@ -1,0 +1,249 @@
+{
+  "appDesc": {
+    "message": "Muuta sävelkorkeutta ja toistonopeutta sekä tunnista musiikin BPM ja sävellaji Chrome-välilehdellä."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — BPM ja sävellaji"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Analysoidaan"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Ei ääntä"
+  },
+  "bpmReasonProtected": {
+    "message": "Suojattu"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Käynnistä toisto"
+  },
+  "bpmReasonNoResult": {
+    "message": "Ei tulosta"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Välilehden kaappaus"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Ei signaalia"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Ei käytettävissä"
+  },
+  "uiLanguage": {
+    "message": "fi"
+  },
+  "uiLanguageLabel": {
+    "message": "Kieli"
+  },
+  "uiLanguageAuto": {
+    "message": "Selaimen kieli"
+  },
+  "uiLanguageSaveError": {
+    "message": "Kielivalintaa ei voitu tallentaa."
+  },
+  "uiOn": {
+    "message": "PÄÄLLÄ"
+  },
+  "uiOff": {
+    "message": "POIS"
+  },
+  "uiDisableProcessing": {
+    "message": "Poista äänenkäsittely käytöstä"
+  },
+  "uiEnableProcessing": {
+    "message": "Ota äänenkäsittely käyttöön"
+  },
+  "uiSettings": {
+    "message": "Asetukset"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Sivuston käyttöoikeus tarvitaan"
+  },
+  "uiAllowHost": {
+    "message": "Olet sivustolla $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Salli pääsy kaikille sivustoille"
+  },
+  "uiHttpUnsupported": {
+    "message": "Äänenkäsittely ei ole käytettävissä tällä sivulla"
+  },
+  "uiOpenHttps": {
+    "message": "Avaa sivuston HTTPS-versio, jos sellainen on saatavilla."
+  },
+  "uiConnecting": {
+    "message": "Yhdistetään…"
+  },
+  "uiBack": {
+    "message": "Takaisin"
+  },
+  "uiTheme": {
+    "message": "Teema"
+  },
+  "uiInterfaceMode": {
+    "message": "Näkymä"
+  },
+  "uiPopup": {
+    "message": "Ponnahdusikkuna"
+  },
+  "uiSidePanel": {
+    "message": "Sivupaneeli"
+  },
+  "uiComponents": {
+    "message": "Osat"
+  },
+  "uiPitch": {
+    "message": "Sävelkorkeus"
+  },
+  "uiSpeed": {
+    "message": "Nopeus"
+  },
+  "uiEqualizer": {
+    "message": "Taajuuskorjain"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM ja sävellaji"
+  },
+  "uiResetPitch": {
+    "message": "Palauta sävelkorkeus"
+  },
+  "uiResetSpeed": {
+    "message": "Palauta nopeus"
+  },
+  "uiResetEqualizer": {
+    "message": "Nollaa taajuuskorjain"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (sävelkorkeuden lukitus)"
+  },
+  "uiMin": {
+    "message": "min."
+  },
+  "uiMax": {
+    "message": "maks."
+  },
+  "uiSemitones": {
+    "message": "pa"
+  },
+  "uiDetected": {
+    "message": "Tunnistettu"
+  },
+  "uiKey": {
+    "message": "Sävellaji"
+  },
+  "historyUntitled": {
+    "message": "Nimetön"
+  },
+  "historyDelete": {
+    "message": "Poista"
+  },
+  "historyRenamePlaylist": {
+    "message": "Nimeä soittolista uudelleen"
+  },
+  "historyCancel": {
+    "message": "Peruuta"
+  },
+  "historyRename": {
+    "message": "Nimeä uudelleen"
+  },
+  "historyConfirmDelete": {
+    "message": "Haluatko poistaa kohteen ”$NAME$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Ei kohteita"
+  },
+  "historyDate": {
+    "message": "Päivämäärä"
+  },
+  "historyName": {
+    "message": "Nimi"
+  },
+  "historyRecent": {
+    "message": "Viimeisimmät"
+  },
+  "historyPlaylists": {
+    "message": "Soittolistat"
+  },
+  "eqPresetflat": {
+    "message": "Tasainen"
+  },
+  "eqPresetbassboost": {
+    "message": "Basson korostus"
+  },
+  "eqPresettrebleboost": {
+    "message": "Diskantin korostus"
+  },
+  "eqPresetvocalboost": {
+    "message": "Laulun korostus"
+  },
+  "eqPresetelectronic": {
+    "message": "Elektroninen / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Rock"
+  },
+  "eqPresethiphop": {
+    "message": "Hiphop"
+  },
+  "eqPresetjazz": {
+    "message": "Jazz"
+  },
+  "eqPresetclassical": {
+    "message": "Klassinen"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Näytä opastus"
+  },
+  "onboardingSkip": {
+    "message": "Ohita"
+  },
+  "onboardingNext": {
+    "message": "Seuraava"
+  },
+  "onboardingDone": {
+    "message": "Valmis"
+  },
+  "onboardingDialog": {
+    "message": "Pikaopastus"
+  },
+  "onboardingPower": {
+    "message": "Keskeytä välilehden äänenkäsittely ja ota se taas käyttöön, kun tarvitset säätimiä."
+  },
+  "onboardingSettings": {
+    "message": "Valitse kieli ja näkyvät säätimet tai vaihda ponnahdusikkunan ja sivupaneelin välillä."
+  },
+  "onboardingTheme": {
+    "message": "Vaihda vaalean ja tumman teeman välillä."
+  },
+  "onboardingPitch": {
+    "message": "Nosta tai laske sävelkorkeutta puolisävelaskelittain äänellesi tai soittimellesi sopivaksi."
+  },
+  "onboardingSpeed": {
+    "message": "Hidasta tai nopeuta kappaleen toistoa tarpeen mukaan."
+  },
+  "onboardingEq": {
+    "message": "Säädä matalia, keski- ja korkeita taajuuksia. Kokeile esiasetusta tai säädä jokaista kaistaa erikseen."
+  },
+  "onboardingBpm": {
+    "message": "Arvioitu tempo iskuina minuutissa."
+  },
+  "onboardingKey": {
+    "message": "KEY näyttää arvioidun sävellajin Camelot-koodina. Sen avulla voit verrata kappaleita ennen miksausta."
+  }
+}

@@ -1,0 +1,29 @@
+Thay đổi cao độ của bài hát đang phát trong thẻ Chrome, điều chỉnh tốc độ phát và tìm BPM cùng giọng của bản nhạc. Music Pitch Changer đặt các công cụ này ngay bên cạnh nội dung âm thanh hoặc video bạn đang mở. Bạn có thể đưa bài hát về quãng giọng phù hợp, làm chậm một đoạn khó để tập hoặc kiểm tra thông tin bản nhạc trước khi thử phối trong một bản mix DJ.
+
+Chỉnh cao độ theo bán cung
+
+Tăng hoặc giảm cao độ tối đa 12 bán cung. Nếu điệp khúc quá cao so với giọng của bạn, hãy hạ vài bán cung rồi hát theo. Nếu đang tập một đoạn bằng nhạc cụ, bạn có thể chuyển bản thu sang giọng mà mình muốn chơi. Thanh điều chỉnh cho biết mức thay đổi hiện tại để bạn dễ theo dõi. Đưa thanh về mức 0 khi muốn nghe lại cao độ ban đầu.
+
+Điều chỉnh tốc độ phát
+
+Làm chậm một đoạn nhanh để nghe rõ hơn nhịp điệu và từng nốt. Khi đã quen với đoạn đó, tăng dần tốc độ để trở về nhịp độ ban đầu. Ở các chế độ phát tương thích, Master Tempo giúp giữ nguyên cao độ khi thay đổi tốc độ. Nhờ vậy, bạn có thể tập từng câu nhạc chậm hơn mà vẫn giữ giọng đang luyện.
+
+Tìm BPM và giọng của bản nhạc
+
+Music Pitch Changer phân tích âm thanh trong khi nội dung đang phát. BPM hiển thị nhịp độ ước tính theo số phách mỗi phút. Khi có kết quả về giọng, ô Giọng hiển thị mã Camelot. Nếu đang chuẩn bị một set DJ, bạn có thể dùng BPM và mã Camelot để so sánh các bản nhạc đang cân nhắc, sau đó nghe thử xem chúng chuyển tiếp với nhau như thế nào.
+
+Kết quả BPM và giọng đều là giá trị ước tính và có thể xuất hiện ở những thời điểm khác nhau. Nếu bản thu bắt đầu bằng tiếng nói, khoảng lặng hoặc một đoạn dạo thưa tiếng, hãy để nhạc chạy đến phần có nhịp đều và âm thanh rõ hơn. Khi một giá trị chưa xuất hiện, hãy xem trạng thái ở ô tương ứng.
+
+Chỉnh âm thanh bằng bộ cân bằng sáu dải
+
+Điều chỉnh âm trầm, âm trung và âm cao trong khi nghe. Giảm âm trầm nếu tiếng bass che mất đoạn bạn đang cố nghe hoặc chỉnh âm trung để theo dõi giai điệu dễ hơn. Bạn có thể chọn một cấu hình có sẵn rồi chỉnh thêm, hoặc điều chỉnh từng dải riêng lẻ. Mở cửa sổ bật lên để thao tác nhanh. Nếu muốn giữ các nút điều khiển sát bên trang đang mở, hãy chọn bảng bên trong phần cài đặt của tiện ích.
+
+Cách bắt đầu
+
+1. Phát bài hát hoặc video trên trang bạn muốn dùng.
+2. Mở Music Pitch Changer từ thanh công cụ Chrome. Nếu Chrome hỏi quyền truy cập, hãy cấp quyền cho trang web bạn muốn sử dụng.
+3. Vừa nghe vừa điều chỉnh cao độ, tốc độ hoặc bộ cân bằng. Để xem nhịp độ và giọng, hãy để nhạc tiếp tục phát và quan sát hai ô BPM và Giọng.
+
+Âm thanh được xử lý và phân tích trong Chrome. Bạn không cần tải tệp âm thanh lên. Các chức năng khả dụng phụ thuộc vào trang web và chế độ phát. Một số trình phát có thể yêu cầu Chrome thu âm thanh từ thẻ. Luồng được bảo vệ hoặc trình phát không được hỗ trợ có thể hạn chế khả năng xử lý và phân tích.
+
+Khi luyện tập, hãy bắt đầu từ điều chỉnh hữu ích nhất với đoạn nhạc hiện tại. Hạ cao độ nếu bài hát vượt quãng giọng. Làm chậm nếu bạn chưa nghe rõ nhịp hoặc chuỗi nốt nhanh. Khi chọn nhạc cho một set, hãy xem BPM ước tính và mã Camelot trước rồi thử điều chỉnh trong lúc nghe.

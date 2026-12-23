@@ -1,6 +1,7 @@
 import { getAdapter, type PlatformAdapter } from './platform-adapters';
 import { SoundTouchNode } from '@soundtouchjs/audio-worklet';
 import { DEFAULT_EQ_BANDS, type EqBand } from '../shared/types';
+import { parseHttpsMediaUrl } from '../shared/media-url';
 import {
   isBeatport,
   logError,
@@ -998,6 +999,7 @@ export function createAudioEngine(): AudioEngineAPI {
   });
 
   function prepareBeatportAudio(url: string): void {
+    if (!parseHttpsMediaUrl(url)) return;
     console.log('[AudioEngine] prepareBeatportAudio:', url);
     pendingBeatportUrl = url;
     doPrepareBeatportAudio(url);

@@ -1,0 +1,249 @@
+{
+  "appDesc": {
+    "message": "Állítsd a hangmagasságot és a lejátszás sebességét, és derítsd ki a zene BPM-értékét és hangnemét a Chrome-lapon."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — BPM- és hangnemfelismerés"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Elemzés folyamatban"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Nincs hang"
+  },
+  "bpmReasonProtected": {
+    "message": "Védett tartalom"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Indítsd el a lejátszást"
+  },
+  "bpmReasonNoResult": {
+    "message": "Nincs eredmény"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Lap hangjának rögzítése"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Nincs jel"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Nem érhető el"
+  },
+  "uiLanguage": {
+    "message": "hu"
+  },
+  "uiLanguageLabel": {
+    "message": "Nyelv"
+  },
+  "uiLanguageAuto": {
+    "message": "A böngésző nyelve"
+  },
+  "uiLanguageSaveError": {
+    "message": "Nem sikerült menteni a kiválasztott nyelvet."
+  },
+  "uiOn": {
+    "message": "BE"
+  },
+  "uiOff": {
+    "message": "KI"
+  },
+  "uiDisableProcessing": {
+    "message": "Hangfeldolgozás kikapcsolása"
+  },
+  "uiEnableProcessing": {
+    "message": "Hangfeldolgozás bekapcsolása"
+  },
+  "uiSettings": {
+    "message": "Beállítások"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Hozzáférés szükséges a webhelyhez"
+  },
+  "uiAllowHost": {
+    "message": "Ezen a webhelyen vagy $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Hozzáférés engedélyezése minden webhelyhez"
+  },
+  "uiHttpUnsupported": {
+    "message": "A hangfeldolgozás ezen az oldalon nem érhető el"
+  },
+  "uiOpenHttps": {
+    "message": "Nyisd meg a webhely HTTPS-verzióját, ha van ilyen."
+  },
+  "uiConnecting": {
+    "message": "Csatlakozás…"
+  },
+  "uiBack": {
+    "message": "Vissza"
+  },
+  "uiTheme": {
+    "message": "Téma"
+  },
+  "uiInterfaceMode": {
+    "message": "Megjelenítési mód"
+  },
+  "uiPopup": {
+    "message": "Felugró ablak"
+  },
+  "uiSidePanel": {
+    "message": "Oldalpanel"
+  },
+  "uiComponents": {
+    "message": "Összetevők"
+  },
+  "uiPitch": {
+    "message": "Hangmagasság"
+  },
+  "uiSpeed": {
+    "message": "Sebesség"
+  },
+  "uiEqualizer": {
+    "message": "Hangszínszabályzó"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM és hangnem"
+  },
+  "uiResetPitch": {
+    "message": "Hangmagasság visszaállítása"
+  },
+  "uiResetSpeed": {
+    "message": "Sebesség visszaállítása"
+  },
+  "uiResetEqualizer": {
+    "message": "Hangszínszabályzó visszaállítása"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (hangmagasság megtartása)"
+  },
+  "uiMin": {
+    "message": "min."
+  },
+  "uiMax": {
+    "message": "max."
+  },
+  "uiSemitones": {
+    "message": "félhang"
+  },
+  "uiDetected": {
+    "message": "Felismerve"
+  },
+  "uiKey": {
+    "message": "Hangnem"
+  },
+  "historyUntitled": {
+    "message": "Névtelen"
+  },
+  "historyDelete": {
+    "message": "Törlés"
+  },
+  "historyRenamePlaylist": {
+    "message": "Lejátszási lista átnevezése"
+  },
+  "historyCancel": {
+    "message": "Mégse"
+  },
+  "historyRename": {
+    "message": "Átnevezés"
+  },
+  "historyConfirmDelete": {
+    "message": "Törlöd ezt: „$NAME$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Nincsenek elemek"
+  },
+  "historyDate": {
+    "message": "Dátum"
+  },
+  "historyName": {
+    "message": "Név"
+  },
+  "historyRecent": {
+    "message": "Legutóbbiak"
+  },
+  "historyPlaylists": {
+    "message": "Lejátszási listák"
+  },
+  "eqPresetflat": {
+    "message": "Semleges"
+  },
+  "eqPresetbassboost": {
+    "message": "Basszuskiemelés"
+  },
+  "eqPresettrebleboost": {
+    "message": "Magashang-kiemelés"
+  },
+  "eqPresetvocalboost": {
+    "message": "Énekkiemelés"
+  },
+  "eqPresetelectronic": {
+    "message": "Elektronikus / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Rock"
+  },
+  "eqPresethiphop": {
+    "message": "Hip-hop"
+  },
+  "eqPresetjazz": {
+    "message": "Dzsessz"
+  },
+  "eqPresetclassical": {
+    "message": "Klasszikus"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Útmutató megjelenítése"
+  },
+  "onboardingSkip": {
+    "message": "Kihagyás"
+  },
+  "onboardingNext": {
+    "message": "Következő"
+  },
+  "onboardingDone": {
+    "message": "Kész"
+  },
+  "onboardingDialog": {
+    "message": "Gyors útmutató"
+  },
+  "onboardingPower": {
+    "message": "Szüneteltesd a hangfeldolgozást ezen a lapon, majd kapcsold vissza, amikor újra szükséged van a vezérlőkre."
+  },
+  "onboardingSettings": {
+    "message": "Válassz nyelvet és látható vezérlőket, vagy válts az előugró ablak és az oldalsáv között."
+  },
+  "onboardingTheme": {
+    "message": "Válts a világos és a sötét téma között."
+  },
+  "onboardingPitch": {
+    "message": "Emeld vagy csökkentsd a hangmagasságot félhangonként, hogy a hangodhoz vagy a hangszeredhez igazítsd."
+  },
+  "onboardingSpeed": {
+    "message": "Lassítsd vagy gyorsítsd a szám lejátszását igény szerint."
+  },
+  "onboardingEq": {
+    "message": "Állítsd be a mély, a közép- és a magas hangokat. Próbálj ki egy előbeállítást, vagy állítsd be külön a sávokat."
+  },
+  "onboardingBpm": {
+    "message": "Becsült tempó percenkénti ütésekben."
+  },
+  "onboardingKey": {
+    "message": "A KEY Camelot-kóddal jelzi a becsült hangnemet. Így összehasonlíthatod a számokat keverés előtt."
+  }
+}

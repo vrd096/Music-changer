@@ -1,0 +1,249 @@
+{
+  "appDesc": {
+    "message": "Ubah tinggi nada dan kecepatan lagu serta deteksi BPM dan nada dasarnya langsung di tab Chrome."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — Pendeteksi BPM dan Nada Dasar"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Menganalisis"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Tidak ada audio"
+  },
+  "bpmReasonProtected": {
+    "message": "Terlindungi"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Mulai pemutaran"
+  },
+  "bpmReasonNoResult": {
+    "message": "Tidak ada hasil"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Tangkap audio tab"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Tidak ada sinyal"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Tidak tersedia"
+  },
+  "uiLanguage": {
+    "message": "id"
+  },
+  "uiLanguageLabel": {
+    "message": "Bahasa"
+  },
+  "uiLanguageAuto": {
+    "message": "Bahasa browser"
+  },
+  "uiLanguageSaveError": {
+    "message": "Pilihan bahasa tidak dapat disimpan."
+  },
+  "uiOn": {
+    "message": "AKTIF"
+  },
+  "uiOff": {
+    "message": "NONAKTIF"
+  },
+  "uiDisableProcessing": {
+    "message": "Matikan pemrosesan audio"
+  },
+  "uiEnableProcessing": {
+    "message": "Aktifkan pemrosesan audio"
+  },
+  "uiSettings": {
+    "message": "Setelan"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Akses situs diperlukan"
+  },
+  "uiAllowHost": {
+    "message": "Anda sedang membuka $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Izinkan akses ke semua situs"
+  },
+  "uiHttpUnsupported": {
+    "message": "Pemrosesan audio tidak tersedia di halaman ini"
+  },
+  "uiOpenHttps": {
+    "message": "Buka versi HTTPS situs jika tersedia."
+  },
+  "uiConnecting": {
+    "message": "Menghubungkan…"
+  },
+  "uiBack": {
+    "message": "Kembali"
+  },
+  "uiTheme": {
+    "message": "Tema"
+  },
+  "uiInterfaceMode": {
+    "message": "Mode tampilan"
+  },
+  "uiPopup": {
+    "message": "Jendela pop-up"
+  },
+  "uiSidePanel": {
+    "message": "Panel samping"
+  },
+  "uiComponents": {
+    "message": "Kontrol"
+  },
+  "uiPitch": {
+    "message": "Tinggi nada"
+  },
+  "uiSpeed": {
+    "message": "Kecepatan"
+  },
+  "uiEqualizer": {
+    "message": "Ekualiser"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM dan Nada Dasar"
+  },
+  "uiResetPitch": {
+    "message": "Setel ulang tinggi nada"
+  },
+  "uiResetSpeed": {
+    "message": "Setel ulang kecepatan"
+  },
+  "uiResetEqualizer": {
+    "message": "Setel ulang ekualiser"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (pertahankan nada)"
+  },
+  "uiMin": {
+    "message": "min"
+  },
+  "uiMax": {
+    "message": "maks"
+  },
+  "uiSemitones": {
+    "message": "semiton"
+  },
+  "uiDetected": {
+    "message": "Terdeteksi"
+  },
+  "uiKey": {
+    "message": "Nada dasar"
+  },
+  "historyUntitled": {
+    "message": "Tanpa judul"
+  },
+  "historyDelete": {
+    "message": "Hapus"
+  },
+  "historyRenamePlaylist": {
+    "message": "Ganti nama playlist"
+  },
+  "historyCancel": {
+    "message": "Batal"
+  },
+  "historyRename": {
+    "message": "Ganti nama"
+  },
+  "historyConfirmDelete": {
+    "message": "Hapus “$NAME$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Tidak ada item"
+  },
+  "historyDate": {
+    "message": "Tanggal"
+  },
+  "historyName": {
+    "message": "Nama"
+  },
+  "historyRecent": {
+    "message": "Terbaru"
+  },
+  "historyPlaylists": {
+    "message": "Playlist"
+  },
+  "eqPresetflat": {
+    "message": "Datar"
+  },
+  "eqPresetbassboost": {
+    "message": "Penguat Bas"
+  },
+  "eqPresettrebleboost": {
+    "message": "Penguat Treble"
+  },
+  "eqPresetvocalboost": {
+    "message": "Penguat Vokal"
+  },
+  "eqPresetelectronic": {
+    "message": "Elektronik / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Rock"
+  },
+  "eqPresethiphop": {
+    "message": "Hip-hop"
+  },
+  "eqPresetjazz": {
+    "message": "Jazz"
+  },
+  "eqPresetclassical": {
+    "message": "Klasik"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Tampilkan panduan"
+  },
+  "onboardingSkip": {
+    "message": "Lewati"
+  },
+  "onboardingNext": {
+    "message": "Berikutnya"
+  },
+  "onboardingDone": {
+    "message": "Selesai"
+  },
+  "onboardingDialog": {
+    "message": "Panduan singkat"
+  },
+  "onboardingPower": {
+    "message": "Jeda pemrosesan audio di tab ini. Aktifkan kembali saat Anda membutuhkan kontrolnya."
+  },
+  "onboardingSettings": {
+    "message": "Pilih bahasa, beralih antara jendela pop-up dan panel samping, atau tentukan kontrol yang ingin ditampilkan."
+  },
+  "onboardingTheme": {
+    "message": "Beralih antara tema terang dan gelap kapan saja."
+  },
+  "onboardingPitch": {
+    "message": "Naikkan atau turunkan tinggi nada dalam langkah seminada agar sesuai dengan suara atau alat musik Anda."
+  },
+  "onboardingSpeed": {
+    "message": "Perlambat atau percepat pemutaran lagu sesuai kebutuhan."
+  },
+  "onboardingEq": {
+    "message": "Atur frekuensi rendah, menengah, dan tinggi. Coba preset atau sesuaikan tiap pita frekuensi."
+  },
+  "onboardingBpm": {
+    "message": "Perkiraan tempo dalam ketukan per menit."
+  },
+  "onboardingKey": {
+    "message": "KEY menampilkan perkiraan nada dasar dalam kode Camelot. Gunakan untuk membandingkan lagu sebelum mencampurnya."
+  }
+}

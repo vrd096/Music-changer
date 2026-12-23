@@ -1,0 +1,27 @@
+Ändere die Tonhöhe eines Songs, passe die Wiedergabegeschwindigkeit an und ermittle BPM und Tonart der Musik in deinem Chrome-Tab. Music Pitch Changer ergänzt die Audio- oder Videowiedergabe im Browser um Regler und eine Analyse. So kannst du einen Song an deine Stimmlage anpassen, eine schwierige Stelle langsamer anhören oder einen Track für dein DJ-Set prüfen.
+
+Tonhöhe in Halbtonschritten ändern
+
+Verschiebe die Tonhöhe um bis zu zwölf Halbtöne nach oben oder unten. Wenn der Refrain für deine Stimme zu hoch liegt, senke die Tonhöhe um ein paar Schritte und singe mit. Beim Üben eines Instruments kannst du die Aufnahme in die Tonart verschieben, in der du spielen möchtest. Der Regler zeigt die aktuelle Verschiebung an. Setze ihn auf null zurück, um wieder die ursprüngliche Tonhöhe zu hören.
+
+Wiedergabegeschwindigkeit anpassen
+
+Spiele einen schnellen Abschnitt langsamer ab, um den Rhythmus und einzelne Töne besser zu hören. Erhöhe die Geschwindigkeit nach und nach, bis du wieder beim ursprünglichen Tempo bist. In unterstützten Wiedergabemodi hält Master Tempo die Tonhöhe beim Ändern der Geschwindigkeit konstant. So kannst du beim langsameren Üben in derselben Tonart bleiben.
+
+BPM und Tonart ermitteln
+
+Music Pitch Changer analysiert den Ton während der Wiedergabe. Die BPM-Anzeige zeigt das geschätzte Tempo in Schlägen pro Minute. Sobald die Tonart ermittelt wurde, zeigt die entsprechende Karte den Camelot-Code an. Damit kannst du Tracks für ein DJ-Set vergleichen und anschließend beim Hören entscheiden, welche Stücke zusammenpassen.
+
+Beide Werte sind Schätzungen und können zu unterschiedlichen Zeitpunkten erscheinen. Wenn eine Aufnahme mit Stille, Sprache oder einem ruhigen Intro beginnt, lass einen Abschnitt mit deutlichem Rhythmus und hörbarer Melodie laufen. Solange ein Wert fehlt, zeigt die entsprechende Karte den Status der Analyse an.
+
+Klang mit dem Sechsband-Equalizer einstellen
+
+Passe Bässe, Mitten und Höhen beim Hören an. Senke den Bass ab, wenn er eine Stimme oder ein Instrument überdeckt. Du kannst mit einer Voreinstellung beginnen oder einzelne Frequenzbänder von Hand ändern. Für eine schnelle Anpassung öffnest du das Pop-up in der Chrome-Symbolleiste. Wenn du die Regler neben der Seite behalten möchtest, wähle in den Einstellungen die Seitenleiste.
+
+So legst du los
+
+1. Öffne eine Seite mit Musik oder einem Video und starte die Wiedergabe.
+2. Klicke in der Chrome-Symbolleiste auf Music Pitch Changer. Wenn Chrome eine Berechtigung anfordert, erlaube den Zugriff auf die gewünschte Website.
+3. Passe Tonhöhe, Geschwindigkeit oder Equalizer an. Lass den Track für die Analyse weiterlaufen und prüfe die Anzeigen für BPM und Tonart.
+
+Die Verarbeitung und Analyse erfolgen in Chrome. Du musst dafür keine Audiodatei hochladen. Welche Funktionen verfügbar sind, hängt von der Website und dem Wiedergabemodus ab. Bei einigen Playern kann es nötig sein, den Tab-Ton über Chrome zu erfassen. Bei geschützten Streams oder nicht unterstützten Playern können Verarbeitung und Analyse eingeschränkt sein.

@@ -1,0 +1,29 @@
+Zmieniaj wysokość dźwięku utworu, reguluj szybkość odtwarzania i wykrywaj BPM oraz tonację w karcie Chrome. Music Pitch Changer udostępnia te funkcje podczas słuchania muzyki lub oglądania filmu w przeglądarce. Dopasuj piosenkę do swojej skali głosu, zwolnij trudny fragment albo sprawdź tempo i tonację utworu przed użyciem go w miksie.
+
+Zmieniaj wysokość dźwięku w półtonach
+
+Podnieś lub obniż wysokość dźwięku maksymalnie o dwanaście półtonów. Jeśli refren jest za wysoki dla Twojego głosu, obniż go o kilka półtonów i spróbuj zaśpiewać jeszcze raz. Podczas nauki gry na instrumencie możesz dostosować nagranie do tonacji, w której chcesz zagrać. Suwak pokazuje aktualne przesunięcie. Ustaw go ponownie na zero, aby przywrócić pierwotną wysokość dźwięku.
+
+Reguluj szybkość odtwarzania
+
+Zwolnij szybki fragment, aby lepiej usłyszeć rytm i poszczególne nuty. Kiedy opanujesz partię, stopniowo zwiększaj szybkość, aż wrócisz do oryginalnego tempa. W obsługiwanych trybach odtwarzania funkcja Master Tempo zachowuje wysokość dźwięku mimo zmiany szybkości. Dzięki temu możesz ćwiczyć wolniej w tej samej tonacji.
+
+Sprawdzaj BPM i tonację
+
+Music Pitch Changer analizuje dźwięk podczas odtwarzania. Wskaźnik BPM podaje szacunkowe tempo w uderzeniach na minutę. Po wykryciu tonacji jej oznaczenie pojawia się w zapisie Camelot. Podczas przygotowywania setu DJ-skiego możesz w ten sposób porównać kilka utworów, a potem sprawdzić na słuch, jak wypadają przejścia między nimi.
+
+Oba wyniki są wartościami szacunkowymi i mogą pojawić się w różnym czasie. Jeżeli nagranie zaczyna się ciszą, mową albo spokojnym wstępem, odtwórz fragment z wyraźnie słyszalną muzyką. Jeśli któryś z wyników jest jeszcze niedostępny, sprawdź komunikat pod odpowiednim wskaźnikiem.
+
+Dostosuj brzmienie sześciopasmowym korektorem
+
+Reguluj niskie, średnie i wysokie częstotliwości podczas słuchania. Zmniejsz poziom niskich tonów, gdy bas zagłusza partię, której chcesz się nauczyć, lub dostosuj środek pasma, aby łatwiej śledzić melodię. Wybierz ustawienie wstępne albo dopasuj każde pasmo osobno. Do szybkich zmian użyj okna rozszerzenia. Aby mieć regulatory obok otwartej strony, wybierz panel boczny w ustawieniach.
+
+Jak zacząć
+
+1. Otwórz stronę z muzyką lub filmem i rozpocznij odtwarzanie.
+2. Otwórz Music Pitch Changer z paska narzędzi Chrome. Jeśli Chrome poprosi o uprawnienia, zezwól rozszerzeniu na dostęp do wybranej witryny.
+3. Zmień wysokość dźwięku lub szybkość albo użyj korektora. Aby oszacować tempo i tonację, pozostaw odtwarzanie włączone i spójrz na wskazania BPM i tonacji.
+
+Dźwięk jest przetwarzany i analizowany w Chrome. Nie trzeba przesyłać pliku audio. Dostępne funkcje zależą od witryny i trybu odtwarzania. Niektóre odtwarzacze mogą wymagać przechwytywania dźwięku karty w Chrome. Chronione transmisje i nieobsługiwane odtwarzacze mogą ograniczać przetwarzanie lub analizę.
+
+Podczas próby zacznij od ustawienia, które pomaga w danym fragmencie. Jeśli chcesz poćwiczyć śpiew, najpierw dopasuj wysokość do głosu. Gdy problemem jest szybki rytm, najpierw zmień szybkość i stopniowo wracaj do tempa nagrania.

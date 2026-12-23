@@ -6,8 +6,8 @@ import {
   rmSync,
   mkdirSync,
   readdirSync,
-  statSync,
   readFileSync,
+  statSync,
   writeFileSync,
 } from 'fs';
 import { resolve, dirname, join } from 'path';
@@ -72,15 +72,20 @@ const requiredFiles = [
   'tabcapture/tabcapture.js',
   'offscreen/offscreen.html',
   'offscreen/offscreen.js',
-  'assets/debug/debug.html',
-  'assets/debug/debug.js',
-  'assets/debug/audio-worklet-test.js',
+  ...(isDev ? [
+    'assets/debug/debug.html',
+    'assets/debug/debug.js',
+    'assets/debug/audio-worklet-test.js',
+  ] : []),
   'assets/icons/icon-128x128.png',
   'assets/icons/icon-16-32x32.png',
+  'assets/icons/icon-16-32x32-highlight.png',
   'assets/icons/icon-32x32.png',
   'assets/icons/icon-48x48.png',
   'assets/icons/icon-256x256.png',
   '_locales/en/messages.json',
+  '_locales/nb/messages.json',
+  '_locales/no/messages.json',
   '_locales/ru/messages.json',
   'rb.wasm',
   'bungee-processor.js',
@@ -96,22 +101,38 @@ for (const file of requiredFiles) {
   }
 }
 
-if (allFound) console.log('✅ All required files present.');
-else console.warn('⚠️  Some files are missing - the extension may not work correctly.');
+if (!allFound) process.exit(1);
+console.log('✅ All required files present.');
 
-function getDirSize(dirPath) {
-  let size = 0;
-  try {
-    for (const entry of readdirSync(dirPath, { withFileTypes: true })) {
-      const fp = join(dirPath, entry.name);
-      if (entry.isDirectory()) size += getDirSize(fp);
-      else if (entry.isFile()) size += statSync(fp).size;
-    }
-  } catch {}
-  return size;
+if (!isDev) {
+  const manifestPath = join(DIST, 'manifest.json');
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  delete manifest.key;
+  writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 }
 
-const totalSize = getDirSize(DIST);
+function listFiles(dirPath) {
+  return readdirSync(dirPath, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dirPath, entry.name);
+    return entry.isDirectory() ? listFiles(path) : [path];
+  });
+}
+
+const files = listFiles(DIST);
+if (!isDev) {
+  const unexpected = files.filter((path) =>
+    /\.(?:map|ts|tsx|jsx)$/i.test(path) ||
+    (/\.(?:js|css)$/i.test(path) &&
+      /(?:\/\/[#@]|\/\*[#@])\s*sourceMappingURL\s*=/.test(readFileSync(path, 'utf8'))),
+  );
+  if (existsSync(join(DIST, 'assets', 'debug'))) unexpected.push(join(DIST, 'assets', 'debug'));
+  if (unexpected.length) {
+    console.error('❌ Unexpected release files or source maps:', unexpected);
+    process.exit(1);
+  }
+}
+
+const totalSize = files.reduce((size, path) => size + statSync(path).size, 0);
 console.log('');
 console.log('✅ Build complete!');
 console.log(`   Output: ${DIST}`);

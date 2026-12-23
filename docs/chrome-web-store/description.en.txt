@@ -1,0 +1,29 @@
+Change the pitch of a song playing in your Chrome tab, adjust its playback speed, and find its BPM and musical key. Music Pitch Changer puts these controls next to the audio or video you already have open. Use it to move a song into your vocal range, slow down a difficult passage, or check a track before trying it in a DJ mix.
+
+Change pitch in semitones
+
+Shift the sound up or down by up to 12 semitones. If the chorus sits too high for your voice, lower the pitch a few steps and try singing along. If you’re learning a part on an instrument, move the recording into the key you want to play. The pitch shifter shows the current interval so you can keep track of the adjustment or reset it to zero.
+
+Adjust playback speed
+
+Slow down a fast section to hear the timing and notes more clearly, then bring the speed back up as you get comfortable with the part. On compatible playback modes, Master Tempo preserves pitch as you adjust speed. This is useful when you want more time to hear a phrase while keeping it in the key you’re practising.
+
+Find BPM and musical key
+
+The BPM and Key Finder analyses the audio as it plays. BPM shows the estimated tempo in beats per minute. When key detection has a result, the Key card displays it in Camelot notation. For example, you can check the tempo and Camelot code of a track before adding it to a shortlist for a mix, then listen to judge how it fits with the rest of the set.
+
+The BPM and key results are estimates. If a track opens with speech, silence, or a sparse introduction, let a steady musical section play before checking the results. The two readings can become available at different times. Check the status shown for each reading if a value is missing.
+
+Use the six-band equalizer
+
+Adjust the balance of low, mid, and high frequencies while listening. Reduce the bass if it is covering up a part you’re trying to hear, or adjust the mids to make a melody easier to follow. Start with a preset or move the bands individually. Use the popup for a quick adjustment or choose the side panel in the extension’s settings to keep the controls beside the page.
+
+Get started
+
+1. Play a song or video on the page you want to use.
+2. Open Music Pitch Changer from the Chrome toolbar. If Chrome asks for permission, grant access to the site you want to use.
+3. Use the pitch, speed, or equalizer controls while listening. To check tempo and key, leave the music playing and look at the BPM and Key cards.
+
+Music Pitch Changer processes and analyses audio in Chrome. There’s no file upload step. Available controls depend on the site and playback mode. Some players may require Chrome’s tab capture, and protected streams or unsupported players can limit what the extension can process or analyse.
+
+For practice, start with the setting that solves the immediate problem. Lower the pitch if the song is outside your vocal range. Slow it down if a rhythm or run is too fast to follow. If you’re previewing tracks for a set, check the estimated BPM and Camelot code first, then make playback adjustments as you listen.

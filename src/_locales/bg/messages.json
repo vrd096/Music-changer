@@ -1,0 +1,249 @@
+{
+  "appDesc": {
+    "message": "Променяйте височината и скоростта на музиката и откривайте BPM и тоналност направо в раздела на Chrome."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — Откриване на BPM и тоналност"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Анализиране"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Няма звук"
+  },
+  "bpmReasonProtected": {
+    "message": "Защитено"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Пуснете записа"
+  },
+  "bpmReasonNoResult": {
+    "message": "Няма резултат"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Заснемане на раздел"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Няма сигнал"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Недостъпно"
+  },
+  "uiLanguage": {
+    "message": "bg"
+  },
+  "uiLanguageLabel": {
+    "message": "Език"
+  },
+  "uiLanguageAuto": {
+    "message": "Език на браузъра"
+  },
+  "uiLanguageSaveError": {
+    "message": "Езикът не можа да бъде запазен."
+  },
+  "uiOn": {
+    "message": "ВКЛ."
+  },
+  "uiOff": {
+    "message": "ИЗКЛ."
+  },
+  "uiDisableProcessing": {
+    "message": "Изключване на обработката на звука"
+  },
+  "uiEnableProcessing": {
+    "message": "Включване на обработката на звука"
+  },
+  "uiSettings": {
+    "message": "Настройки"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Необходим е достъп до сайта"
+  },
+  "uiAllowHost": {
+    "message": "Отворен сайт $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Разрешаване на достъп до всички сайтове"
+  },
+  "uiHttpUnsupported": {
+    "message": "Обработката на звук не е достъпна на тази страница"
+  },
+  "uiOpenHttps": {
+    "message": "Отворете HTTPS версията, ако има такава."
+  },
+  "uiConnecting": {
+    "message": "Свързване…"
+  },
+  "uiBack": {
+    "message": "Назад"
+  },
+  "uiTheme": {
+    "message": "Тема"
+  },
+  "uiInterfaceMode": {
+    "message": "Режим на показване"
+  },
+  "uiPopup": {
+    "message": "Изскачащ прозорец"
+  },
+  "uiSidePanel": {
+    "message": "Страничен панел"
+  },
+  "uiComponents": {
+    "message": "Контроли"
+  },
+  "uiPitch": {
+    "message": "Височина на звука"
+  },
+  "uiSpeed": {
+    "message": "Скорост"
+  },
+  "uiEqualizer": {
+    "message": "Еквалайзер"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM и тоналност"
+  },
+  "uiResetPitch": {
+    "message": "Нулиране на височината"
+  },
+  "uiResetSpeed": {
+    "message": "Нулиране на скоростта"
+  },
+  "uiResetEqualizer": {
+    "message": "Нулиране на еквалайзера"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (запазване на тоналността)"
+  },
+  "uiMin": {
+    "message": "мин"
+  },
+  "uiMax": {
+    "message": "макс"
+  },
+  "uiSemitones": {
+    "message": "пт"
+  },
+  "uiDetected": {
+    "message": "Открито"
+  },
+  "uiKey": {
+    "message": "Тоналност"
+  },
+  "historyUntitled": {
+    "message": "Без заглавие"
+  },
+  "historyDelete": {
+    "message": "Изтриване"
+  },
+  "historyRenamePlaylist": {
+    "message": "Преименуване на плейлиста"
+  },
+  "historyCancel": {
+    "message": "Отказ"
+  },
+  "historyRename": {
+    "message": "Преименуване"
+  },
+  "historyConfirmDelete": {
+    "message": "Да се изтрие ли „$NAME$“?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Няма елементи"
+  },
+  "historyDate": {
+    "message": "Дата"
+  },
+  "historyName": {
+    "message": "Име"
+  },
+  "historyRecent": {
+    "message": "Скорошни"
+  },
+  "historyPlaylists": {
+    "message": "Плейлисти"
+  },
+  "eqPresetflat": {
+    "message": "Равен"
+  },
+  "eqPresetbassboost": {
+    "message": "Повече бас"
+  },
+  "eqPresettrebleboost": {
+    "message": "Повече високи"
+  },
+  "eqPresetvocalboost": {
+    "message": "Подчертаване на вокали"
+  },
+  "eqPresetelectronic": {
+    "message": "Електронна / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Рок"
+  },
+  "eqPresethiphop": {
+    "message": "Хип-хоп"
+  },
+  "eqPresetjazz": {
+    "message": "Джаз"
+  },
+  "eqPresetclassical": {
+    "message": "Класическа"
+  },
+  "eqPresetlounge": {
+    "message": "Лаундж / чил"
+  },
+  "onboardingShow": {
+    "message": "Покажи ръководството"
+  },
+  "onboardingSkip": {
+    "message": "Пропусни"
+  },
+  "onboardingNext": {
+    "message": "Напред"
+  },
+  "onboardingDone": {
+    "message": "Готово"
+  },
+  "onboardingDialog": {
+    "message": "Кратко ръководство"
+  },
+  "onboardingPower": {
+    "message": "Постави обработката на звука в този раздел на пауза. Включи я отново, когато ти трябват контролите."
+  },
+  "onboardingSettings": {
+    "message": "Избери език и кои контроли да се виждат или превключи между изскачащия прозорец и страничния панел."
+  },
+  "onboardingTheme": {
+    "message": "Превключвай между светла и тъмна тема."
+  },
+  "onboardingPitch": {
+    "message": "Повишавай или понижавай височината на звука с полутонове според гласа или инструмента си."
+  },
+  "onboardingSpeed": {
+    "message": "Забавяйте или ускорявайте възпроизвеждането на песента според нуждите си."
+  },
+  "onboardingEq": {
+    "message": "Настрой ниските, средните и високите честоти. Изпробвай готова настройка или регулирай всяка лента поотделно."
+  },
+  "onboardingBpm": {
+    "message": "Приблизително темпо в удари в минута."
+  },
+  "onboardingKey": {
+    "message": "KEY показва приблизителната тоналност с код Camelot. Сравни песните преди смесване."
+  }
+}

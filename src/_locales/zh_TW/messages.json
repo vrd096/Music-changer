@@ -1,0 +1,249 @@
+{
+  "appDesc": {
+    "message": "直接在 Chrome 分頁中調整歌曲音高與播放速度，並偵測每分鐘節拍數（BPM）和調性。"
+  },
+  "appName": {
+    "message": "Music Pitch Changer — BPM 與調性偵測"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "分析中"
+  },
+  "bpmReasonNoMedia": {
+    "message": "沒有音訊"
+  },
+  "bpmReasonProtected": {
+    "message": "受保護"
+  },
+  "bpmReasonPressPlay": {
+    "message": "請開始播放"
+  },
+  "bpmReasonNoResult": {
+    "message": "沒有結果"
+  },
+  "bpmReasonTabCapture": {
+    "message": "需要擷取分頁音訊"
+  },
+  "bpmReasonNoSignal": {
+    "message": "沒有訊號"
+  },
+  "bpmReasonUnavailable": {
+    "message": "無法使用"
+  },
+  "uiLanguage": {
+    "message": "zh-TW"
+  },
+  "uiLanguageLabel": {
+    "message": "語言"
+  },
+  "uiLanguageAuto": {
+    "message": "瀏覽器語言"
+  },
+  "uiLanguageSaveError": {
+    "message": "無法儲存語言設定。"
+  },
+  "uiOn": {
+    "message": "開啟"
+  },
+  "uiOff": {
+    "message": "關閉"
+  },
+  "uiDisableProcessing": {
+    "message": "關閉音訊處理"
+  },
+  "uiEnableProcessing": {
+    "message": "開啟音訊處理"
+  },
+  "uiSettings": {
+    "message": "設定"
+  },
+  "uiSiteAccessRequired": {
+    "message": "需要網站存取權限"
+  },
+  "uiAllowHost": {
+    "message": "目前開啟的網站是 $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "允許存取所有網站"
+  },
+  "uiHttpUnsupported": {
+    "message": "此頁面無法處理音訊"
+  },
+  "uiOpenHttps": {
+    "message": "如果網站提供 HTTPS 版本，請開啟該版本。"
+  },
+  "uiConnecting": {
+    "message": "連線中…"
+  },
+  "uiBack": {
+    "message": "返回"
+  },
+  "uiTheme": {
+    "message": "主題"
+  },
+  "uiInterfaceMode": {
+    "message": "介面模式"
+  },
+  "uiPopup": {
+    "message": "彈出視窗"
+  },
+  "uiSidePanel": {
+    "message": "側邊面板"
+  },
+  "uiComponents": {
+    "message": "控制項"
+  },
+  "uiPitch": {
+    "message": "音高"
+  },
+  "uiSpeed": {
+    "message": "速度"
+  },
+  "uiEqualizer": {
+    "message": "等化器"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM 與調性"
+  },
+  "uiResetPitch": {
+    "message": "重設音高"
+  },
+  "uiResetSpeed": {
+    "message": "重設速度"
+  },
+  "uiResetEqualizer": {
+    "message": "重設等化器"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo（維持音高）"
+  },
+  "uiMin": {
+    "message": "最低"
+  },
+  "uiMax": {
+    "message": "最高"
+  },
+  "uiSemitones": {
+    "message": "半音"
+  },
+  "uiDetected": {
+    "message": "已偵測"
+  },
+  "uiKey": {
+    "message": "調性"
+  },
+  "historyUntitled": {
+    "message": "未命名"
+  },
+  "historyDelete": {
+    "message": "刪除"
+  },
+  "historyRenamePlaylist": {
+    "message": "重新命名播放清單"
+  },
+  "historyCancel": {
+    "message": "取消"
+  },
+  "historyRename": {
+    "message": "重新命名"
+  },
+  "historyConfirmDelete": {
+    "message": "確定要刪除「$NAME$」嗎？",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "沒有項目"
+  },
+  "historyDate": {
+    "message": "日期"
+  },
+  "historyName": {
+    "message": "名稱"
+  },
+  "historyRecent": {
+    "message": "最近播放"
+  },
+  "historyPlaylists": {
+    "message": "播放清單"
+  },
+  "eqPresetflat": {
+    "message": "平坦"
+  },
+  "eqPresetbassboost": {
+    "message": "低音增強"
+  },
+  "eqPresettrebleboost": {
+    "message": "高音增強"
+  },
+  "eqPresetvocalboost": {
+    "message": "人聲增強"
+  },
+  "eqPresetelectronic": {
+    "message": "電子音樂 / EDM"
+  },
+  "eqPresetrock": {
+    "message": "搖滾"
+  },
+  "eqPresethiphop": {
+    "message": "嘻哈"
+  },
+  "eqPresetjazz": {
+    "message": "爵士"
+  },
+  "eqPresetclassical": {
+    "message": "古典"
+  },
+  "eqPresetlounge": {
+    "message": "休閒 / Chill"
+  },
+  "onboardingShow": {
+    "message": "顯示功能導覽"
+  },
+  "onboardingSkip": {
+    "message": "略過"
+  },
+  "onboardingNext": {
+    "message": "下一步"
+  },
+  "onboardingDone": {
+    "message": "完成"
+  },
+  "onboardingDialog": {
+    "message": "快速導覽"
+  },
+  "onboardingPower": {
+    "message": "暫停處理這個分頁的音訊。需要調整聲音時，可以隨時重新開啟。"
+  },
+  "onboardingSettings": {
+    "message": "選擇語言、切換彈出視窗和側邊面板，或設定要顯示的控制項。"
+  },
+  "onboardingTheme": {
+    "message": "隨時切換淺色或深色主題。"
+  },
+  "onboardingPitch": {
+    "message": "以半音為單位升高或降低音高，讓音樂配合你的嗓音或樂器。"
+  },
+  "onboardingSpeed": {
+    "message": "依需求放慢或加快曲目的播放速度。"
+  },
+  "onboardingEq": {
+    "message": "調整低頻、中頻和高頻。可以先試用預設，也可以個別微調各頻段。"
+  },
+  "onboardingBpm": {
+    "message": "以每分鐘節拍數表示的估計速度。"
+  },
+  "onboardingKey": {
+    "message": "KEY 以 Camelot 代碼顯示估算的調性。混音前可以用這個代碼比較曲目。"
+  }
+}

@@ -63,7 +63,7 @@ export function createProcessorNode(
       }
     })
     .catch((err) => {
-      runtimeLog.error('CONTENT', 'Error setting up transpose processor', err);
+      runtimeLog.error('CONTENT', 'Error setting up the audio processor', err);
     });
 
   return {

@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo } from 'react';
+import { translate } from '../../shared/i18n';
 
 interface SpeedCardProps {
   mediaType: 'audio' | 'video';
@@ -73,13 +74,13 @@ export const SpeedCard: React.FC<SpeedCardProps> = ({
   );
 
   const leftLabel = useMemo(() => {
-    if (isAudio) return atMin ? 'min' : String(BPM_MIN);
-    return atMin ? 'min' : '0.25x';
+    if (isAudio) return atMin ? translate('uiMin') : String(BPM_MIN);
+    return atMin ? translate('uiMin') : '0.25x';
   }, [isAudio, atMin]);
 
   const rightLabel = useMemo(() => {
-    if (isAudio) return atMax ? 'max' : String(BPM_MAX);
-    return atMax ? 'max' : '2x';
+    if (isAudio) return atMax ? translate('uiMax') : String(BPM_MAX);
+    return atMax ? translate('uiMax') : '2x';
   }, [isAudio, atMax]);
 
   const btnBase =
@@ -94,13 +95,14 @@ export const SpeedCard: React.FC<SpeedCardProps> = ({
 
   return (
     <div
+      data-onboarding="speed"
       className="rounded-lg p-3 mb-2.5"
       style={{ background: 'var(--bg-card)', border: '1px solid var(--border)' }}>
       <div className="flex justify-between items-center mb-2">
         <span
           className="font-medium tracking-wider"
           style={{ fontSize: '10px', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
-          Скорость
+          {translate('uiSpeed')}
         </span>
         <div className="flex items-center gap-2">
           <span
@@ -134,7 +136,7 @@ export const SpeedCard: React.FC<SpeedCardProps> = ({
                 background: masterTempo ? 'var(--accent-primary)' : 'var(--border)',
                 color: masterTempo ? '#fff' : 'var(--text-primary)',
               }}
-              title="Master Tempo (Key Lock)">
+              title={translate('uiMasterTempo')}>
               MT
             </button>
           )}
@@ -142,7 +144,7 @@ export const SpeedCard: React.FC<SpeedCardProps> = ({
             onClick={onReset}
             className="w-[24px] h-[24px] rounded-full border-0 cursor-pointer flex items-center justify-center text-[14px] transition-colors"
             style={{ background: 'var(--bg-primary)', color: 'var(--text-secondary)' }}
-            title="Сбросить скорость">
+            title={translate('uiResetSpeed')}>
             ↺
           </button>
         </div>
@@ -183,7 +185,7 @@ export const SpeedCard: React.FC<SpeedCardProps> = ({
             value={value}
             onChange={handleSlider}
             className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-            aria-label="Скорость"
+            aria-label={translate('uiSpeed')}
           />
         </div>
         <button

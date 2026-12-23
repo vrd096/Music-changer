@@ -1,4 +1,5 @@
 import { isBlockedUrl } from '../shared/helpers';
+import { parseHttpsMediaUrl } from '../shared/media-url';
 
 const INIT_FLAG = '___tp_isInitialized_dispatcher';
 const extensionOrigin = chrome.runtime.getURL('');
@@ -86,9 +87,28 @@ interface ProxyFetchResult {
 }
 
 window.addEventListener('message', ((event: MessageEvent) => {
+  if (event.source !== window || event.origin !== window.location.origin) return;
   const data = event.data as ProxyFetchRequest;
-  if (!data?.__tp_fetch_audio || !data.requestId || !data.url) return;
-  console.log('[Dispatcher] fetch request:', data.url.substring(0, 120));
+  if (!data?.__tp_fetch_audio || typeof data.requestId !== 'string' || !data.requestId) return;
+
+  const url = parseHttpsMediaUrl(data.url);
+  const matchesMedia =
+    url &&
+    Array.from(document.querySelectorAll<HTMLMediaElement>('audio, video')).some(
+      (media) =>
+        media.currentSrc === url.href &&
+        (!media.paused || media.readyState >= HTMLMediaElement.HAVE_METADATA),
+    );
+  if (!matchesMedia || isBlockedUrl(window.location.href)) {
+    window.postMessage({
+      __tp_fetch_audio_result: true,
+      requestId: data.requestId,
+      ok: false,
+      error: 'unsupported-media',
+    }, window.location.origin);
+    return;
+  }
+
   chrome.runtime.sendMessage(
     { type: 'FETCH_AUDIO', requestId: data.requestId, url: data.url },
     (response: ProxyFetchResult | undefined) => {
@@ -101,7 +121,7 @@ window.addEventListener('message', ((event: MessageEvent) => {
           base64: response?.base64,
           error: lastError || response?.error,
         },
-        '*',
+        window.location.origin,
       );
     },
   );
@@ -156,7 +176,7 @@ chrome.runtime.onMessage.addListener((msg: any, _sender, sendResponse) => {
         : 'NULL',
     );
     document.dispatchEvent(
-      new CustomEvent('transpose-dispatch-controls-to-content', { detail: msg }),
+      new CustomEvent('tp-dispatch-controls-to-content', { detail: msg }),
     );
   } catch (err) {
     const errMsg = String((err as Error)?.message || err || '');
@@ -196,7 +216,7 @@ if (!(window as any)[INIT_FLAG]) {
 
 function dispatchPower(power: boolean): void {
   document.dispatchEvent(
-    new CustomEvent('transpose-dispatch-controls-to-content', {
+    new CustomEvent('tp-dispatch-controls-to-content', {
       detail: { sender: 'controls', power },
     }),
   );

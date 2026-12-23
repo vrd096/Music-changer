@@ -510,7 +510,7 @@ function setCopyStatus(msg: string, isError = false): void {
       }
       const moduleUrl = chrome.runtime.getURL('assets/debug/audio-worklet-test.js');
       await ctx.audioWorklet.addModule(moduleUrl);
-      new AudioWorkletNode(ctx, 'transpose_debug_test').disconnect();
+      new AudioWorkletNode(ctx, 'mpc_debug_test').disconnect();
       setPreContent('audio-worklet', 'OK');
       try {
         await ctx.close();

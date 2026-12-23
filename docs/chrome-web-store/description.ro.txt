@@ -1,0 +1,29 @@
+Schimbă înălțimea sunetului unei melodii, ajustează viteza de redare și află BPM-ul și tonalitatea direct în fila Chrome. Music Pitch Changer aduce aceste controale lângă melodia sau videoclipul pe care îl ai deja deschis. Poți adapta o piesă la ambitusul tău vocal, poți încetini un pasaj dificil sau poți verifica ritmul și tonalitatea înainte de a încerca piesa într-un mix.
+
+Schimbă înălțimea în semitonuri
+
+Ridică sau coboară sunetul cu până la 12 semitonuri. Dacă refrenul este prea sus pentru vocea ta, redu înălțimea cu câțiva pași și încearcă să cânți din nou. Dacă înveți o parte la un instrument, transpune înregistrarea în tonalitatea în care vrei să cânți. Controlul arată intervalul aplicat și îl poți readuce la zero ca să revii la înălțimea inițială.
+
+Ajustează viteza de redare
+
+Încetinește o secțiune rapidă ca să auzi mai clar ritmul și notele, apoi revino treptat la viteza inițială pe măsură ce stăpânești pasajul. În modurile de redare compatibile, Master Tempo păstrează înălțimea atunci când schimbi viteza. E util atunci când vrei să auzi o frază muzicală mai lent și să o exersezi în aceeași tonalitate.
+
+Află BPM-ul și tonalitatea
+
+Music Pitch Changer analizează sunetul în timpul redării. Indicatorul BPM arată ritmul estimat în bătăi pe minut, iar indicatorul de tonalitate afișează rezultatul în notația Camelot atunci când este disponibil. Pentru a pregăti un set de DJ, poți folosi ritmul și codul Camelot ca punct de plecare pentru selectarea pieselor, apoi le poți asculta ca să verifici cum se potrivesc.
+
+Ambele valori sunt estimări și pot apărea în momente diferite. Dacă o piesă începe cu liniște, cu un pasaj vorbit sau cu o introducere fără ritm clar, las-o să ajungă la o secțiune reprezentativă. Dacă una dintre valori lipsește, verifică starea afișată în zona indicatorului respectiv.
+
+Reglează sunetul cu egalizatorul cu șase benzi
+
+Ajustează frecvențele joase, medii și înalte în timpul ascultării. Redu basul dacă acoperă o parte pe care vrei să o auzi sau modifică frecvențele medii pentru a urmări mai ușor linia melodică. Alege o presetare sau reglează benzile una câte una. Deschide fereastra pop-up pentru o modificare rapidă sau alege panoul lateral din setări pentru a păstra controalele lângă pagină.
+
+Cum începi
+
+1. Deschide pagina cu melodia sau videoclipul și pornește redarea.
+2. Deschide Music Pitch Changer din bara de instrumente Chrome. Dacă browserul îți cere o permisiune, acordă extensiei acces la site-ul pe care vrei să-l folosești.
+3. Schimbă înălțimea și viteza sau ajustează egalizatorul în timp ce asculți. Pentru analiză, lasă muzica să cânte și urmărește indicatorii de BPM și tonalitate.
+
+Procesarea și analiza sunetului au loc în Chrome. Nu este necesar să încarci vreun fișier audio. Funcțiile disponibile depind de site și de modul de redare. Unele playere pot necesita capturarea sunetului filei în Chrome. Fluxurile protejate sau playerele neacceptate pot limita procesarea și analiza.
+
+La repetiție, pornește de la problema pe care vrei să o rezolvi. Coboară sunetul dacă piesa este prea sus pentru vocea ta sau încetinește pasajul dacă nu poți urmări ritmul. Pentru un set, verifică întâi estimările, apoi ajustează redarea în timp ce asculți.

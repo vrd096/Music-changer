@@ -1,0 +1,249 @@
+{
+  "appDesc": {
+    "message": "Ändra tonhöjd och uppspelningshastighet och hitta musikens BPM och tonart i Chrome-fliken."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — BPM och tonart"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Analyserar"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Inget ljud"
+  },
+  "bpmReasonProtected": {
+    "message": "Skyddat"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Starta uppspelningen"
+  },
+  "bpmReasonNoResult": {
+    "message": "Inget resultat"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Flikinspelning"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Ingen signal"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Inte tillgängligt"
+  },
+  "uiLanguage": {
+    "message": "sv"
+  },
+  "uiLanguageLabel": {
+    "message": "Språk"
+  },
+  "uiLanguageAuto": {
+    "message": "Webbläsarens språk"
+  },
+  "uiLanguageSaveError": {
+    "message": "Språkvalet kunde inte sparas."
+  },
+  "uiOn": {
+    "message": "PÅ"
+  },
+  "uiOff": {
+    "message": "AV"
+  },
+  "uiDisableProcessing": {
+    "message": "Stäng av ljudbearbetning"
+  },
+  "uiEnableProcessing": {
+    "message": "Slå på ljudbearbetning"
+  },
+  "uiSettings": {
+    "message": "Inställningar"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Åtkomst till webbplatsen krävs"
+  },
+  "uiAllowHost": {
+    "message": "Du är på $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Tillåt åtkomst till alla webbplatser"
+  },
+  "uiHttpUnsupported": {
+    "message": "Ljudbearbetning är inte tillgänglig på den här sidan"
+  },
+  "uiOpenHttps": {
+    "message": "Öppna webbplatsens HTTPS-version om den finns."
+  },
+  "uiConnecting": {
+    "message": "Ansluter…"
+  },
+  "uiBack": {
+    "message": "Tillbaka"
+  },
+  "uiTheme": {
+    "message": "Tema"
+  },
+  "uiInterfaceMode": {
+    "message": "Visningsläge"
+  },
+  "uiPopup": {
+    "message": "Popupfönster"
+  },
+  "uiSidePanel": {
+    "message": "Sidopanel"
+  },
+  "uiComponents": {
+    "message": "Komponenter"
+  },
+  "uiPitch": {
+    "message": "Tonhöjd"
+  },
+  "uiSpeed": {
+    "message": "Hastighet"
+  },
+  "uiEqualizer": {
+    "message": "Equalizer"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM och tonart"
+  },
+  "uiResetPitch": {
+    "message": "Återställ tonhöjd"
+  },
+  "uiResetSpeed": {
+    "message": "Återställ hastighet"
+  },
+  "uiResetEqualizer": {
+    "message": "Återställ equalizern"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (lås tonhöjden)"
+  },
+  "uiMin": {
+    "message": "min"
+  },
+  "uiMax": {
+    "message": "max"
+  },
+  "uiSemitones": {
+    "message": "ht"
+  },
+  "uiDetected": {
+    "message": "Upptäckt"
+  },
+  "uiKey": {
+    "message": "Tonart"
+  },
+  "historyUntitled": {
+    "message": "Namnlös"
+  },
+  "historyDelete": {
+    "message": "Ta bort"
+  },
+  "historyRenamePlaylist": {
+    "message": "Byt namn på spellistan"
+  },
+  "historyCancel": {
+    "message": "Avbryt"
+  },
+  "historyRename": {
+    "message": "Byt namn"
+  },
+  "historyConfirmDelete": {
+    "message": "Vill du ta bort ”$NAME$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Inga objekt"
+  },
+  "historyDate": {
+    "message": "Datum"
+  },
+  "historyName": {
+    "message": "Namn"
+  },
+  "historyRecent": {
+    "message": "Senaste"
+  },
+  "historyPlaylists": {
+    "message": "Spellistor"
+  },
+  "eqPresetflat": {
+    "message": "Neutral"
+  },
+  "eqPresetbassboost": {
+    "message": "Basförstärkning"
+  },
+  "eqPresettrebleboost": {
+    "message": "Diskantförstärkning"
+  },
+  "eqPresetvocalboost": {
+    "message": "Sångförstärkning"
+  },
+  "eqPresetelectronic": {
+    "message": "Elektroniskt / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Rock"
+  },
+  "eqPresethiphop": {
+    "message": "Hiphop"
+  },
+  "eqPresetjazz": {
+    "message": "Jazz"
+  },
+  "eqPresetclassical": {
+    "message": "Klassiskt"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Visa rundtur"
+  },
+  "onboardingSkip": {
+    "message": "Hoppa över"
+  },
+  "onboardingNext": {
+    "message": "Nästa"
+  },
+  "onboardingDone": {
+    "message": "Klar"
+  },
+  "onboardingDialog": {
+    "message": "Snabb rundtur"
+  },
+  "onboardingPower": {
+    "message": "Pausa ljudbehandlingen för fliken och slå på den igen när du behöver reglagen."
+  },
+  "onboardingSettings": {
+    "message": "Välj språk, växla mellan popupfönstret och sidopanelen eller bestäm vilka reglage som ska visas."
+  },
+  "onboardingTheme": {
+    "message": "Växla mellan ljust och mörkt tema när du vill."
+  },
+  "onboardingPitch": {
+    "message": "Höj eller sänk tonhöjden i halvtoner så att den passar din röst eller ditt instrument."
+  },
+  "onboardingSpeed": {
+    "message": "Sänk eller höj låtens uppspelningshastighet efter behov."
+  },
+  "onboardingEq": {
+    "message": "Justera bas, mellanregister och diskant. Prova en förinställning eller finjustera varje band."
+  },
+  "onboardingBpm": {
+    "message": "Uppskattat tempo i slag per minut."
+  },
+  "onboardingKey": {
+    "message": "KEY visar den uppskattade tonarten som en Camelot-kod. Använd den för att jämföra låtar inför en mix."
+  }
+}

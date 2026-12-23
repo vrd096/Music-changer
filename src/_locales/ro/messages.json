@@ -1,0 +1,249 @@
+{
+  "appDesc": {
+    "message": "Schimbă înălțimea și viteza pieselor și află BPM-ul și tonalitatea direct în fila Chrome."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — Detector de BPM și tonalitate"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Se analizează"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Fără sunet"
+  },
+  "bpmReasonProtected": {
+    "message": "Protejat"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Pornește redarea"
+  },
+  "bpmReasonNoResult": {
+    "message": "Niciun rezultat"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Captură filă"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Fără semnal"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Indisponibil"
+  },
+  "uiLanguage": {
+    "message": "ro"
+  },
+  "uiLanguageLabel": {
+    "message": "Limbă"
+  },
+  "uiLanguageAuto": {
+    "message": "Limba browserului"
+  },
+  "uiLanguageSaveError": {
+    "message": "Limba aleasă nu a putut fi salvată."
+  },
+  "uiOn": {
+    "message": "PORNIT"
+  },
+  "uiOff": {
+    "message": "OPRIT"
+  },
+  "uiDisableProcessing": {
+    "message": "Dezactivează procesarea audio"
+  },
+  "uiEnableProcessing": {
+    "message": "Activează procesarea audio"
+  },
+  "uiSettings": {
+    "message": "Setări"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Este necesar accesul la site"
+  },
+  "uiAllowHost": {
+    "message": "Ești pe $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Permite accesul la toate site-urile"
+  },
+  "uiHttpUnsupported": {
+    "message": "Procesarea audio nu este disponibilă pe această pagină"
+  },
+  "uiOpenHttps": {
+    "message": "Deschide versiunea HTTPS a site-ului, dacă este disponibilă."
+  },
+  "uiConnecting": {
+    "message": "Se conectează…"
+  },
+  "uiBack": {
+    "message": "Înapoi"
+  },
+  "uiTheme": {
+    "message": "Temă"
+  },
+  "uiInterfaceMode": {
+    "message": "Mod de afișare"
+  },
+  "uiPopup": {
+    "message": "Fereastră pop-up"
+  },
+  "uiSidePanel": {
+    "message": "Panou lateral"
+  },
+  "uiComponents": {
+    "message": "Controale"
+  },
+  "uiPitch": {
+    "message": "Înălțime"
+  },
+  "uiSpeed": {
+    "message": "Viteză"
+  },
+  "uiEqualizer": {
+    "message": "Egalizator"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM și tonalitate"
+  },
+  "uiResetPitch": {
+    "message": "Resetează înălțimea"
+  },
+  "uiResetSpeed": {
+    "message": "Resetează viteza"
+  },
+  "uiResetEqualizer": {
+    "message": "Resetează egalizatorul"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (păstrează tonalitatea)"
+  },
+  "uiMin": {
+    "message": "min"
+  },
+  "uiMax": {
+    "message": "max"
+  },
+  "uiSemitones": {
+    "message": "st"
+  },
+  "uiDetected": {
+    "message": "Detectat"
+  },
+  "uiKey": {
+    "message": "Tonalitate"
+  },
+  "historyUntitled": {
+    "message": "Fără titlu"
+  },
+  "historyDelete": {
+    "message": "Șterge"
+  },
+  "historyRenamePlaylist": {
+    "message": "Redenumește lista de redare"
+  },
+  "historyCancel": {
+    "message": "Anulează"
+  },
+  "historyRename": {
+    "message": "Redenumește"
+  },
+  "historyConfirmDelete": {
+    "message": "Sigur vrei să ștergi „$NAME$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Niciun element"
+  },
+  "historyDate": {
+    "message": "Dată"
+  },
+  "historyName": {
+    "message": "Nume"
+  },
+  "historyRecent": {
+    "message": "Recente"
+  },
+  "historyPlaylists": {
+    "message": "Liste de redare"
+  },
+  "eqPresetflat": {
+    "message": "Neutru"
+  },
+  "eqPresetbassboost": {
+    "message": "Accent pe bas"
+  },
+  "eqPresettrebleboost": {
+    "message": "Accent pe frecvențele înalte"
+  },
+  "eqPresetvocalboost": {
+    "message": "Accent pe voce"
+  },
+  "eqPresetelectronic": {
+    "message": "Electronică / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Rock"
+  },
+  "eqPresethiphop": {
+    "message": "Hip-hop"
+  },
+  "eqPresetjazz": {
+    "message": "Jazz"
+  },
+  "eqPresetclassical": {
+    "message": "Clasică"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Afișează ghidul"
+  },
+  "onboardingSkip": {
+    "message": "Omite"
+  },
+  "onboardingNext": {
+    "message": "Înainte"
+  },
+  "onboardingDone": {
+    "message": "Gata"
+  },
+  "onboardingDialog": {
+    "message": "Ghid rapid"
+  },
+  "onboardingPower": {
+    "message": "Pune pe pauză procesarea audio pentru această filă și pornește-o din nou când ai nevoie de comenzi."
+  },
+  "onboardingSettings": {
+    "message": "Alege limba și comenzile afișate sau comută între fereastra pop-up și panoul lateral."
+  },
+  "onboardingTheme": {
+    "message": "Comută între tema luminoasă și cea întunecată."
+  },
+  "onboardingPitch": {
+    "message": "Ridică sau coboară înălțimea sunetului în semitonuri pentru a-l potrivi cu vocea sau instrumentul tău."
+  },
+  "onboardingSpeed": {
+    "message": "Încetinește sau accelerează redarea piesei după nevoie."
+  },
+  "onboardingEq": {
+    "message": "Ajustează frecvențele joase, medii și înalte. Încearcă o presetare sau reglează fiecare bandă separat."
+  },
+  "onboardingBpm": {
+    "message": "Tempo estimat în bătăi pe minut."
+  },
+  "onboardingKey": {
+    "message": "KEY arată tonalitatea estimată sub formă de cod Camelot. Folosește-l pentru a compara piesele înainte de mixare."
+  }
+}

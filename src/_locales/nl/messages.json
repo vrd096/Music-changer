@@ -1,0 +1,249 @@
+{
+  "appDesc": {
+    "message": "Verander toonhoogte en afspeelsnelheid en vind het BPM en de toonsoort van muziek in je Chrome-tabblad."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — BPM- en toonsoortzoeker"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Analyseren"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Geen audio"
+  },
+  "bpmReasonProtected": {
+    "message": "Beveiligd"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Start het afspelen"
+  },
+  "bpmReasonNoResult": {
+    "message": "Geen resultaat"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Tabbladopname"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Geen signaal"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Niet beschikbaar"
+  },
+  "uiLanguage": {
+    "message": "nl"
+  },
+  "uiLanguageLabel": {
+    "message": "Taal"
+  },
+  "uiLanguageAuto": {
+    "message": "Taal van de browser"
+  },
+  "uiLanguageSaveError": {
+    "message": "De taalvoorkeur kon niet worden opgeslagen."
+  },
+  "uiOn": {
+    "message": "AAN"
+  },
+  "uiOff": {
+    "message": "UIT"
+  },
+  "uiDisableProcessing": {
+    "message": "Audioverwerking uitschakelen"
+  },
+  "uiEnableProcessing": {
+    "message": "Audioverwerking inschakelen"
+  },
+  "uiSettings": {
+    "message": "Instellingen"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Toegang tot site vereist"
+  },
+  "uiAllowHost": {
+    "message": "Je bent op $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Toegang tot alle sites toestaan"
+  },
+  "uiHttpUnsupported": {
+    "message": "Audioverwerking is niet beschikbaar op deze pagina"
+  },
+  "uiOpenHttps": {
+    "message": "Open de HTTPS-versie van de site als die beschikbaar is."
+  },
+  "uiConnecting": {
+    "message": "Verbinden…"
+  },
+  "uiBack": {
+    "message": "Terug"
+  },
+  "uiTheme": {
+    "message": "Thema"
+  },
+  "uiInterfaceMode": {
+    "message": "Weergavemodus"
+  },
+  "uiPopup": {
+    "message": "Pop-up"
+  },
+  "uiSidePanel": {
+    "message": "Zijpaneel"
+  },
+  "uiComponents": {
+    "message": "Onderdelen"
+  },
+  "uiPitch": {
+    "message": "Toonhoogte"
+  },
+  "uiSpeed": {
+    "message": "Snelheid"
+  },
+  "uiEqualizer": {
+    "message": "Equalizer"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM en toonsoort"
+  },
+  "uiResetPitch": {
+    "message": "Toonhoogte herstellen"
+  },
+  "uiResetSpeed": {
+    "message": "Snelheid herstellen"
+  },
+  "uiResetEqualizer": {
+    "message": "Equalizer herstellen"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (toonhoogte behouden)"
+  },
+  "uiMin": {
+    "message": "min"
+  },
+  "uiMax": {
+    "message": "max"
+  },
+  "uiSemitones": {
+    "message": "ht"
+  },
+  "uiDetected": {
+    "message": "Gedetecteerd"
+  },
+  "uiKey": {
+    "message": "Toonsoort"
+  },
+  "historyUntitled": {
+    "message": "Naamloos"
+  },
+  "historyDelete": {
+    "message": "Verwijderen"
+  },
+  "historyRenamePlaylist": {
+    "message": "Afspeellijst hernoemen"
+  },
+  "historyCancel": {
+    "message": "Annuleren"
+  },
+  "historyRename": {
+    "message": "Hernoemen"
+  },
+  "historyConfirmDelete": {
+    "message": "Wil je ‘$NAME$’ verwijderen?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Geen items"
+  },
+  "historyDate": {
+    "message": "Datum"
+  },
+  "historyName": {
+    "message": "Naam"
+  },
+  "historyRecent": {
+    "message": "Recent"
+  },
+  "historyPlaylists": {
+    "message": "Afspeellijsten"
+  },
+  "eqPresetflat": {
+    "message": "Vlak"
+  },
+  "eqPresetbassboost": {
+    "message": "Meer bas"
+  },
+  "eqPresettrebleboost": {
+    "message": "Meer hoge tonen"
+  },
+  "eqPresetvocalboost": {
+    "message": "Zang versterken"
+  },
+  "eqPresetelectronic": {
+    "message": "Elektronisch / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Rock"
+  },
+  "eqPresethiphop": {
+    "message": "Hiphop"
+  },
+  "eqPresetjazz": {
+    "message": "Jazz"
+  },
+  "eqPresetclassical": {
+    "message": "Klassiek"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Rondleiding tonen"
+  },
+  "onboardingSkip": {
+    "message": "Overslaan"
+  },
+  "onboardingNext": {
+    "message": "Volgende"
+  },
+  "onboardingDone": {
+    "message": "Klaar"
+  },
+  "onboardingDialog": {
+    "message": "Korte rondleiding"
+  },
+  "onboardingPower": {
+    "message": "Pauzeer de audiobewerking voor dit tabblad en schakel die weer in als je de regelaars nodig hebt."
+  },
+  "onboardingSettings": {
+    "message": "Kies een taal, wissel tussen de pop-up en het zijpaneel of bepaal welke regelaars je ziet."
+  },
+  "onboardingTheme": {
+    "message": "Wissel wanneer je wilt tussen het lichte en donkere thema."
+  },
+  "onboardingPitch": {
+    "message": "Verhoog of verlaag de toonhoogte in halve tonen om die bij je stem of instrument te laten passen."
+  },
+  "onboardingSpeed": {
+    "message": "Vertraag of versnel het afspelen van het nummer naar wens."
+  },
+  "onboardingEq": {
+    "message": "Pas de lage, midden- en hoge tonen aan. Probeer een voorinstelling of regel elke band afzonderlijk af."
+  },
+  "onboardingBpm": {
+    "message": "Geschat tempo in slagen per minuut."
+  },
+  "onboardingKey": {
+    "message": "KEY toont de geschatte toonsoort als Camelot-code. Gebruik die om nummers te vergelijken voordat je ze mixt."
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "appDesc": {
+    "message": "Skift tonehøjde og afspilningshastighed, og find musikkens BPM og toneart direkte i din Chrome-fane."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — Find BPM og toneart"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Analyserer"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Ingen lyd"
+  },
+  "bpmReasonProtected": {
+    "message": "Beskyttet"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Start afspilning"
+  },
+  "bpmReasonNoResult": {
+    "message": "Intet resultat"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Faneoptagelse"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Intet signal"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Ikke tilgængelig"
+  },
+  "uiLanguage": {
+    "message": "da"
+  },
+  "uiLanguageLabel": {
+    "message": "Sprog"
+  },
+  "uiLanguageAuto": {
+    "message": "Browserens sprog"
+  },
+  "uiLanguageSaveError": {
+    "message": "Sprogvalget kunne ikke gemmes."
+  },
+  "uiOn": {
+    "message": "TIL"
+  },
+  "uiOff": {
+    "message": "FRA"
+  },
+  "uiDisableProcessing": {
+    "message": "Slå lydbehandling fra"
+  },
+  "uiEnableProcessing": {
+    "message": "Slå lydbehandling til"
+  },
+  "uiSettings": {
+    "message": "Indstillinger"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Adgang til webstedet kræves"
+  },
+  "uiAllowHost": {
+    "message": "Du er på $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Tillad adgang til alle websteder"
+  },
+  "uiHttpUnsupported": {
+    "message": "Lydbehandling er ikke tilgængelig på denne side"
+  },
+  "uiOpenHttps": {
+    "message": "Åbn webstedets HTTPS-version, hvis den findes."
+  },
+  "uiConnecting": {
+    "message": "Opretter forbindelse…"
+  },
+  "uiBack": {
+    "message": "Tilbage"
+  },
+  "uiTheme": {
+    "message": "Tema"
+  },
+  "uiInterfaceMode": {
+    "message": "Visningstilstand"
+  },
+  "uiPopup": {
+    "message": "Pop op-vindue"
+  },
+  "uiSidePanel": {
+    "message": "Sidepanel"
+  },
+  "uiComponents": {
+    "message": "Komponenter"
+  },
+  "uiPitch": {
+    "message": "Tonehøjde"
+  },
+  "uiSpeed": {
+    "message": "Hastighed"
+  },
+  "uiEqualizer": {
+    "message": "Equalizer"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM og toneart"
+  },
+  "uiResetPitch": {
+    "message": "Nulstil tonehøjde"
+  },
+  "uiResetSpeed": {
+    "message": "Nulstil hastighed"
+  },
+  "uiResetEqualizer": {
+    "message": "Nulstil equalizer"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (lås tonehøjde)"
+  },
+  "uiMin": {
+    "message": "min."
+  },
+  "uiMax": {
+    "message": "maks."
+  },
+  "uiSemitones": {
+    "message": "ht"
+  },
+  "uiDetected": {
+    "message": "Registreret"
+  },
+  "uiKey": {
+    "message": "Toneart"
+  },
+  "historyUntitled": {
+    "message": "Uden titel"
+  },
+  "historyDelete": {
+    "message": "Slet"
+  },
+  "historyRenamePlaylist": {
+    "message": "Omdøb afspilningsliste"
+  },
+  "historyCancel": {
+    "message": "Annuller"
+  },
+  "historyRename": {
+    "message": "Omdøb"
+  },
+  "historyConfirmDelete": {
+    "message": "Vil du slette ”$NAME$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Ingen elementer"
+  },
+  "historyDate": {
+    "message": "Dato"
+  },
+  "historyName": {
+    "message": "Navn"
+  },
+  "historyRecent": {
+    "message": "Seneste"
+  },
+  "historyPlaylists": {
+    "message": "Afspilningslister"
+  },
+  "eqPresetflat": {
+    "message": "Neutral"
+  },
+  "eqPresetbassboost": {
+    "message": "Forstærket bas"
+  },
+  "eqPresettrebleboost": {
+    "message": "Forstærket diskant"
+  },
+  "eqPresetvocalboost": {
+    "message": "Forstærket sang"
+  },
+  "eqPresetelectronic": {
+    "message": "Elektronisk / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Rock"
+  },
+  "eqPresethiphop": {
+    "message": "Hiphop"
+  },
+  "eqPresetjazz": {
+    "message": "Jazz"
+  },
+  "eqPresetclassical": {
+    "message": "Klassisk"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Vis rundvisning"
+  },
+  "onboardingSkip": {
+    "message": "Spring over"
+  },
+  "onboardingNext": {
+    "message": "Næste"
+  },
+  "onboardingDone": {
+    "message": "Færdig"
+  },
+  "onboardingDialog": {
+    "message": "Hurtig rundvisning"
+  },
+  "onboardingPower": {
+    "message": "Sæt lydbehandlingen på pause for denne fane, og slå den til igen, når du har brug for kontrollerne."
+  },
+  "onboardingSettings": {
+    "message": "Vælg sprog, skift mellem pop op-vinduet og sidepanelet, eller vælg, hvilke kontroller der skal vises."
+  },
+  "onboardingTheme": {
+    "message": "Skift mellem lyst og mørkt tema, når du vil."
+  },
+  "onboardingPitch": {
+    "message": "Hæv eller sænk tonehøjden i halvtoner, så den passer til din stemme eller dit instrument."
+  },
+  "onboardingSpeed": {
+    "message": "Sæt afspilningshastigheden på nummeret ned eller op, som du har brug for."
+  },
+  "onboardingEq": {
+    "message": "Juster bas, mellemtone og diskant. Prøv en forudindstilling, eller finjuster hvert bånd."
+  },
+  "onboardingBpm": {
+    "message": "Anslået tempo i slag pr. minut."
+  },
+  "onboardingKey": {
+    "message": "KEY viser den anslåede toneart som en Camelot-kode. Brug den til at sammenligne numre inden et mix."
+  }
+}

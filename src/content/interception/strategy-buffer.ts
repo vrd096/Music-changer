@@ -1,4 +1,5 @@
 import { getOrCreateEarlyContext } from './context-provider';
+import { parseHttpsMediaUrl } from '../../shared/media-url';
 import type { InterceptionStrategy, InterceptionResult } from './types';
 
 const BUFFER_FETCH_TIMEOUT_MS = 15000;
@@ -56,6 +57,7 @@ function fetchViaExtension(url: string): Promise<ArrayBuffer> {
     const requestId = `tp-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
     const onMessage = (event: MessageEvent) => {
+      if (event.source !== window || event.origin !== window.location.origin) return;
       const data = event.data as ProxyFetchResponse;
       if (!data?.__tp_fetch_audio_result || data.requestId !== requestId) return;
       clearTimeout(timeout);
@@ -77,8 +79,7 @@ function fetchViaExtension(url: string): Promise<ArrayBuffer> {
     }, PROXY_FETCH_TIMEOUT_MS);
 
     window.addEventListener('message', onMessage);
-    console.log('[BufferFetch] requesting via extension:', url.substring(0, 120));
-    window.postMessage({ __tp_fetch_audio: true, requestId, url }, '*');
+    window.postMessage({ __tp_fetch_audio: true, requestId, url }, window.location.origin);
   });
 }
 
@@ -149,7 +150,7 @@ export function createBufferStrategy(options: BufferStrategyOptions = {}): Inter
         });
       }
 
-      if (!src.startsWith('http://') && !src.startsWith('https://')) {
+      if (!parseHttpsMediaUrl(src)) {
         return Promise.resolve({
           success: false,
           strategy: 4,

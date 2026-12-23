@@ -1,0 +1,27 @@
+Módosítsd a Chrome-lapon szóló zene hangmagasságát és lejátszási sebességét, és derítsd ki a szám BPM-értékét és hangnemét. A Music Pitch Changer az éppen megnyitott hanghoz vagy videóhoz ad vezérlőket. Igazíts egy dalt a hangterjedelmedhez, lassíts le egy nehéz részletet a gyakorláshoz, vagy ellenőrizd egy zeneszám tempóját és hangnemét, mielőtt kipróbálnád egy DJ-mixben.
+
+Állítsd a hangmagasságot félhangonként
+
+Emeld vagy csökkentsd a hangmagasságot legfeljebb tizenkét félhanggal. Ha a refrén túl magas, engedd le néhány félhanggal, majd próbálj újra együtt énekelni a felvétellel. Ha hangszeren tanulsz egy szólamot, állítsd át a felvételt arra a hangnemre, amelyben játszani szeretnél. A csúszka mutatja az eltolás mértékét. Visszaállíthatod nullára, ha újra az eredeti hangmagasságot szeretnéd hallani.
+
+Állítsd a lejátszási sebességet
+
+Lassíts le egy gyors részletet, hogy pontosabban halld a ritmust és az egyes hangokat. Ahogy egyre biztosabban követed a zenét, fokozatosan növeld a sebességet az eredeti tempóig. A támogatott lejátszási módokban a Master Tempo a sebesség módosításakor megtartja a hangmagasságot. Így ugyanabban a hangnemben gyakorolhatsz lassabban.
+
+Derítsd ki a BPM-értéket és a hangnemet
+
+A Music Pitch Changer lejátszás közben elemzi a hangot. A BPM-kijelzés becslést ad a percenkénti ütések számáról. Ha az elemzés felismeri a hangnemet, a hangnemkijelzőn megjelenik a hozzá tartozó Camelot-kód. Az értékek segítségével összehasonlíthatod a DJ-szettbe szánt zeneszámokat, majd meghallgathatod, hogyan működnek együtt és milyen az átmenet közöttük.
+
+Mindkét érték becslés, és eltérő időpontban jelenhetnek meg. Ha a felvétel beszéddel, csenddel vagy visszafogott intróval kezdődik, hagyd lejátszani azt a részt is, ahol tisztán hallható a zene. Ha egy érték még hiányzik, nézd meg az adott kijelző alatt az elemzés állapotát.
+
+Alakítsd a hangot a hatsávos hangszínszabályzóval
+
+Hallgatás közben állítsd be a mély, közép- és magas frekvenciák egyensúlyát. Vedd vissza a mélyet, ha elnyom egy szólamot, vagy állíts a középtartományon, ha jobban szeretnéd hallani a dallamot. Választhatsz előre beállított hangképet, vagy egyenként állíthatod a sávokat. A gyors módosításhoz nyisd meg a felugró ablakot. Ha a vezérlőket a weboldal mellett szeretnéd látni, válaszd az oldalpanelt a beállításokban.
+
+Az első lépések
+
+1. Nyiss meg egy zenét vagy videót tartalmazó oldalt, és indítsd el a lejátszást.
+2. Nyisd meg a Music Pitch Changert a Chrome eszköztárából. Ha a Chrome engedélyt kér, adj hozzáférést ahhoz a webhelyhez, ahol használni szeretnéd.
+3. Állítsd be a hangmagasságot, a sebességet vagy a hangszínt. A tempó és a hangnem felismeréséhez hagyd tovább szólni a zenét, és figyeld a két kijelzőt.
+
+A hang feldolgozása és elemzése a Chrome-ban történik. Nem kell hangfájlt feltöltened. A rendelkezésre álló funkciók a webhelytől és a lejátszási módtól függenek. Egyes lejátszóknál szükség lehet a lap hangjának rögzítésére a Chrome-ban. A védett adatfolyamok és a nem támogatott lejátszók korlátozhatják a feldolgozást vagy az elemzést.

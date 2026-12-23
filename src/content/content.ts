@@ -426,7 +426,7 @@ async function tryCascadeStrategies(
   cascadeLock = null;
 }
 
-document.addEventListener('transpose-dispatch-controls-to-content', ((event: CustomEvent) => {
+document.addEventListener('tp-dispatch-controls-to-content', ((event: CustomEvent) => {
   const msg = event.detail;
   console.log(
     '[DEBUG] content.ts received dispatch:',

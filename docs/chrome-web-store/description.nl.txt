@@ -1,0 +1,27 @@
+Verander de toonhoogte van muziek die in je Chrome-tabblad speelt, pas de afspeelsnelheid aan en ontdek het BPM en de toonsoort. Music Pitch Changer zet deze regelaars naast de audio of video die je al hebt geopend. Gebruik de extensie om een lied passend te maken voor je stembereik, een lastige passage langzamer af te spelen of een track te bekijken voordat je die in een dj-mix probeert.
+
+Verander de toonhoogte in halve tonen
+
+Verhoog of verlaag de toonhoogte met maximaal twaalf halve tonen. Ligt een refrein net te hoog voor je stem, zet het dan een paar halve tonen lager en zing opnieuw mee. Leer je een partij op een instrument, verplaats de opname dan naar de toonsoort waarin je wilt spelen. De regelaar toont hoeveel je bent verschoven. Zet de waarde terug op nul om de oorspronkelijke toonhoogte te horen.
+
+Pas de afspeelsnelheid aan
+
+Speel een snel stuk langzamer af om het ritme en de afzonderlijke noten goed te kunnen horen. Verhoog daarna geleidelijk de snelheid tot je weer bij het oorspronkelijke tempo bent. In ondersteunde afspeelmodi houdt Master Tempo de toonhoogte vast terwijl je de snelheid aanpast. Zo kun je een passage op je eigen tempo oefenen in de toonsoort die je nodig hebt.
+
+Vind het BPM en de toonsoort
+
+Music Pitch Changer analyseert het geluid tijdens het afspelen. De waarde bij BPM geeft een schatting van het aantal tellen per minuut. Als de toonsoort is herkend, verschijnt de bijbehorende Camelot-code. Gebruik die informatie bijvoorbeeld bij het vergelijken van tracks voor een dj-set. Luister naar de nummers en de overgangen om te beoordelen hoe ze in de mix klinken.
+
+De resultaten zijn schattingen en kunnen op verschillende momenten verschijnen. Als een opname met stilte, gesproken tekst of een rustige inleiding begint, laat dan een duidelijk muzikaal gedeelte spelen. Zolang een waarde ontbreekt, zie je bij de betreffende meting de status van de analyse.
+
+Pas het geluid aan met de zesbands equalizer
+
+Regel het laag, midden en hoog tijdens het luisteren. Zet de lage frequenties lager als de bas een partij overstemt, of pas het midden aan om een melodie beter te kunnen volgen. Begin met een voorinstelling of regel de banden afzonderlijk. Open de pop-up via de Chrome-werkbalk voor een snelle wijziging. Wil je de bediening naast de pagina houden, kies dan het zijpaneel in de instellingen van de extensie.
+
+Aan de slag
+
+1. Open een pagina met muziek of video en start het afspelen.
+2. Open Music Pitch Changer via de Chrome-werkbalk. Vraagt Chrome om toestemming, geef de extensie dan toegang tot de website die je wilt gebruiken.
+3. Pas de toonhoogte, afspeelsnelheid of equalizer aan. Laat de muziek doorspelen om het tempo en de toonsoort te schatten en kijk bij de twee metingen.
+
+De verwerking en analyse van audio vinden plaats in Chrome. Je hoeft geen audiobestand te uploaden. Welke functies beschikbaar zijn, hangt af van de site en de afspeelmodus. Sommige spelers vereisen dat de audio van het tabblad via Chrome wordt vastgelegd. Beveiligde streams en niet-ondersteunde spelers kunnen de verwerking of analyse beperken.

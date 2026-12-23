@@ -1,0 +1,249 @@
+{
+  "appDesc": {
+    "message": "Chỉnh cao độ, tốc độ và phát hiện BPM, giọng của bài hát ngay trong thẻ Chrome."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — Tìm BPM và giọng"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Đang phân tích"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Không có âm thanh"
+  },
+  "bpmReasonProtected": {
+    "message": "Được bảo vệ"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Hãy phát nhạc"
+  },
+  "bpmReasonNoResult": {
+    "message": "Chưa có kết quả"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Cần thu âm thanh thẻ"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Không có tín hiệu"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Không khả dụng"
+  },
+  "uiLanguage": {
+    "message": "vi"
+  },
+  "uiLanguageLabel": {
+    "message": "Ngôn ngữ"
+  },
+  "uiLanguageAuto": {
+    "message": "Ngôn ngữ của trình duyệt"
+  },
+  "uiLanguageSaveError": {
+    "message": "Không lưu được ngôn ngữ đã chọn."
+  },
+  "uiOn": {
+    "message": "Bật"
+  },
+  "uiOff": {
+    "message": "Tắt"
+  },
+  "uiDisableProcessing": {
+    "message": "Tắt xử lý âm thanh"
+  },
+  "uiEnableProcessing": {
+    "message": "Bật xử lý âm thanh"
+  },
+  "uiSettings": {
+    "message": "Cài đặt"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Cần quyền truy cập trang web"
+  },
+  "uiAllowHost": {
+    "message": "Bạn đang mở $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Cho phép truy cập tất cả trang web"
+  },
+  "uiHttpUnsupported": {
+    "message": "Không thể xử lý âm thanh trên trang này"
+  },
+  "uiOpenHttps": {
+    "message": "Hãy mở phiên bản HTTPS của trang web nếu có."
+  },
+  "uiConnecting": {
+    "message": "Đang kết nối…"
+  },
+  "uiBack": {
+    "message": "Quay lại"
+  },
+  "uiTheme": {
+    "message": "Giao diện sáng/tối"
+  },
+  "uiInterfaceMode": {
+    "message": "Chế độ hiển thị"
+  },
+  "uiPopup": {
+    "message": "Cửa sổ bật lên"
+  },
+  "uiSidePanel": {
+    "message": "Bảng bên"
+  },
+  "uiComponents": {
+    "message": "Bộ điều khiển"
+  },
+  "uiPitch": {
+    "message": "Cao độ"
+  },
+  "uiSpeed": {
+    "message": "Tốc độ"
+  },
+  "uiEqualizer": {
+    "message": "Bộ cân bằng âm thanh"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM và giọng"
+  },
+  "uiResetPitch": {
+    "message": "Đặt lại cao độ"
+  },
+  "uiResetSpeed": {
+    "message": "Đặt lại tốc độ"
+  },
+  "uiResetEqualizer": {
+    "message": "Đặt lại bộ cân bằng"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (giữ cao độ)"
+  },
+  "uiMin": {
+    "message": "tối thiểu"
+  },
+  "uiMax": {
+    "message": "tối đa"
+  },
+  "uiSemitones": {
+    "message": "bán cung"
+  },
+  "uiDetected": {
+    "message": "Đã phát hiện"
+  },
+  "uiKey": {
+    "message": "Giọng"
+  },
+  "historyUntitled": {
+    "message": "Không có tiêu đề"
+  },
+  "historyDelete": {
+    "message": "Xóa"
+  },
+  "historyRenamePlaylist": {
+    "message": "Đổi tên danh sách phát"
+  },
+  "historyCancel": {
+    "message": "Hủy"
+  },
+  "historyRename": {
+    "message": "Đổi tên"
+  },
+  "historyConfirmDelete": {
+    "message": "Bạn có muốn xóa “$NAME$” không?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Không có mục nào"
+  },
+  "historyDate": {
+    "message": "Ngày"
+  },
+  "historyName": {
+    "message": "Tên"
+  },
+  "historyRecent": {
+    "message": "Gần đây"
+  },
+  "historyPlaylists": {
+    "message": "Danh sách phát"
+  },
+  "eqPresetflat": {
+    "message": "Phẳng"
+  },
+  "eqPresetbassboost": {
+    "message": "Tăng âm trầm"
+  },
+  "eqPresettrebleboost": {
+    "message": "Tăng âm cao"
+  },
+  "eqPresetvocalboost": {
+    "message": "Tăng giọng hát"
+  },
+  "eqPresetelectronic": {
+    "message": "Điện tử / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Rock"
+  },
+  "eqPresethiphop": {
+    "message": "Hip-hop"
+  },
+  "eqPresetjazz": {
+    "message": "Jazz"
+  },
+  "eqPresetclassical": {
+    "message": "Cổ điển"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Xem hướng dẫn"
+  },
+  "onboardingSkip": {
+    "message": "Bỏ qua"
+  },
+  "onboardingNext": {
+    "message": "Tiếp theo"
+  },
+  "onboardingDone": {
+    "message": "Xong"
+  },
+  "onboardingDialog": {
+    "message": "Hướng dẫn nhanh"
+  },
+  "onboardingPower": {
+    "message": "Tạm dừng xử lý âm thanh cho thẻ này. Bật lại khi bạn cần dùng các công cụ điều chỉnh."
+  },
+  "onboardingSettings": {
+    "message": "Chọn ngôn ngữ, chuyển giữa cửa sổ bật lên và bảng bên, hoặc chọn công cụ muốn hiển thị."
+  },
+  "onboardingTheme": {
+    "message": "Chuyển giữa giao diện sáng và tối bất cứ lúc nào."
+  },
+  "onboardingPitch": {
+    "message": "Tăng hoặc giảm cao độ theo từng bán cung để phù hợp với giọng hát hoặc nhạc cụ."
+  },
+  "onboardingSpeed": {
+    "message": "Giảm hoặc tăng tốc độ phát bản nhạc theo nhu cầu."
+  },
+  "onboardingEq": {
+    "message": "Điều chỉnh dải trầm, trung và cao. Thử một thiết lập có sẵn hoặc chỉnh từng dải."
+  },
+  "onboardingBpm": {
+    "message": "Nhịp độ ước tính tính bằng số phách mỗi phút."
+  },
+  "onboardingKey": {
+    "message": "KEY cho biết giọng ước tính theo mã Camelot. Dùng mã này để so sánh các bản nhạc trước khi phối."
+  }
+}

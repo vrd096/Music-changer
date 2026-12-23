@@ -1,9 +1,9 @@
 {
   "appDesc": {
-    "message": "Меняйте тональность, скорость и эквалайзер музыки. Определение BPM и тональности. Для диджеев и музыкантов."
+    "message": "Сдвигайте высоту звука, меняйте скорость и определяйте BPM и тональность музыки прямо во вкладке Chrome."
   },
   "appName": {
-    "message": "Music Pitch Changer — тональность \u00b7 скорость \u00b7 эквалайзер"
+    "message": "Music Pitch Changer — определение BPM и тональности"
   },
   "appShortName": {
     "message": "Music Pitch Changer"
@@ -31,5 +31,219 @@
   },
   "bpmReasonUnavailable": {
     "message": "Недоступно"
+  },
+  "uiLanguage": {
+    "message": "ru"
+  },
+  "uiLanguageLabel": {
+    "message": "Язык"
+  },
+  "uiLanguageAuto": {
+    "message": "Язык браузера"
+  },
+  "uiLanguageSaveError": {
+    "message": "Не удалось сохранить выбранный язык."
+  },
+  "uiOn": {
+    "message": "ВКЛ"
+  },
+  "uiOff": {
+    "message": "ВЫКЛ"
+  },
+  "uiDisableProcessing": {
+    "message": "Выключить обработку звука"
+  },
+  "uiEnableProcessing": {
+    "message": "Включить обработку звука"
+  },
+  "uiSettings": {
+    "message": "Настройки"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Требуется доступ к сайту"
+  },
+  "uiAllowHost": {
+    "message": "Сейчас открыт сайт $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Разрешить доступ ко всем сайтам"
+  },
+  "uiHttpUnsupported": {
+    "message": "На этой странице обработка звука недоступна"
+  },
+  "uiOpenHttps": {
+    "message": "Откройте HTTPS-версию сайта, если она есть."
+  },
+  "uiConnecting": {
+    "message": "Подключение…"
+  },
+  "uiBack": {
+    "message": "Назад"
+  },
+  "uiTheme": {
+    "message": "Тема"
+  },
+  "uiInterfaceMode": {
+    "message": "Режим интерфейса"
+  },
+  "uiPopup": {
+    "message": "Всплывающее окно"
+  },
+  "uiSidePanel": {
+    "message": "Боковая панель"
+  },
+  "uiComponents": {
+    "message": "Компоненты"
+  },
+  "uiPitch": {
+    "message": "Тональность"
+  },
+  "uiSpeed": {
+    "message": "Скорость"
+  },
+  "uiEqualizer": {
+    "message": "Эквалайзер"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM и тональность"
+  },
+  "uiResetPitch": {
+    "message": "Сбросить тональность"
+  },
+  "uiResetSpeed": {
+    "message": "Сбросить скорость"
+  },
+  "uiResetEqualizer": {
+    "message": "Сбросить эквалайзер"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (сохранение тональности)"
+  },
+  "uiMin": {
+    "message": "мин"
+  },
+  "uiMax": {
+    "message": "макс"
+  },
+  "uiSemitones": {
+    "message": "пт"
+  },
+  "uiDetected": {
+    "message": "Определён"
+  },
+  "uiKey": {
+    "message": "Тональность"
+  },
+  "historyUntitled": {
+    "message": "Без названия"
+  },
+  "historyDelete": {
+    "message": "Удалить"
+  },
+  "historyRenamePlaylist": {
+    "message": "Переименовать плейлист"
+  },
+  "historyCancel": {
+    "message": "Отмена"
+  },
+  "historyRename": {
+    "message": "Переименовать"
+  },
+  "historyConfirmDelete": {
+    "message": "Удалить «$NAME$»?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Нет записей"
+  },
+  "historyDate": {
+    "message": "Дата"
+  },
+  "historyName": {
+    "message": "Название"
+  },
+  "historyRecent": {
+    "message": "Недавние"
+  },
+  "historyPlaylists": {
+    "message": "Плейлисты"
+  },
+  "eqPresetflat": {
+    "message": "Без усиления"
+  },
+  "eqPresetbassboost": {
+    "message": "Усиление баса"
+  },
+  "eqPresettrebleboost": {
+    "message": "Усиление высоких"
+  },
+  "eqPresetvocalboost": {
+    "message": "Усиление вокала"
+  },
+  "eqPresetelectronic": {
+    "message": "Электроника / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Рок"
+  },
+  "eqPresethiphop": {
+    "message": "Хип-хоп"
+  },
+  "eqPresetjazz": {
+    "message": "Джаз"
+  },
+  "eqPresetclassical": {
+    "message": "Классика"
+  },
+  "eqPresetlounge": {
+    "message": "Лаунж / чилл"
+  },
+  "onboardingShow": {
+    "message": "Показать подсказки"
+  },
+  "onboardingSkip": {
+    "message": "Пропустить"
+  },
+  "onboardingNext": {
+    "message": "Далее"
+  },
+  "onboardingDone": {
+    "message": "Готово"
+  },
+  "onboardingDialog": {
+    "message": "Быстрое знакомство"
+  },
+  "onboardingPower": {
+    "message": "Приостановите обработку звука в этой вкладке или снова включите её, когда понадобятся регуляторы."
+  },
+  "onboardingSettings": {
+    "message": "Выберите язык, переключитесь между всплывающим окном и боковой панелью или настройте видимость регуляторов."
+  },
+  "onboardingTheme": {
+    "message": "Переключайтесь между светлой и тёмной темой."
+  },
+  "onboardingPitch": {
+    "message": "Меняйте высоту звука по полутонам, чтобы подстроить музыку под голос или инструмент."
+  },
+  "onboardingSpeed": {
+    "message": "Замедляйте или ускоряйте скорость воспроизведения трека под свои требования"
+  },
+  "onboardingEq": {
+    "message": "Настраивайте низкие, средние и высокие частоты. Выберите пресет или отрегулируйте каждую полосу отдельно."
+  },
+  "onboardingBpm": {
+    "message": "Приблизительный темп ударов в минуту"
+  },
+  "onboardingKey": {
+    "message": "KEY показывает предполагаемую тональность по системе Camelot. Сравнивайте треки перед сведением."
   }
 }

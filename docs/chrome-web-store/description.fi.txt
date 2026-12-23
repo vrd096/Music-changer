@@ -1,0 +1,29 @@
+Muuta selaimessa soivan kappaleen sävelkorkeutta, säädä toistonopeutta ja selvitä musiikin BPM ja sävellaji Chrome-välilehdellä. Music Pitch Changer antaa nämä säätimet siihen ääneen tai videoon, jota jo kuuntelet. Voit sovittaa laulun omalle äänialallesi, kuunnella hankalan kohdan hitaammin tai tutkia kappaletta ennen sen kokeilemista DJ-miksauksessa.
+
+Muuta sävelkorkeutta puolisävelaskelittain
+
+Nosta tai laske sävelkorkeutta enintään kaksitoista puolisävelaskelta. Jos kertosäe on lauluäänellesi liian korkealla, laske sävelkorkeutta muutama askel ja kokeile uudelleen. Soittimen kanssa harjoitellessa voit siirtää äänitteen siihen sävellajiin, jossa haluat soittaa. Säätimestä näet siirron määrän ja voit palauttaa alkuperäisen sävelkorkeuden asettamalla arvon nollaan.
+
+Säädä toistonopeutta
+
+Hidasta nopeaa kohtaa, jotta kuulet rytmin ja yksittäiset sävelet selvemmin. Lisää nopeutta, kun pystyt seuraamaan kohtaa, ja palaa vähitellen alkuperäiseen tempoon. Tuetuissa toistotiloissa Master Tempo säilyttää sävelkorkeuden, kun säädät nopeutta. Näin voit harjoitella hitaammin samassa sävellajissa, jota käytät normaalilla nopeudella.
+
+Selvitä BPM ja sävellaji
+
+Music Pitch Changer analysoi ääntä toiston aikana. BPM-kohdassa näkyy arvio iskujen määrästä minuutissa. Kun sävellaji on tunnistettu, tulos näkyy Camelot-koodina. Vertaa tietojen avulla kappaleita DJ-settiä varten ja kuuntele sitten, miten ne ja niiden väliset siirtymät toimivat yhdessä.
+
+Tulokset ovat arvioita, ja ne voivat valmistua eri aikaan. Jos tallenne alkaa puheella, hiljaisuudella tai rauhallisella johdannolla, anna tallenteen soida kohtaan, jossa rytmi ja melodia kuuluvat selvästi. Jos toinen tulos puuttuu, katso kyseisen arvon kohdalla näkyvä analyysin tila.
+
+Muokkaa ääntä kuusikaistaisella taajuuskorjaimella
+
+Säädä matalia, keskitaajuisia ja korkeita ääniä kuuntelun aikana. Vähennä bassoa, jos se peittää soitinosuuden, jota yrität seurata, tai muokkaa keskitaajuuksia helpottaaksesi melodian erottamista. Voit valita valmiin asetuksen tai säätää yksittäisiä taajuuskaistoja käsin. Käytä nopeaan muutokseen työkalupalkin ponnahdusikkunaa. Jos haluat säätimet avoimiksi sivun viereen, valitse sivupaneeli laajennuksen asetuksista.
+
+Näin aloitat
+
+1. Avaa musiikkia tai videota sisältävä sivu ja käynnistä toisto.
+2. Avaa Music Pitch Changer Chromen työkalupalkista. Jos Chrome pyytää lupaa, salli laajennuksen pääsy haluamallesi sivustolle.
+3. Säädä sävelkorkeutta, nopeutta tai taajuuskorjainta. Kun haluat selvittää tempon tai sävellajin, anna musiikin soida ja katso BPM:n ja sävellajin kohdalta tulokset.
+
+Äänen käsittely ja analyysi tapahtuvat Chromessa. Äänitiedostoa ei tarvitse lähettää. Käytettävissä olevat ominaisuudet riippuvat sivustosta ja toistotilasta. Jotkin soittimet saattavat edellyttää, että Chrome kaappaa välilehden äänen. Suojatut suoratoistolähetykset tai soittimet, joita ei tueta, voivat rajoittaa äänen käsittelyä tai analyysia.
+
+Kokeile harjoitellessa ensin yhtä säätöä. Sovita sävelkorkeus omalle äänellesi tai laske toistonopeutta, jos rytmiä on muuten vaikea seurata. Voit palata alkuperäisiin arvoihin, kun haluat kuunnella kohtaa tavalliseen tapaan.

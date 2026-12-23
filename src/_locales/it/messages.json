@@ -1,0 +1,249 @@
+{
+  "appDesc": {
+    "message": "Modifica l’altezza e la velocità dei brani e rileva BPM e tonalità direttamente nella scheda di Chrome."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — Rilevamento BPM e tonalità"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Analisi in corso"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Nessun audio"
+  },
+  "bpmReasonProtected": {
+    "message": "Protetto"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Avvia la riproduzione"
+  },
+  "bpmReasonNoResult": {
+    "message": "Nessun risultato"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Cattura della scheda"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Nessun segnale"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Non disponibile"
+  },
+  "uiLanguage": {
+    "message": "it"
+  },
+  "uiLanguageLabel": {
+    "message": "Lingua"
+  },
+  "uiLanguageAuto": {
+    "message": "Lingua del browser"
+  },
+  "uiLanguageSaveError": {
+    "message": "Impossibile salvare la lingua scelta."
+  },
+  "uiOn": {
+    "message": "ATT."
+  },
+  "uiOff": {
+    "message": "DIS."
+  },
+  "uiDisableProcessing": {
+    "message": "Disattiva l’elaborazione audio"
+  },
+  "uiEnableProcessing": {
+    "message": "Attiva l’elaborazione audio"
+  },
+  "uiSettings": {
+    "message": "Impostazioni"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Accesso al sito richiesto"
+  },
+  "uiAllowHost": {
+    "message": "Stai visitando $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Consenti l’accesso a tutti i siti"
+  },
+  "uiHttpUnsupported": {
+    "message": "L’elaborazione audio non è disponibile su questa pagina"
+  },
+  "uiOpenHttps": {
+    "message": "Apri la versione HTTPS del sito, se disponibile."
+  },
+  "uiConnecting": {
+    "message": "Connessione in corso…"
+  },
+  "uiBack": {
+    "message": "Indietro"
+  },
+  "uiTheme": {
+    "message": "Tema"
+  },
+  "uiInterfaceMode": {
+    "message": "Modalità di visualizzazione"
+  },
+  "uiPopup": {
+    "message": "Finestra popup"
+  },
+  "uiSidePanel": {
+    "message": "Pannello laterale"
+  },
+  "uiComponents": {
+    "message": "Controlli"
+  },
+  "uiPitch": {
+    "message": "Altezza"
+  },
+  "uiSpeed": {
+    "message": "Velocità"
+  },
+  "uiEqualizer": {
+    "message": "Equalizzatore"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM e tonalità"
+  },
+  "uiResetPitch": {
+    "message": "Ripristina l’altezza"
+  },
+  "uiResetSpeed": {
+    "message": "Ripristina la velocità"
+  },
+  "uiResetEqualizer": {
+    "message": "Ripristina l’equalizzatore"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (mantiene l’altezza)"
+  },
+  "uiMin": {
+    "message": "min"
+  },
+  "uiMax": {
+    "message": "max"
+  },
+  "uiSemitones": {
+    "message": "st"
+  },
+  "uiDetected": {
+    "message": "Rilevato"
+  },
+  "uiKey": {
+    "message": "Tonalità"
+  },
+  "historyUntitled": {
+    "message": "Senza titolo"
+  },
+  "historyDelete": {
+    "message": "Elimina"
+  },
+  "historyRenamePlaylist": {
+    "message": "Rinomina playlist"
+  },
+  "historyCancel": {
+    "message": "Annulla"
+  },
+  "historyRename": {
+    "message": "Rinomina"
+  },
+  "historyConfirmDelete": {
+    "message": "Vuoi eliminare «$NAME$»?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Nessun elemento"
+  },
+  "historyDate": {
+    "message": "Data"
+  },
+  "historyName": {
+    "message": "Nome"
+  },
+  "historyRecent": {
+    "message": "Recenti"
+  },
+  "historyPlaylists": {
+    "message": "Playlist"
+  },
+  "eqPresetflat": {
+    "message": "Piatto"
+  },
+  "eqPresetbassboost": {
+    "message": "Enfasi sui bassi"
+  },
+  "eqPresettrebleboost": {
+    "message": "Enfasi sugli alti"
+  },
+  "eqPresetvocalboost": {
+    "message": "Enfasi sulla voce"
+  },
+  "eqPresetelectronic": {
+    "message": "Elettronica / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Rock"
+  },
+  "eqPresethiphop": {
+    "message": "Hip hop"
+  },
+  "eqPresetjazz": {
+    "message": "Jazz"
+  },
+  "eqPresetclassical": {
+    "message": "Classica"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Mostra la guida"
+  },
+  "onboardingSkip": {
+    "message": "Salta"
+  },
+  "onboardingNext": {
+    "message": "Avanti"
+  },
+  "onboardingDone": {
+    "message": "Fine"
+  },
+  "onboardingDialog": {
+    "message": "Guida rapida"
+  },
+  "onboardingPower": {
+    "message": "Metti in pausa l’elaborazione audio di questa scheda e riattivala quando ti servono i controlli."
+  },
+  "onboardingSettings": {
+    "message": "Scegli una lingua, passa dalla finestra popup al pannello laterale o decidi quali controlli mostrare."
+  },
+  "onboardingTheme": {
+    "message": "Passa dal tema chiaro a quello scuro quando vuoi."
+  },
+  "onboardingPitch": {
+    "message": "Alza o abbassa l’altezza in semitoni per adattarla alla tua voce o al tuo strumento."
+  },
+  "onboardingSpeed": {
+    "message": "Rallenta o accelera la riproduzione del brano secondo le tue esigenze."
+  },
+  "onboardingEq": {
+    "message": "Regola bassi, medi e alti. Prova un preset o modifica ogni banda singolarmente."
+  },
+  "onboardingBpm": {
+    "message": "Tempo stimato in battiti al minuto."
+  },
+  "onboardingKey": {
+    "message": "KEY mostra la tonalità stimata in codice Camelot. Usalo per confrontare i brani prima di mixarli."
+  }
+}

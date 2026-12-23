@@ -1,9 +1,9 @@
 {
   "appDesc": {
-    "message": "Change the pitch, speed and equalizer of music. Detect BPM and musical key. For DJs and musicians."
+    "message": "Change the pitch of a song, adjust playback speed, and find its BPM and musical key right in your Chrome tab."
   },
   "appName": {
-    "message": "Music Pitch Changer — pitch \u00b7 speed \u00b7 EQ"
+    "message": "Music Pitch Changer — BPM & Key Finder"
   },
   "appShortName": {
     "message": "Music Pitch Changer"
@@ -31,5 +31,219 @@
   },
   "bpmReasonUnavailable": {
     "message": "Unavailable"
+  },
+  "uiLanguage": {
+    "message": "en"
+  },
+  "uiLanguageLabel": {
+    "message": "Language"
+  },
+  "uiLanguageAuto": {
+    "message": "Browser language"
+  },
+  "uiLanguageSaveError": {
+    "message": "Could not save the language preference."
+  },
+  "uiOn": {
+    "message": "ON"
+  },
+  "uiOff": {
+    "message": "OFF"
+  },
+  "uiDisableProcessing": {
+    "message": "Turn off audio processing"
+  },
+  "uiEnableProcessing": {
+    "message": "Turn on audio processing"
+  },
+  "uiSettings": {
+    "message": "Settings"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Site access required"
+  },
+  "uiAllowHost": {
+    "message": "You’re on $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Allow access to all sites"
+  },
+  "uiHttpUnsupported": {
+    "message": "Audio processing is unavailable on this page"
+  },
+  "uiOpenHttps": {
+    "message": "Open the HTTPS version of the site if available."
+  },
+  "uiConnecting": {
+    "message": "Connecting…"
+  },
+  "uiBack": {
+    "message": "Back"
+  },
+  "uiTheme": {
+    "message": "Theme"
+  },
+  "uiInterfaceMode": {
+    "message": "Interface mode"
+  },
+  "uiPopup": {
+    "message": "Popup"
+  },
+  "uiSidePanel": {
+    "message": "Side panel"
+  },
+  "uiComponents": {
+    "message": "Components"
+  },
+  "uiPitch": {
+    "message": "Pitch"
+  },
+  "uiSpeed": {
+    "message": "Speed"
+  },
+  "uiEqualizer": {
+    "message": "Equalizer"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM & Key"
+  },
+  "uiResetPitch": {
+    "message": "Reset pitch"
+  },
+  "uiResetSpeed": {
+    "message": "Reset speed"
+  },
+  "uiResetEqualizer": {
+    "message": "Reset equalizer"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (Key Lock)"
+  },
+  "uiMin": {
+    "message": "min"
+  },
+  "uiMax": {
+    "message": "max"
+  },
+  "uiSemitones": {
+    "message": "st"
+  },
+  "uiDetected": {
+    "message": "Detected"
+  },
+  "uiKey": {
+    "message": "Key"
+  },
+  "historyUntitled": {
+    "message": "Untitled"
+  },
+  "historyDelete": {
+    "message": "Delete"
+  },
+  "historyRenamePlaylist": {
+    "message": "Rename playlist"
+  },
+  "historyCancel": {
+    "message": "Cancel"
+  },
+  "historyRename": {
+    "message": "Rename"
+  },
+  "historyConfirmDelete": {
+    "message": "Are you sure you want to delete “$NAME$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "No items"
+  },
+  "historyDate": {
+    "message": "Date"
+  },
+  "historyName": {
+    "message": "Name"
+  },
+  "historyRecent": {
+    "message": "Recent"
+  },
+  "historyPlaylists": {
+    "message": "Playlists"
+  },
+  "eqPresetflat": {
+    "message": "Flat"
+  },
+  "eqPresetbassboost": {
+    "message": "Bass Boost"
+  },
+  "eqPresettrebleboost": {
+    "message": "Treble Boost"
+  },
+  "eqPresetvocalboost": {
+    "message": "Vocal Boost"
+  },
+  "eqPresetelectronic": {
+    "message": "Electronic / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Rock"
+  },
+  "eqPresethiphop": {
+    "message": "Hip-Hop"
+  },
+  "eqPresetjazz": {
+    "message": "Jazz"
+  },
+  "eqPresetclassical": {
+    "message": "Classical"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Show guided tour"
+  },
+  "onboardingSkip": {
+    "message": "Skip"
+  },
+  "onboardingNext": {
+    "message": "Next"
+  },
+  "onboardingDone": {
+    "message": "Done"
+  },
+  "onboardingDialog": {
+    "message": "Quick tour"
+  },
+  "onboardingPower": {
+    "message": "Pause audio processing for this tab, or turn it back on when you need the controls again."
+  },
+  "onboardingSettings": {
+    "message": "Choose a language, switch between the popup and side panel, or decide which controls to show."
+  },
+  "onboardingTheme": {
+    "message": "Switch between light and dark whenever you like."
+  },
+  "onboardingPitch": {
+    "message": "Raise or lower the pitch in semitones to match your voice or instrument."
+  },
+  "onboardingSpeed": {
+    "message": "Slow down or speed up track playback to suit your needs."
+  },
+  "onboardingEq": {
+    "message": "Shape the sound by adjusting lows, mids, and highs. Try a preset or fine-tune each band."
+  },
+  "onboardingBpm": {
+    "message": "Estimated tempo in beats per minute."
+  },
+  "onboardingKey": {
+    "message": "KEY shows the estimated musical key as a Camelot code. Use it to compare tracks before mixing."
   }
 }

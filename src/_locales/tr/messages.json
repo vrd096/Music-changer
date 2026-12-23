@@ -1,0 +1,249 @@
+{
+  "appDesc": {
+    "message": "Şarkının ses perdesini ve oynatma hızını değiştirin, BPM ve tonunu Chrome sekmenizde bulun."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — BPM ve Ton Bulucu"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Analiz ediliyor"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Ses yok"
+  },
+  "bpmReasonProtected": {
+    "message": "Korumalı"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Oynatmayı başlatın"
+  },
+  "bpmReasonNoResult": {
+    "message": "Sonuç yok"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Sekme yakalama"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Sinyal yok"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Kullanılamıyor"
+  },
+  "uiLanguage": {
+    "message": "tr"
+  },
+  "uiLanguageLabel": {
+    "message": "Dil"
+  },
+  "uiLanguageAuto": {
+    "message": "Tarayıcı dili"
+  },
+  "uiLanguageSaveError": {
+    "message": "Dil tercihi kaydedilemedi."
+  },
+  "uiOn": {
+    "message": "AÇIK"
+  },
+  "uiOff": {
+    "message": "KAPALI"
+  },
+  "uiDisableProcessing": {
+    "message": "Ses işlemeyi kapat"
+  },
+  "uiEnableProcessing": {
+    "message": "Ses işlemeyi aç"
+  },
+  "uiSettings": {
+    "message": "Ayarlar"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Site erişimi gerekli"
+  },
+  "uiAllowHost": {
+    "message": "Şu anda $HOST$ sitesindesiniz",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Tüm sitelere erişime izin ver"
+  },
+  "uiHttpUnsupported": {
+    "message": "Bu sayfada ses işleme kullanılamıyor"
+  },
+  "uiOpenHttps": {
+    "message": "Varsa sitenin HTTPS sürümünü açın."
+  },
+  "uiConnecting": {
+    "message": "Bağlanıyor…"
+  },
+  "uiBack": {
+    "message": "Geri"
+  },
+  "uiTheme": {
+    "message": "Tema"
+  },
+  "uiInterfaceMode": {
+    "message": "Arayüz modu"
+  },
+  "uiPopup": {
+    "message": "Açılır pencere"
+  },
+  "uiSidePanel": {
+    "message": "Yan panel"
+  },
+  "uiComponents": {
+    "message": "Bileşenler"
+  },
+  "uiPitch": {
+    "message": "Ses perdesi"
+  },
+  "uiSpeed": {
+    "message": "Hız"
+  },
+  "uiEqualizer": {
+    "message": "Ekolayzer"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM ve Ton"
+  },
+  "uiResetPitch": {
+    "message": "Ses perdesini sıfırla"
+  },
+  "uiResetSpeed": {
+    "message": "Hızı sıfırla"
+  },
+  "uiResetEqualizer": {
+    "message": "Ekolayzeri sıfırla"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (Ton Kilidi)"
+  },
+  "uiMin": {
+    "message": "min"
+  },
+  "uiMax": {
+    "message": "maks"
+  },
+  "uiSemitones": {
+    "message": "yarım ses"
+  },
+  "uiDetected": {
+    "message": "Algılandı"
+  },
+  "uiKey": {
+    "message": "Ton"
+  },
+  "historyUntitled": {
+    "message": "Başlıksız"
+  },
+  "historyDelete": {
+    "message": "Sil"
+  },
+  "historyRenamePlaylist": {
+    "message": "Çalma listesini yeniden adlandır"
+  },
+  "historyCancel": {
+    "message": "İptal"
+  },
+  "historyRename": {
+    "message": "Yeniden adlandır"
+  },
+  "historyConfirmDelete": {
+    "message": "“$NAME$” silinsin mi?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Öğe yok"
+  },
+  "historyDate": {
+    "message": "Tarih"
+  },
+  "historyName": {
+    "message": "Ad"
+  },
+  "historyRecent": {
+    "message": "Son çalınanlar"
+  },
+  "historyPlaylists": {
+    "message": "Çalma listeleri"
+  },
+  "eqPresetflat": {
+    "message": "Düz"
+  },
+  "eqPresetbassboost": {
+    "message": "Bas Güçlendirme"
+  },
+  "eqPresettrebleboost": {
+    "message": "Tiz Güçlendirme"
+  },
+  "eqPresetvocalboost": {
+    "message": "Vokal Güçlendirme"
+  },
+  "eqPresetelectronic": {
+    "message": "Elektronik / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Rock"
+  },
+  "eqPresethiphop": {
+    "message": "Hip Hop"
+  },
+  "eqPresetjazz": {
+    "message": "Caz"
+  },
+  "eqPresetclassical": {
+    "message": "Klasik"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Tanıtımı göster"
+  },
+  "onboardingSkip": {
+    "message": "Atla"
+  },
+  "onboardingNext": {
+    "message": "İleri"
+  },
+  "onboardingDone": {
+    "message": "Bitti"
+  },
+  "onboardingDialog": {
+    "message": "Kısa tanıtım"
+  },
+  "onboardingPower": {
+    "message": "Bu sekmede ses işlemeyi duraklatın. Denetimlere yeniden ihtiyaç duyduğunuzda işlemeyi açabilirsiniz."
+  },
+  "onboardingSettings": {
+    "message": "Dil seçin, açılır pencere ile yan panel arasında geçiş yapın veya gösterilecek denetimleri belirleyin."
+  },
+  "onboardingTheme": {
+    "message": "Dilediğiniz zaman açık ve koyu tema arasında geçiş yapın."
+  },
+  "onboardingPitch": {
+    "message": "Ses perdesini yarım tonlarla yükseltin veya alçaltın ve sesinize ya da çalgınıza uyarlayın."
+  },
+  "onboardingSpeed": {
+    "message": "Parçanın oynatma hızını ihtiyacınıza göre azaltın veya artırın."
+  },
+  "onboardingEq": {
+    "message": "Pes, orta ve tiz frekansları ayarlayın. Bir hazır ayar seçin veya her bandı ayrı ayrı ayarlayın."
+  },
+  "onboardingBpm": {
+    "message": "Dakikadaki vuruş sayısı cinsinden tahmini tempo."
+  },
+  "onboardingKey": {
+    "message": "KEY, tahmini tonaliteyi Camelot koduyla gösterir. Miks yapmadan önce parçaları karşılaştırmak için kullanın."
+  }
+}

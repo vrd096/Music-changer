@@ -1,4 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react';
+import { translate } from '../../shared/i18n';
 import type { EqBand } from '../../shared/types';
 import { DEFAULT_EQ_BANDS, EQ_PRESETS } from '../../shared/types';
 
@@ -152,13 +153,14 @@ export const EqCard: React.FC<EqCardProps> = ({
 
   return (
     <div
+      data-onboarding="eq"
       className="rounded-lg p-3 mb-2.5"
       style={{ background: 'var(--bg-card)', border: '1px solid var(--border)' }}>
       <div className="flex justify-between items-center mb-2">
         <span
           className="font-medium tracking-wider"
           style={{ fontSize: '10px', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
-          Эквалайзер
+          {translate('uiEqualizer')}
         </span>
         <div className="flex items-center gap-2">
           {enabled && (
@@ -166,7 +168,7 @@ export const EqCard: React.FC<EqCardProps> = ({
               onClick={onReset}
               className="w-[24px] h-[24px] rounded-full border-0 cursor-pointer flex items-center justify-center text-[14px] transition-colors"
               style={{ background: 'var(--bg-primary)', color: 'var(--text-secondary)' }}
-              title="Сбросить эквалайзер">
+              title={translate('uiResetEqualizer')}>
               ↺
             </button>
           )}
@@ -202,7 +204,7 @@ export const EqCard: React.FC<EqCardProps> = ({
             }}>
             {EQ_PRESETS.map((p) => (
               <option key={p.name} value={p.name}>
-                {p.label}
+                {translate(`eqPreset${p.name.replace(/-/g, '')}`)}
               </option>
             ))}
           </select>

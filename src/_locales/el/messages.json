@@ -1,0 +1,249 @@
+{
+  "appDesc": {
+    "message": "Αλλάξτε τονικό ύψος και ταχύτητα και βρείτε BPM και τονικότητα απευθείας στην καρτέλα του Chrome."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — Εντοπισμός BPM και τονικότητας"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Ανάλυση…"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Χωρίς ήχο"
+  },
+  "bpmReasonProtected": {
+    "message": "Προστατευμένο"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Πατήστε αναπαραγωγή"
+  },
+  "bpmReasonNoResult": {
+    "message": "Χωρίς αποτέλεσμα"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Καταγραφή καρτέλας"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Χωρίς σήμα"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Μη διαθέσιμο"
+  },
+  "uiLanguage": {
+    "message": "el"
+  },
+  "uiLanguageLabel": {
+    "message": "Γλώσσα"
+  },
+  "uiLanguageAuto": {
+    "message": "Γλώσσα του προγράμματος περιήγησης"
+  },
+  "uiLanguageSaveError": {
+    "message": "Δεν ήταν δυνατή η αποθήκευση της γλώσσας."
+  },
+  "uiOn": {
+    "message": "ΕΝΕΡΓΟ"
+  },
+  "uiOff": {
+    "message": "ΑΝΕΝΕΡΓΟ"
+  },
+  "uiDisableProcessing": {
+    "message": "Απενεργοποίηση επεξεργασίας ήχου"
+  },
+  "uiEnableProcessing": {
+    "message": "Ενεργοποίηση επεξεργασίας ήχου"
+  },
+  "uiSettings": {
+    "message": "Ρυθμίσεις"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Απαιτείται πρόσβαση στον ιστότοπο"
+  },
+  "uiAllowHost": {
+    "message": "Βρίσκεστε στον ιστότοπο $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Να επιτρέπεται η πρόσβαση σε όλους τους ιστότοπους"
+  },
+  "uiHttpUnsupported": {
+    "message": "Η επεξεργασία ήχου δεν είναι διαθέσιμη σε αυτή τη σελίδα"
+  },
+  "uiOpenHttps": {
+    "message": "Ανοίξτε την έκδοση HTTPS του ιστοτόπου, αν υπάρχει."
+  },
+  "uiConnecting": {
+    "message": "Σύνδεση…"
+  },
+  "uiBack": {
+    "message": "Πίσω"
+  },
+  "uiTheme": {
+    "message": "Θέμα"
+  },
+  "uiInterfaceMode": {
+    "message": "Τρόπος προβολής"
+  },
+  "uiPopup": {
+    "message": "Αναδυόμενο παράθυρο"
+  },
+  "uiSidePanel": {
+    "message": "Πλαϊνό πλαίσιο"
+  },
+  "uiComponents": {
+    "message": "Χειριστήρια"
+  },
+  "uiPitch": {
+    "message": "Τονικό ύψος"
+  },
+  "uiSpeed": {
+    "message": "Ταχύτητα"
+  },
+  "uiEqualizer": {
+    "message": "Ισοσταθμιστής"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM και τονικότητα"
+  },
+  "uiResetPitch": {
+    "message": "Επαναφορά τονικού ύψους"
+  },
+  "uiResetSpeed": {
+    "message": "Επαναφορά ταχύτητας"
+  },
+  "uiResetEqualizer": {
+    "message": "Επαναφορά ισοσταθμιστή"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (διατήρηση τονικότητας)"
+  },
+  "uiMin": {
+    "message": "ελάχ."
+  },
+  "uiMax": {
+    "message": "μέγ."
+  },
+  "uiSemitones": {
+    "message": "ημιτ."
+  },
+  "uiDetected": {
+    "message": "Εντοπίστηκε"
+  },
+  "uiKey": {
+    "message": "Τονικότητα"
+  },
+  "historyUntitled": {
+    "message": "Χωρίς τίτλο"
+  },
+  "historyDelete": {
+    "message": "Διαγραφή"
+  },
+  "historyRenamePlaylist": {
+    "message": "Μετονομασία λίστας αναπαραγωγής"
+  },
+  "historyCancel": {
+    "message": "Ακύρωση"
+  },
+  "historyRename": {
+    "message": "Μετονομασία"
+  },
+  "historyConfirmDelete": {
+    "message": "Να διαγραφεί το «$NAME$»;",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Δεν υπάρχουν στοιχεία"
+  },
+  "historyDate": {
+    "message": "Ημερομηνία"
+  },
+  "historyName": {
+    "message": "Όνομα"
+  },
+  "historyRecent": {
+    "message": "Πρόσφατα"
+  },
+  "historyPlaylists": {
+    "message": "Λίστες αναπαραγωγής"
+  },
+  "eqPresetflat": {
+    "message": "Επίπεδο"
+  },
+  "eqPresetbassboost": {
+    "message": "Ενίσχυση μπάσων"
+  },
+  "eqPresettrebleboost": {
+    "message": "Ενίσχυση πρίμων"
+  },
+  "eqPresetvocalboost": {
+    "message": "Ενίσχυση φωνής"
+  },
+  "eqPresetelectronic": {
+    "message": "Ηλεκτρονική / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Ροκ"
+  },
+  "eqPresethiphop": {
+    "message": "Χιπ χοπ"
+  },
+  "eqPresetjazz": {
+    "message": "Τζαζ"
+  },
+  "eqPresetclassical": {
+    "message": "Κλασική"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Εμφάνιση ξενάγησης"
+  },
+  "onboardingSkip": {
+    "message": "Παράλειψη"
+  },
+  "onboardingNext": {
+    "message": "Επόμενο"
+  },
+  "onboardingDone": {
+    "message": "Τέλος"
+  },
+  "onboardingDialog": {
+    "message": "Σύντομη ξενάγηση"
+  },
+  "onboardingPower": {
+    "message": "Διακόψτε προσωρινά την επεξεργασία ήχου για αυτήν την καρτέλα. Ενεργοποιήστε τη ξανά όταν χρειαστείτε τα χειριστήρια."
+  },
+  "onboardingSettings": {
+    "message": "Επιλέξτε γλώσσα, αλλάξτε μεταξύ αναδυόμενου παραθύρου και πλαϊνού πλαισίου ή επιλέξτε ποια χειριστήρια θα εμφανίζονται."
+  },
+  "onboardingTheme": {
+    "message": "Αλλάξτε ανάμεσα σε φωτεινό και σκοτεινό θέμα όποτε θέλετε."
+  },
+  "onboardingPitch": {
+    "message": "Ανεβάστε ή κατεβάστε το τονικό ύψος σε ημιτόνια, ώστε να ταιριάζει στη φωνή ή το όργανό σας."
+  },
+  "onboardingSpeed": {
+    "message": "Επιβραδύνετε ή επιταχύνετε την αναπαραγωγή του κομματιού ανάλογα με τις ανάγκες σας."
+  },
+  "onboardingEq": {
+    "message": "Ρυθμίστε τις χαμηλές, μεσαίες και υψηλές συχνότητες. Δοκιμάστε μια προρύθμιση ή ρυθμίστε κάθε ζώνη ξεχωριστά."
+  },
+  "onboardingBpm": {
+    "message": "Εκτιμώμενος ρυθμός σε χτύπους ανά λεπτό."
+  },
+  "onboardingKey": {
+    "message": "Το KEY δείχνει την εκτιμώμενη τονικότητα με κωδικό Camelot. Χρησιμοποιήστε τον για να συγκρίνετε κομμάτια πριν από τη μίξη."
+  }
+}

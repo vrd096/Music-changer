@@ -1,0 +1,249 @@
+{
+  "appDesc": {
+    "message": "Chrome タブで再生中の曲のキーと再生速度を調整し、BPM とキーを検出できます。"
+  },
+  "appName": {
+    "message": "Music Pitch Changer — BPM・キー検出"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "分析中"
+  },
+  "bpmReasonNoMedia": {
+    "message": "音声なし"
+  },
+  "bpmReasonProtected": {
+    "message": "保護された音声"
+  },
+  "bpmReasonPressPlay": {
+    "message": "再生を開始"
+  },
+  "bpmReasonNoResult": {
+    "message": "結果なし"
+  },
+  "bpmReasonTabCapture": {
+    "message": "タブ音声のキャプチャが必要"
+  },
+  "bpmReasonNoSignal": {
+    "message": "信号なし"
+  },
+  "bpmReasonUnavailable": {
+    "message": "利用できません"
+  },
+  "uiLanguage": {
+    "message": "ja"
+  },
+  "uiLanguageLabel": {
+    "message": "言語"
+  },
+  "uiLanguageAuto": {
+    "message": "ブラウザーの言語"
+  },
+  "uiLanguageSaveError": {
+    "message": "言語設定を保存できませんでした。"
+  },
+  "uiOn": {
+    "message": "オン"
+  },
+  "uiOff": {
+    "message": "オフ"
+  },
+  "uiDisableProcessing": {
+    "message": "音声処理をオフにする"
+  },
+  "uiEnableProcessing": {
+    "message": "音声処理をオンにする"
+  },
+  "uiSettings": {
+    "message": "設定"
+  },
+  "uiSiteAccessRequired": {
+    "message": "サイトへのアクセスが必要です"
+  },
+  "uiAllowHost": {
+    "message": "表示中のサイトは $HOST$ です",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "すべてのサイトへのアクセスを許可"
+  },
+  "uiHttpUnsupported": {
+    "message": "このページでは音声処理を利用できません"
+  },
+  "uiOpenHttps": {
+    "message": "サイトの HTTPS 版があれば、そちらを開いてください。"
+  },
+  "uiConnecting": {
+    "message": "接続中…"
+  },
+  "uiBack": {
+    "message": "戻る"
+  },
+  "uiTheme": {
+    "message": "テーマ"
+  },
+  "uiInterfaceMode": {
+    "message": "表示モード"
+  },
+  "uiPopup": {
+    "message": "ポップアップ"
+  },
+  "uiSidePanel": {
+    "message": "サイドパネル"
+  },
+  "uiComponents": {
+    "message": "コントロール"
+  },
+  "uiPitch": {
+    "message": "ピッチ"
+  },
+  "uiSpeed": {
+    "message": "再生速度"
+  },
+  "uiEqualizer": {
+    "message": "イコライザー"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM とキー"
+  },
+  "uiResetPitch": {
+    "message": "ピッチをリセット"
+  },
+  "uiResetSpeed": {
+    "message": "再生速度をリセット"
+  },
+  "uiResetEqualizer": {
+    "message": "イコライザーをリセット"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo（キーを維持）"
+  },
+  "uiMin": {
+    "message": "最小"
+  },
+  "uiMax": {
+    "message": "最大"
+  },
+  "uiSemitones": {
+    "message": "半音"
+  },
+  "uiDetected": {
+    "message": "検出済み"
+  },
+  "uiKey": {
+    "message": "キー"
+  },
+  "historyUntitled": {
+    "message": "タイトルなし"
+  },
+  "historyDelete": {
+    "message": "削除"
+  },
+  "historyRenamePlaylist": {
+    "message": "プレイリストの名前を変更"
+  },
+  "historyCancel": {
+    "message": "キャンセル"
+  },
+  "historyRename": {
+    "message": "名前を変更"
+  },
+  "historyConfirmDelete": {
+    "message": "「$NAME$」を削除しますか？",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "項目がありません"
+  },
+  "historyDate": {
+    "message": "日付"
+  },
+  "historyName": {
+    "message": "名前"
+  },
+  "historyRecent": {
+    "message": "最近の履歴"
+  },
+  "historyPlaylists": {
+    "message": "プレイリスト"
+  },
+  "eqPresetflat": {
+    "message": "フラット"
+  },
+  "eqPresetbassboost": {
+    "message": "低音を強調"
+  },
+  "eqPresettrebleboost": {
+    "message": "高音を強調"
+  },
+  "eqPresetvocalboost": {
+    "message": "ボーカルを強調"
+  },
+  "eqPresetelectronic": {
+    "message": "エレクトロニック / EDM"
+  },
+  "eqPresetrock": {
+    "message": "ロック"
+  },
+  "eqPresethiphop": {
+    "message": "ヒップホップ"
+  },
+  "eqPresetjazz": {
+    "message": "ジャズ"
+  },
+  "eqPresetclassical": {
+    "message": "クラシック"
+  },
+  "eqPresetlounge": {
+    "message": "ラウンジ / チル"
+  },
+  "onboardingShow": {
+    "message": "使い方ガイドを表示"
+  },
+  "onboardingSkip": {
+    "message": "スキップ"
+  },
+  "onboardingNext": {
+    "message": "次へ"
+  },
+  "onboardingDone": {
+    "message": "完了"
+  },
+  "onboardingDialog": {
+    "message": "クイックガイド"
+  },
+  "onboardingPower": {
+    "message": "このタブの音声処理を一時停止できます。調整したくなったら、もう一度オンにしてください。"
+  },
+  "onboardingSettings": {
+    "message": "言語を選んだり、ポップアップとサイドパネルを切り替えたり、表示する項目を選んだりできます。"
+  },
+  "onboardingTheme": {
+    "message": "ライトテーマとダークテーマをいつでも切り替えられます。"
+  },
+  "onboardingPitch": {
+    "message": "ピッチを半音単位で上げ下げし、声域や楽器に合わせられます。"
+  },
+  "onboardingSpeed": {
+    "message": "用途に合わせて曲の再生速度を遅くしたり速くしたりできます。"
+  },
+  "onboardingEq": {
+    "message": "低音・中音・高音のバランスを調整します。プリセットを試したり、帯域ごとに細かく調整したりできます。"
+  },
+  "onboardingBpm": {
+    "message": "1 分あたりの拍数で示した推定テンポです。"
+  },
+  "onboardingKey": {
+    "message": "KEY には推定された調が Camelot コードで表示されます。ミックス前に曲を比較する際の目安にできます。"
+  }
+}

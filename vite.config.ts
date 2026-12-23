@@ -1,10 +1,11 @@
-import { defineConfig } from 'vite';
+import { defineConfig, transformWithEsbuild } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 import { resolve } from 'path';
 
 const src = (p: string) => resolve(__dirname, 'src', p);
+const isDev = process.env.NODE_ENV === 'development';
 
 export default defineConfig({
   root: 'src',
@@ -15,11 +16,23 @@ export default defineConfig({
       targets: [
         { src: 'manifest.json', dest: '.' },
         { src: '_locales', dest: '.' },
+        { src: '_locales/no/messages.json', dest: '_locales/nb' },
         { src: 'assets/icons', dest: 'assets' },
-        { src: 'assets/images', dest: 'assets' },
-        { src: 'assets/i18n', dest: 'assets' },
-        { src: 'assets/debug/audio-worklet-test.js', dest: 'assets/debug' },
-        { src: 'worklets/*', dest: '.' },
+        ...(isDev ? [{ src: 'assets/debug/audio-worklet-test.js', dest: 'assets/debug' }] : []),
+        {
+          src: 'worklets/*.js',
+          dest: '.',
+          transform: async (content, filename) => {
+            if (isDev) return content;
+            const result = await transformWithEsbuild(content, filename, {
+              loader: 'js',
+              minify: true,
+              sourcemap: false,
+              legalComments: 'inline',
+            });
+            return result.code;
+          },
+        },
         { src: 'rules.json', dest: '.' },
         { src: 'rb.wasm', dest: '.' },
       ],
@@ -36,6 +49,8 @@ export default defineConfig({
     },
   },
   build: {
+    sourcemap: false,
+    minify: isDev ? false : 'esbuild',
     outDir: resolve(__dirname, 'dist'),
     emptyOutDir: true,
     rollupOptions: {
@@ -45,7 +60,7 @@ export default defineConfig({
         'sidepanel/index': src('sidepanel/index.html'),
         'tabcapture/tabcapture': src('tabcapture/tabcapture.html'),
         'offscreen/offscreen': src('offscreen/offscreen.html'),
-        'assets/debug/debug': src('assets/debug/debug.html'),
+        ...(isDev ? { 'assets/debug/debug': src('assets/debug/debug.html') } : {}),
       },
       output: {
         entryFileNames: '[name].js',

@@ -1,0 +1,249 @@
+{
+  "appDesc": {
+    "message": "ปรับระดับเสียงสูงต่ำและความเร็ว พร้อมตรวจหา BPM และคีย์เพลงในแท็บ Chrome"
+  },
+  "appName": {
+    "message": "Music Pitch Changer — ตรวจหา BPM และคีย์"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "กำลังวิเคราะห์"
+  },
+  "bpmReasonNoMedia": {
+    "message": "ไม่มีเสียง"
+  },
+  "bpmReasonProtected": {
+    "message": "มีการป้องกัน"
+  },
+  "bpmReasonPressPlay": {
+    "message": "เริ่มเล่นเพลง"
+  },
+  "bpmReasonNoResult": {
+    "message": "ไม่พบผลลัพธ์"
+  },
+  "bpmReasonTabCapture": {
+    "message": "ต้องจับเสียงจากแท็บ"
+  },
+  "bpmReasonNoSignal": {
+    "message": "ไม่มีสัญญาณ"
+  },
+  "bpmReasonUnavailable": {
+    "message": "ใช้งานไม่ได้"
+  },
+  "uiLanguage": {
+    "message": "th"
+  },
+  "uiLanguageLabel": {
+    "message": "ภาษา"
+  },
+  "uiLanguageAuto": {
+    "message": "ภาษาของเบราว์เซอร์"
+  },
+  "uiLanguageSaveError": {
+    "message": "บันทึกภาษาที่เลือกไม่ได้"
+  },
+  "uiOn": {
+    "message": "เปิด"
+  },
+  "uiOff": {
+    "message": "ปิด"
+  },
+  "uiDisableProcessing": {
+    "message": "ปิดการประมวลผลเสียง"
+  },
+  "uiEnableProcessing": {
+    "message": "เปิดการประมวลผลเสียง"
+  },
+  "uiSettings": {
+    "message": "การตั้งค่า"
+  },
+  "uiSiteAccessRequired": {
+    "message": "ต้องอนุญาตให้เข้าถึงเว็บไซต์"
+  },
+  "uiAllowHost": {
+    "message": "คุณกำลังเปิด $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "อนุญาตให้เข้าถึงทุกเว็บไซต์"
+  },
+  "uiHttpUnsupported": {
+    "message": "ไม่สามารถประมวลผลเสียงบนหน้านี้ได้"
+  },
+  "uiOpenHttps": {
+    "message": "เปิดเว็บไซต์เวอร์ชัน HTTPS หากมี"
+  },
+  "uiConnecting": {
+    "message": "กำลังเชื่อมต่อ…"
+  },
+  "uiBack": {
+    "message": "ย้อนกลับ"
+  },
+  "uiTheme": {
+    "message": "ธีม"
+  },
+  "uiInterfaceMode": {
+    "message": "โหมดการแสดงผล"
+  },
+  "uiPopup": {
+    "message": "หน้าต่างป๊อปอัป"
+  },
+  "uiSidePanel": {
+    "message": "แผงด้านข้าง"
+  },
+  "uiComponents": {
+    "message": "ส่วนควบคุม"
+  },
+  "uiPitch": {
+    "message": "ระดับเสียงสูงต่ำ"
+  },
+  "uiSpeed": {
+    "message": "ความเร็ว"
+  },
+  "uiEqualizer": {
+    "message": "อีควอไลเซอร์"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM และคีย์"
+  },
+  "uiResetPitch": {
+    "message": "รีเซ็ตระดับเสียงสูงต่ำ"
+  },
+  "uiResetSpeed": {
+    "message": "รีเซ็ตความเร็ว"
+  },
+  "uiResetEqualizer": {
+    "message": "รีเซ็ตอีควอไลเซอร์"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (คงระดับเสียงสูงต่ำ)"
+  },
+  "uiMin": {
+    "message": "ต่ำสุด"
+  },
+  "uiMax": {
+    "message": "สูงสุด"
+  },
+  "uiSemitones": {
+    "message": "ครึ่งเสียง"
+  },
+  "uiDetected": {
+    "message": "ตรวจพบ"
+  },
+  "uiKey": {
+    "message": "คีย์"
+  },
+  "historyUntitled": {
+    "message": "ไม่มีชื่อ"
+  },
+  "historyDelete": {
+    "message": "ลบ"
+  },
+  "historyRenamePlaylist": {
+    "message": "เปลี่ยนชื่อเพลย์ลิสต์"
+  },
+  "historyCancel": {
+    "message": "ยกเลิก"
+  },
+  "historyRename": {
+    "message": "เปลี่ยนชื่อ"
+  },
+  "historyConfirmDelete": {
+    "message": "ต้องการลบ “$NAME$” หรือไม่",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "ไม่มีรายการ"
+  },
+  "historyDate": {
+    "message": "วันที่"
+  },
+  "historyName": {
+    "message": "ชื่อ"
+  },
+  "historyRecent": {
+    "message": "ล่าสุด"
+  },
+  "historyPlaylists": {
+    "message": "เพลย์ลิสต์"
+  },
+  "eqPresetflat": {
+    "message": "แฟลต"
+  },
+  "eqPresetbassboost": {
+    "message": "เพิ่มเสียงเบส"
+  },
+  "eqPresettrebleboost": {
+    "message": "เพิ่มเสียงแหลม"
+  },
+  "eqPresetvocalboost": {
+    "message": "เน้นเสียงร้อง"
+  },
+  "eqPresetelectronic": {
+    "message": "อิเล็กทรอนิกส์ / EDM"
+  },
+  "eqPresetrock": {
+    "message": "ร็อก"
+  },
+  "eqPresethiphop": {
+    "message": "ฮิปฮอป"
+  },
+  "eqPresetjazz": {
+    "message": "แจ๊ส"
+  },
+  "eqPresetclassical": {
+    "message": "คลาสสิก"
+  },
+  "eqPresetlounge": {
+    "message": "เลานจ์ / ชิลล์"
+  },
+  "onboardingShow": {
+    "message": "แสดงคำแนะนำ"
+  },
+  "onboardingSkip": {
+    "message": "ข้าม"
+  },
+  "onboardingNext": {
+    "message": "ถัดไป"
+  },
+  "onboardingDone": {
+    "message": "เสร็จสิ้น"
+  },
+  "onboardingDialog": {
+    "message": "แนะนำการใช้งาน"
+  },
+  "onboardingPower": {
+    "message": "พักการประมวลผลเสียงในแท็บนี้ แล้วเปิดอีกครั้งเมื่อต้องการใช้ตัวควบคุม"
+  },
+  "onboardingSettings": {
+    "message": "เลือกภาษา สลับระหว่างหน้าต่างป๊อปอัปกับแผงด้านข้าง หรือเลือกตัวควบคุมที่ต้องการแสดง"
+  },
+  "onboardingTheme": {
+    "message": "สลับระหว่างธีมสว่างและมืดได้ทุกเมื่อ"
+  },
+  "onboardingPitch": {
+    "message": "ปรับเสียงสูงขึ้นหรือต่ำลงทีละครึ่งเสียงให้เข้ากับเสียงร้องหรือเครื่องดนตรีของคุณ"
+  },
+  "onboardingSpeed": {
+    "message": "ปรับให้เพลงเล่นช้าลงหรือเร็วขึ้นตามต้องการ"
+  },
+  "onboardingEq": {
+    "message": "ปรับเสียงย่านต่ำ กลาง และสูง ลองใช้ค่าที่ตั้งไว้หรือปรับแต่ละย่านเอง"
+  },
+  "onboardingBpm": {
+    "message": "จังหวะโดยประมาณเป็นจำนวนบีตต่อนาที"
+  },
+  "onboardingKey": {
+    "message": "KEY แสดงคีย์เพลงโดยประมาณเป็นรหัส Camelot ใช้เปรียบเทียบเพลงก่อนมิกซ์"
+  }
+}

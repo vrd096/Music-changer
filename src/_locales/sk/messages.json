@@ -1,0 +1,249 @@
+{
+  "appDesc": {
+    "message": "Meňte výšku tónu a rýchlosť prehrávania a zistite BPM a tóninu hudby na karte Chromu."
+  },
+  "appName": {
+    "message": "Music Pitch Changer — Zistenie BPM a tóniny"
+  },
+  "appShortName": {
+    "message": "Music Pitch Changer"
+  },
+  "bpmAnalyzing": {
+    "message": "Prebieha analýza"
+  },
+  "bpmReasonNoMedia": {
+    "message": "Žiadny zvuk"
+  },
+  "bpmReasonProtected": {
+    "message": "Chránený obsah"
+  },
+  "bpmReasonPressPlay": {
+    "message": "Spustite prehrávanie"
+  },
+  "bpmReasonNoResult": {
+    "message": "Bez výsledku"
+  },
+  "bpmReasonTabCapture": {
+    "message": "Zachytenie karty"
+  },
+  "bpmReasonNoSignal": {
+    "message": "Žiadny signál"
+  },
+  "bpmReasonUnavailable": {
+    "message": "Nedostupné"
+  },
+  "uiLanguage": {
+    "message": "sk"
+  },
+  "uiLanguageLabel": {
+    "message": "Jazyk"
+  },
+  "uiLanguageAuto": {
+    "message": "Jazyk prehliadača"
+  },
+  "uiLanguageSaveError": {
+    "message": "Výber jazyka sa nepodarilo uložiť."
+  },
+  "uiOn": {
+    "message": "ZAP"
+  },
+  "uiOff": {
+    "message": "VYP"
+  },
+  "uiDisableProcessing": {
+    "message": "Vypnúť spracovanie zvuku"
+  },
+  "uiEnableProcessing": {
+    "message": "Zapnúť spracovanie zvuku"
+  },
+  "uiSettings": {
+    "message": "Nastavenia"
+  },
+  "uiSiteAccessRequired": {
+    "message": "Vyžaduje sa prístup k webu"
+  },
+  "uiAllowHost": {
+    "message": "Otvorený web $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAllowAccess": {
+    "message": "Povoliť prístup ku všetkým webom"
+  },
+  "uiHttpUnsupported": {
+    "message": "Spracovanie zvuku na tejto stránke nie je dostupné"
+  },
+  "uiOpenHttps": {
+    "message": "Otvorte verziu webu s HTTPS, ak je k dispozícii."
+  },
+  "uiConnecting": {
+    "message": "Pripája sa…"
+  },
+  "uiBack": {
+    "message": "Späť"
+  },
+  "uiTheme": {
+    "message": "Motív"
+  },
+  "uiInterfaceMode": {
+    "message": "Režim zobrazenia"
+  },
+  "uiPopup": {
+    "message": "Vyskakovacie okno"
+  },
+  "uiSidePanel": {
+    "message": "Bočný panel"
+  },
+  "uiComponents": {
+    "message": "Súčasti"
+  },
+  "uiPitch": {
+    "message": "Výška tónu"
+  },
+  "uiSpeed": {
+    "message": "Rýchlosť"
+  },
+  "uiEqualizer": {
+    "message": "Ekvalizér"
+  },
+  "uiBpmAndKey": {
+    "message": "BPM a tónina"
+  },
+  "uiResetPitch": {
+    "message": "Obnoviť výšku tónu"
+  },
+  "uiResetSpeed": {
+    "message": "Obnoviť rýchlosť"
+  },
+  "uiResetEqualizer": {
+    "message": "Obnoviť ekvalizér"
+  },
+  "uiMasterTempo": {
+    "message": "Master Tempo (zámok výšky tónu)"
+  },
+  "uiMin": {
+    "message": "min."
+  },
+  "uiMax": {
+    "message": "max."
+  },
+  "uiSemitones": {
+    "message": "pt"
+  },
+  "uiDetected": {
+    "message": "Zistené"
+  },
+  "uiKey": {
+    "message": "Tónina"
+  },
+  "historyUntitled": {
+    "message": "Bez názvu"
+  },
+  "historyDelete": {
+    "message": "Odstrániť"
+  },
+  "historyRenamePlaylist": {
+    "message": "Premenovať zoznam skladieb"
+  },
+  "historyCancel": {
+    "message": "Zrušiť"
+  },
+  "historyRename": {
+    "message": "Premenovať"
+  },
+  "historyConfirmDelete": {
+    "message": "Chcete odstrániť položku „$NAME$“?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyNoItems": {
+    "message": "Žiadne položky"
+  },
+  "historyDate": {
+    "message": "Dátum"
+  },
+  "historyName": {
+    "message": "Názov"
+  },
+  "historyRecent": {
+    "message": "Nedávne"
+  },
+  "historyPlaylists": {
+    "message": "Zoznamy skladieb"
+  },
+  "eqPresetflat": {
+    "message": "Neutrálne"
+  },
+  "eqPresetbassboost": {
+    "message": "Zosilnenie basov"
+  },
+  "eqPresettrebleboost": {
+    "message": "Zosilnenie výšok"
+  },
+  "eqPresetvocalboost": {
+    "message": "Zosilnenie spevu"
+  },
+  "eqPresetelectronic": {
+    "message": "Elektronická hudba / EDM"
+  },
+  "eqPresetrock": {
+    "message": "Rock"
+  },
+  "eqPresethiphop": {
+    "message": "Hip-hop"
+  },
+  "eqPresetjazz": {
+    "message": "Džez"
+  },
+  "eqPresetclassical": {
+    "message": "Klasická hudba"
+  },
+  "eqPresetlounge": {
+    "message": "Lounge / Chill"
+  },
+  "onboardingShow": {
+    "message": "Zobraziť sprievodcu"
+  },
+  "onboardingSkip": {
+    "message": "Preskočiť"
+  },
+  "onboardingNext": {
+    "message": "Ďalej"
+  },
+  "onboardingDone": {
+    "message": "Hotovo"
+  },
+  "onboardingDialog": {
+    "message": "Rýchly sprievodca"
+  },
+  "onboardingPower": {
+    "message": "Pozastavte spracovanie zvuku na tejto karte a znova ho zapnite, keď budete potrebovať ovládacie prvky."
+  },
+  "onboardingSettings": {
+    "message": "Vyberte jazyk, prepínajte medzi vyskakovacím oknom a bočným panelom alebo zvoľte zobrazené ovládacie prvky."
+  },
+  "onboardingTheme": {
+    "message": "Prepínajte medzi svetlým a tmavým motívom."
+  },
+  "onboardingPitch": {
+    "message": "Zvyšujte alebo znižujte výšku tónu po poltónoch podľa svojho hlasu alebo nástroja."
+  },
+  "onboardingSpeed": {
+    "message": "Spomaľte alebo zrýchlite prehrávanie skladby podľa potreby."
+  },
+  "onboardingEq": {
+    "message": "Upravte basy, stredy a výšky. Vyskúšajte predvoľbu alebo dolaďte každé pásmo samostatne."
+  },
+  "onboardingBpm": {
+    "message": "Približné tempo v úderoch za minútu."
+  },
+  "onboardingKey": {
+    "message": "KEY zobrazuje odhadovanú tóninu ako kód Camelot. Porovnajte skladby pred mixovaním."
+  }
+}
