@@ -8,6 +8,7 @@ import {
   readdirSync,
   readFileSync,
   statSync,
+  writeFileSync,
 } from 'fs';
 import { resolve, dirname, join } from 'path';
 import { fileURLToPath } from 'url';
@@ -102,6 +103,13 @@ for (const file of requiredFiles) {
 
 if (!allFound) process.exit(1);
 console.log('✅ All required files present.');
+
+if (!isDev) {
+  const manifestPath = join(DIST, 'manifest.json');
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  delete manifest.key;
+  writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+}
 
 function listFiles(dirPath) {
   return readdirSync(dirPath, { withFileTypes: true }).flatMap((entry) => {
